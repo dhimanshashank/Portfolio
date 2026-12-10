@@ -1,0 +1,477 @@
+/* Avatar dock — the cartoon me in the bottom-right corner who invites
+   visitors into the 3D edition. Sits above the paper overlay (z-60) and
+   below the terminal hint (z-80) and cursor (z-89+).
+
+   States (data-mode on .dock):
+     hidden  below the screen edge
+     peek    only his face shows above the bottom edge, watching the cursor
+     full    risen, waving, talking
+     travel  at centre stage, running while the world loads underneath
+     away    the world is open (in a frame above the page)                */
+
+.dock {
+  /* a smooth, barely-overshooting spring, Apple-style */
+  --spring: linear(0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017 20.7%, 1.043 24.3%, 1.035 28.8%, 1.007 36.5%, 0.996 45.4%, 1.001 66.7%, 1);
+  --soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --w: 260px;
+  --h: 325px;
+  --peek: 190px; /* how much of him shows when peeking: head to mid-chest */
+  /* his voice: graphite with light sans text, so nothing he says reads as page copy */
+  --voice-bg: #1b1a1e;
+  --voice-ink: #f4f0e6;
+  --voice-dim: rgba(244, 240, 230, 0.56);
+  --voice-em: #ff8a5c;
+  --voice-edge: 0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 0 0 1px rgba(14, 14, 14, 0.5);
+
+  position: fixed;
+  right: clamp(4px, 1.2vw, 20px);
+  bottom: 0;
+  z-index: 75;
+  width: var(--w);
+  height: var(--h);
+  pointer-events: none;
+}
+
+/* ── the 3D stage ──────────────────────────────────────────────────── */
+.stage {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: var(--w);
+  height: var(--h);
+  padding: 0;
+  border: 0;
+  background: none;
+  pointer-events: auto;
+  cursor: pointer;
+  transform: translateY(100%);
+  transition: transform 1.4s var(--soft);
+  -webkit-mask-image: linear-gradient(180deg, #000 74%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 74%, transparent 100%);
+}
+.stage canvas { display: block; width: 100% !important; height: 100% !important; }
+.stage:focus-visible { outline: none; }
+.stage:focus-visible::after {
+  content: "";
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  top: 4%;
+  height: 34%;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--signal);
+}
+
+.dock[data-mode="peek"] .stage { transform: translateY(calc(var(--h) - var(--peek))); -webkit-mask-image: none; mask-image: none; }
+.dock[data-mode="peek"] .stage:hover { transform: translateY(calc(var(--h) - var(--peek) - 22px)); transition-duration: 0.7s; }
+.dock[data-mode="full"] .stage { transform: none; transition-duration: 1.1s; }
+
+/* the trip: the stage leaves the dock and glides to centre stage
+   (FLIP: geometry and starting transform are set inline from stageRect()) */
+.dock[data-mode="travel"] .stage {
+  position: fixed;
+  right: auto;
+  bottom: auto;
+  transform-origin: 0 0;
+  -webkit-mask-image: none;
+  mask-image: none;
+  cursor: default;
+  transition: transform 1.15s var(--soft);
+}
+.dock[data-mode="hidden"] .stage { transition: none; }
+.dock[data-mode="away"] { visibility: hidden; }
+
+/* ── peek label: a frosted capsule that slides out on hover ────────── */
+.tag {
+  position: absolute;
+  right: calc(var(--w) * 0.66);
+  bottom: calc(var(--peek) * 0.42);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px 8px 12px;
+  border-radius: 999px;
+  background: var(--voice-bg);
+  box-shadow: var(--voice-edge), 0 8px 24px -8px rgba(14, 14, 14, 0.35);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--voice-ink);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(10px) scale(0.96);
+  transform-origin: right center;
+  transition: opacity 0.25s, transform 0.45s var(--spring);
+  pointer-events: none;
+}
+.tag i { font-style: normal; color: var(--voice-em); }
+.tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 0 3px var(--signal-dim); }
+.dock[data-mode="peek"]:hover .tag,
+.dock[data-mode="peek"]:focus-within .tag { opacity: 1; transform: none; }
+
+/* ── speech ────────────────────────────────────────────────────────── */
+.say {
+  --maxw: min(330px, calc(100vw - var(--w) - 28px));
+  position: absolute;
+  /* above-left of his head, clear of the arm when he waves */
+  right: calc(var(--w) * 0.8);
+  bottom: calc(var(--h) * 0.86);
+  pointer-events: none;
+}
+.say.on { pointer-events: auto; }
+
+/* thought trail: two dots leading from his head to the bubble */
+.puff {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--voice-bg);
+  box-shadow: var(--voice-edge), 0 4px 10px -4px rgba(14, 14, 14, 0.35);
+  transform: scale(0);
+  transition: transform 0.4s var(--spring);
+}
+.p1 { width: 8px; height: 8px; right: -30px; bottom: -26px; }
+.p2 { width: 13px; height: 13px; right: -16px; bottom: -12px; transition-delay: 0.06s; }
+.on .puff { transform: scale(1); }
+
+.bubble {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--voice-bg);
+  box-shadow:
+    var(--voice-edge),
+    0 1px 0 rgba(255, 255, 255, 0.08) inset,
+    0 2px 6px -2px rgba(14, 14, 14, 0.2),
+    0 24px 48px -18px rgba(14, 14, 14, 0.45);
+  transform-origin: 100% 100%;
+  transform: scale(0.3);
+  opacity: 0;
+  transition:
+    width 0.55s var(--spring),
+    height 0.55s var(--spring),
+    transform 0.6s var(--spring),
+    opacity 0.22s;
+}
+@supports (corner-shape: squircle) {
+  .bubble { border-radius: 34px; corner-shape: squircle; }
+}
+.on .bubble { transform: none; opacity: 1; transition-delay: 0s, 0s, 0.12s, 0.12s; }
+
+/* natural-size content; the bubble springs to fit it */
+.measure {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: max-content;
+  max-width: var(--maxw);
+  padding: 14px 18px 16px;
+}
+.measure.typing { padding: 12px 16px; }
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 22px 4px 0;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 12px;
+  letter-spacing: -0.005em;
+  color: var(--voice-dim);
+  animation: fadeIn 0.4s var(--soft) both;
+}
+.head b { font-weight: 600; color: var(--voice-ink); }
+
+.close {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--voice-dim);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+.close:hover { background: rgba(255, 255, 255, 0.16); color: var(--voice-ink); }
+.close:active { transform: scale(0.92); }
+
+.msg {
+  margin: 0;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.38;
+  letter-spacing: -0.016em;
+  color: var(--voice-ink);
+  text-wrap: pretty;
+}
+.msg b { font-weight: 650; color: #fff; }
+.msg em { font-style: normal; font-weight: 650; color: var(--voice-em); }
+/* words materialise one after another */
+.w {
+  display: inline-block;
+  white-space: pre;
+  animation: wordIn 0.55s var(--soft) both;
+  animation-delay: calc(var(--i) * 32ms);
+}
+@keyframes wordIn {
+  from { opacity: 0; filter: blur(6px); transform: translateY(0.28em); }
+  to { opacity: 1; filter: blur(0); transform: none; }
+}
+@keyframes fadeIn { from { opacity: 0; } }
+
+/* typing indicator — three dots in a capsule */
+.dots { display: flex; gap: 5px; padding: 3px 2px; }
+.dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.55); animation: dot 1.2s ease-in-out infinite; }
+.dots i:nth-child(2) { animation-delay: 0.16s; }
+.dots i:nth-child(3) { animation-delay: 0.32s; }
+@keyframes dot { 0%, 60%, 100% { transform: none; opacity: 0.45; } 30% { transform: translateY(-3px) scale(1.08); opacity: 1; } }
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+  animation: actionsIn 0.6s var(--spring) 0.25s both;
+}
+@keyframes actionsIn { from { opacity: 0; transform: translateY(6px) scale(0.98); } }
+
+.go,
+.later {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 38px;
+  border-radius: 999px;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.25s var(--spring), background 0.2s, color 0.2s;
+}
+.go { padding: 0 6px 0 16px; background: var(--voice-ink); color: var(--ink); border: 0; }
+.go span {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--signal-cta);
+  color: #fff;
+  transition: transform 0.35s var(--spring), background 0.2s;
+}
+.go:hover { background: #fff; }
+.go:hover span { transform: translateX(2px); background: var(--signal-cta-hi); }
+.later { padding: 0 16px; border: 0; background: rgba(255, 255, 255, 0.1); color: var(--voice-ink); }
+.later:hover { background: rgba(255, 255, 255, 0.17); color: #fff; }
+.go:active, .later:active { transform: scale(0.96); }
+.go:focus-visible, .later:focus-visible, .close:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+
+/* ── the journey: the island painting floods out from behind him ──── */
+@property --ms { syntax: "<length>"; inherits: false; initial-value: 0px; }
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: 74;
+  overflow: hidden;
+  pointer-events: none;
+  visibility: hidden;
+  --ms: 0px;
+  -webkit-mask-image: var(--wash);
+  mask-image: var(--wash);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: var(--ms) var(--ms);
+  mask-size: var(--ms) var(--ms);
+  -webkit-mask-position: calc(var(--mx) - var(--ms) / 2) calc(var(--my) - var(--ms) / 2);
+  mask-position: calc(var(--mx) - var(--ms) / 2) calc(var(--my) - var(--ms) / 2);
+  transition: --ms 1.6s cubic-bezier(0.55, 0, 0.2, 1);
+}
+.scene[data-s="wash"],
+.scene[data-s="walk"] { visibility: visible; pointer-events: auto; --ms: 340vmax; }
+
+/* the painting (falls back to a painted sky-and-sea if the image isn't there) */
+.paint {
+  position: absolute;
+  inset: -2%;
+  background:
+    var(--art, none) 58% 42% / cover no-repeat,
+    radial-gradient(70% 45% at 55% 38%, rgba(255, 246, 222, 0.9), transparent 70%),
+    linear-gradient(180deg, #f6eedd 0%, #efe3c8 32%, #d7e0d2 44%, #9dc0bb 58%, #74a3a3 100%);
+  transform-origin: 50% 54%;
+  transform: scale(1.1);
+  transition: transform 16s cubic-bezier(0.25, 0.55, 0.3, 1);
+}
+.scene[data-s="walk"] .paint { transform: scale(1.38); }
+
+/* clouds drifting past as we head in: they slide outward and grow */
+.drift {
+  position: absolute;
+  display: block;
+  background: center / contain no-repeat;
+  max-width: none;
+  opacity: 0;
+  transition: opacity 1.2s ease, transform 16s cubic-bezier(0.25, 0.55, 0.3, 1);
+  will-change: transform;
+}
+.d1 { width: 70vw; left: -14vw; top: -4vh; transform: translate(6vw, 2vh) scale(0.9); }
+.d2 { width: 52vw; right: -12vw; top: 14vh; transform: translate(-6vw, 0) scale(0.9); }
+.d3 { width: 46vw; left: -10vw; bottom: 4vh; transform: translate(4vw, 0) scale(0.85); }
+.scene[data-s="walk"] .drift { opacity: 0.9; }
+.scene[data-s="walk"] .d1 { transform: translate(-26vw, -10vh) scale(1.7); }
+.scene[data-s="walk"] .d2 { transform: translate(28vw, -4vh) scale(1.6); }
+.scene[data-s="walk"] .d3 { transform: translate(-30vw, 10vh) scale(1.8); opacity: 0.75; }
+
+.shBank { aspect-ratio: 2.5; }
+.shPuff { aspect-ratio: 1.4; }
+.shWisp { aspect-ratio: 2.692; }
+
+/* ── the swap: clouds close in from both sides, then part on the world ─ */
+.cover { position: fixed; inset: 0; z-index: 77; overflow: hidden; pointer-events: none; visibility: hidden; }
+.cover[data-c="in"],
+.cover[data-c="part"] { visibility: visible; }
+.cover[data-c="in"] { pointer-events: auto; }
+/* while the world builds behind them, the clouds keep breathing — a compositor
+   animation, so it carries on even if the page's main thread is busy */
+.cover[data-c="in"],
+.cover[data-c="part"] { animation: coverBreathe 5s ease-in-out 1.3s infinite alternate; }
+/* parting holds the breath where it is (dropping the animation would snap the scale back first) */
+.cover[data-c="part"] { animation-play-state: paused; }
+@keyframes coverBreathe { to { transform: scale(1.045) translateY(-0.6%); } }
+.almost {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #6b5f50;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.cover[data-c="in"] .almost { animation: almost 2.4s ease-in-out 1.4s infinite; }
+@keyframes almost { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.9; } }
+.fog {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(90% 70% at 50% 50%, #fffaf1 0%, #f5ecdd 60%, #eadfcb 100%);
+  opacity: 0;
+  transition: opacity 0.7s ease 0.55s;
+}
+.cover[data-c="in"] .fog { opacity: 1; }
+.cover[data-c="part"] .fog { opacity: 0; transition: opacity 1s ease 0.1s; }
+.cl {
+  position: absolute;
+  display: block;
+  background: center / contain no-repeat;
+  max-width: none;
+  transition: transform 1.3s cubic-bezier(0.55, 0, 0.25, 1);
+  will-change: transform;
+}
+/* off-screen and parted positions are in % of each cloud's own size, not the screen's: on phones
+   the clouds are ~2x the screen wide, and screen-sized moves left them parked mid-screen */
+.c1 { width: 105vw; left: -30vw; top: -22vh; transform: translateX(-105%); }
+.c2 { width: 120vw; left: -40vw; bottom: -18vh; transform: translateX(-105%); }
+.c3 { width: 105vw; right: -30vw; top: -8vh; transform: translateX(105%) scaleX(-1); }
+.c4 { width: 120vw; right: -40vw; bottom: -26vh; transform: translateX(105%) scaleX(-1); }
+.c5 { width: 80vw; left: 10vw; top: 30vh; transform: translateY(calc(70vh + 15%)) scale(0.8); opacity: 0.95; }
+.cover[data-c="in"] .c1 { transform: translateX(0); }
+.cover[data-c="in"] .c2 { transform: translateX(0); }
+.cover[data-c="in"] .c3 { transform: translateX(0) scaleX(-1); }
+.cover[data-c="in"] .c4 { transform: translateX(0) scaleX(-1); }
+.cover[data-c="in"] .c5 { transform: translateY(0) scale(1); }
+/* a quick start: the overlapping clouds have to move a fair way before any of the world shows */
+.cover[data-c="part"] .cl { transition: transform 1.6s cubic-bezier(0.25, 0.1, 0.2, 1); }
+.cover[data-c="part"] .c1 { transform: translateX(-118%) translateY(-6vh) scale(1.2); }
+.cover[data-c="part"] .c2 { transform: translateX(-118%) translateY(8vh) scale(1.2); }
+.cover[data-c="part"] .c3 { transform: translateX(118%) translateY(-6vh) scaleX(-1.2) scaleY(1.2); }
+.cover[data-c="part"] .c4 { transform: translateX(118%) translateY(8vh) scaleX(-1.2) scaleY(1.2); }
+.cover[data-c="part"] .c5 { transform: translateY(calc(75vh + 45%)) scale(1.4); }
+@media (max-width: 760px) {
+  .paint { background-position: 50% 30%, 50% 30%, 0 0; background-image: var(--art-m, var(--art, none)),
+    radial-gradient(70% 45% at 50% 30%, rgba(255, 246, 222, 0.9), transparent 70%),
+    linear-gradient(180deg, #f6eedd 0%, #efe3c8 30%, #d7e0d2 40%, #9dc0bb 55%, #74a3a3 100%); }
+  .c1, .c3 { width: 210vw; }
+  .c2, .c4 { width: 230vw; }
+  .c5 { width: 170vw; left: -35vw; }
+  .d1 { width: 130vw; } .d2 { width: 100vw; } .d3 { width: 90vw; }
+}
+
+/* the world, loading underneath; it sharpens in on arrival */
+.frame {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  border: 0;
+  z-index: 73;
+  /* not quite 0: browsers stop animating fully invisible cross-site frames, and we want it rendering already */
+  opacity: 0.002;
+  pointer-events: none;
+}
+.frame.shown { opacity: 1; pointer-events: auto; }
+:global(html.world-open) { overflow: hidden; }
+:global(html.world-open) [data-custom-cursor],
+:global(html.world-trip) [data-custom-cursor] { display: none !important; }
+:global(html.world-trip) { overflow: hidden; }
+
+.status {
+  position: fixed;
+  left: 50%;
+  bottom: 9vh;
+  z-index: 76;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  transform: translate(-50%, 8px);
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #6b5f50;
+  opacity: 0;
+  transition: opacity 0.5s, transform 0.8s var(--soft);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.status.on { opacity: 1; transform: translate(-50%, 0); transition-delay: 0.9s, 0.9s; }
+.bar { position: relative; width: 160px; height: 2px; border-radius: 2px; background: rgba(107, 95, 80, 0.18); overflow: hidden; }
+.bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--signal-cta);
+  transform: scaleX(var(--p, 0));
+  transform-origin: left;
+  transition: transform 0.4s var(--soft);
+}
+.slow { pointer-events: auto; font-size: 10px; letter-spacing: 0.16em; color: var(--ink); text-underline-offset: 3px; }
+
+/* ── phones ────────────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .dock { --w: 168px; --h: 210px; --peek: 123px; right: 2px; }
+  .say { --maxw: min(300px, calc(100vw - 24px)); right: 12px; bottom: calc(var(--h) * 0.95); }
+  .p1 { right: 70px; bottom: -22px; }
+  .p2 { right: 82px; bottom: -11px; }
+  .msg { font-size: 16px; }
+  .measure { padding: 13px 15px 15px; }
+  .go, .later { height: 36px; font-size: 13.5px; }
+  .later { padding: 0 14px; }
+  .tag { right: calc(var(--w) * 0.62); font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dock *, .scene, .scene *, .cover, .cover *, .frame, .status { transition-duration: 0.01ms !important; animation: none !important; }
+}

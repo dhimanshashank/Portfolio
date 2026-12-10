@@ -160,7 +160,7 @@ export function CustomCursor() {
   }, []);
 
   return (
-    <div aria-hidden className="hidden md:block">
+    <div aria-hidden data-custom-cursor className="hidden md:block">
       {/* Graphite trail canvas — sits just under the dot/ring */}
       <canvas
         ref={trailRef}

@@ -30,6 +30,8 @@ const nextConfig: NextConfig = {
     return [
       { source: "/now", destination: "/about", permanent: true },
       { source: "/blog", destination: "/log", permanent: true },
+      // The 3D world is static files in public/world; its page loads its files relative to /world/.
+      { source: "/world", destination: "/world/index.html", permanent: false },
     ];
   },
 };

@@ -7,6 +7,12 @@
       "runtimeArgs": ["dev", "C:\\Users\\Shashank Dhiman\\Desktop\\Personal\\portfolio-v2", "-p", "3003"],
       "port": 3003,
       "autoPort": true
+    },
+    {
+      "name": "prototypes",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "4179", "-d", "C:\\Users\\Shashank Dhiman\\Desktop\\Personal\\portfolio-v2\\prototypes"],
+      "port": 4179
     }
   ]
 }

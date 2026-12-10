@@ -11,6 +11,7 @@ import { RouteTransition } from "@/components/shell/route-transition";
 import { InitialCurtain } from "@/components/shell/initial-curtain";
 import { CustomCursor } from "@/components/shell/custom-cursor";
 import { TerminalMount } from "@/components/terminal/terminal-mount";
+import { AvatarDockMount } from "@/components/avatar-dock/avatar-dock-mount";
 import { JsonLd } from "@/components/seo/json-ld";
 import { siteGraph } from "@/lib/seo";
 import { assetUrl } from "@/lib/assets";
@@ -191,6 +192,11 @@ export default function RootLayout({
         {/* Summonable command terminal (⌘K / nav chip). Overlay is lazy —
             loads only on first open. */}
         <TerminalMount />
+
+        {/* The cartoon me in the corner, inviting visitors into the 3D
+            edition (the walkable archipelago). Loads only when the page is
+            idle and a world URL is configured — see src/lib/world.ts. */}
+        <AvatarDockMount />
       </body>
     </html>
   );
