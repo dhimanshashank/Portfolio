@@ -1,76 +1,88 @@
 import type { Metadata } from "next";
-import { ProjectCard } from "@/components/work/project-card";
-import { featured, regular } from "@/lib/work-data";
+import Image from "next/image";
+import { projects, moreWork } from "@/lib/work-data";
+import { SectionHead, Chip } from "@/components/sections/bits";
+import { WorkCard } from "@/components/sections/work-card";
+import { ProofNumber } from "@/components/receipt/receipt";
+import { Closing } from "@/components/sections/closing";
+import { InView } from "@/components/sections/in-view";
 
 export const metadata: Metadata = {
-  title: "Selected Work — Shashank Dhiman",
+  title: "Work",
   description:
-    "Real-time systems, event-driven pipelines, and full-stack platforms shipped to production.",
+    "Online exam proctoring for 200+ students, three AI features in daily use, a chat system 70% faster, and Tracklane, built in public.",
   alternates: { canonical: "/work" },
 };
 
-/**
- * /work — Selected Work showcase.
- *
- * One featured project (Proctoring) anchors the page; three regular cards
- * round out the range below. Order encodes hierarchy without numerical
- * trumpets: featured is bigger because the case study is deeper, not because
- * the metric is louder.
- */
 export default function WorkPage() {
   return (
     <>
-      {/* ─── Intro ─────────────────────────────────────────────────── */}
-      <section className="container-wide pt-24 pb-16 md:pt-32 md:pb-20">
-        <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-signal mb-8">
-          <span aria-hidden>▍</span> Selected work
-        </p>
-        <h1
-          className="font-display text-ink"
-          style={{
-            fontSize: "clamp(40px, 6vw, 80px)",
-            lineHeight: 1.04,
-            letterSpacing: "-0.035em",
-            fontWeight: 400,
-            maxWidth: "18ch",
-          }}
-        >
-          Four production systems.
-        </h1>
-        <p
-          className="mt-6 font-display italic text-ink-2"
-          style={{
-            fontSize: "clamp(18px, 1.9vw, 24px)",
-            lineHeight: 1.4,
-            letterSpacing: "-0.01em",
-            fontWeight: 400,
-            maxWidth: "42ch",
-          }}
-        >
-          One year. Mostly backend. Built where the failure modes mattered.
-        </p>
-      </section>
-
-      {/* ─── Featured ──────────────────────────────────────────────── */}
-      <section className="container-wide pb-12 md:pb-16">
-        <ProjectCard project={featured} index={0} />
-      </section>
-
-      {/* ─── Regular grid (3-up on desktop, stacks on mobile) ───────── */}
-      <section className="container-wide pb-32">
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-7 lg:grid-cols-3 lg:gap-8">
-          {regular.map((p, i) => (
-            <ProjectCard key={p.id} project={p} index={i + 1} />
+      <section className="container-site pt-10 md:pt-16">
+        <div className="grid items-center gap-6 md:grid-cols-[1fr_260px] lg:grid-cols-[1fr_320px]">
+          <SectionHead
+            as="h1"
+            kicker="Work"
+            title="Systems people use every day."
+            lede="Each one starts with what it does for people. The technical detail is there when you want it, and every number opens its proof."
+          />
+          <div className="spin-slow relative mx-auto hidden aspect-square w-full max-w-[320px] md:block">
+            <Image src="/art/gyroscope.webp" alt="" fill sizes="320px" className="object-contain mix-blend-multiply" priority />
+          </div>
+        </div>
+        <div className="mt-12 grid gap-5 md:grid-cols-2">
+          {projects.map((p, i) => (
+            <WorkCard key={p.id} project={p} index={i} />
           ))}
         </div>
-
-        {/* Footnote — sets honest expectations on what's deep vs surface */}
-        <p className="mt-12 font-mono text-[11px] uppercase tracking-[0.18em] text-ink-4 text-center md:text-left">
-          Only one case study is shipped today.
-          The others sit on a queue —
-          <span className="text-ink-3"> deep dives in the order I have something new to say.</span>
-        </p>
       </section>
+
+      <section className="container-site mt-24 md:mt-28">
+        <h2 className="display-md">Smaller pieces</h2>
+        <InView as="ul" className="mt-6 border-t border-line">
+          {moreWork.map((w, i) => (
+            <li
+              key={w.id}
+              className="rise grid gap-3 border-b border-line py-6 md:grid-cols-[220px_1fr_160px] md:gap-8"
+              style={{ ["--d" as string]: i }}
+            >
+              <div>
+                <p className="text-[17px] font-medium">{w.title}</p>
+                <p className="text-[14px] text-ink-4">
+                  {w.org} · {w.year}
+                </p>
+              </div>
+              <div>
+                <p className="text-[16px] leading-relaxed text-ink-2">{w.line}</p>
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {w.stack.map((s) => (
+                    <Chip key={s}>{s}</Chip>
+                  ))}
+                </div>
+              </div>
+              <div className="md:text-right">
+                {w.proof && (
+                  <>
+                    <ProofNumber receipt={w.proof} className="font-display text-[26px] font-medium leading-none" />
+                    <p className="mt-1 text-[13px] text-ink-3">{w.proof.label}</p>
+                  </>
+                )}
+                {w.live && (
+                  <a
+                    href={w.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 inline-flex min-h-11 items-center text-[15px] font-medium text-accent underline underline-offset-4"
+                  >
+                    Live demo ↗
+                  </a>
+                )}
+              </div>
+            </li>
+          ))}
+        </InView>
+      </section>
+
+      <Closing />
     </>
   );
 }

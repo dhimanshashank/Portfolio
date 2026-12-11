@@ -122,23 +122,10 @@ export function CommandTerminal({
   );
   const clear = useCallback(() => setEntries([]), []);
 
-  // Curtain-aware internal navigation: a synthetic anchor click reuses the
-  // global RouteTransition ceremony; falls back to router.push when the
-  // curtain is disabled (reduced motion).
-  const navigate = useCallback(
+    const navigate = useCallback(
     (href: string) => {
       onClose();
-      const noCurtain = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (noCurtain) {
-        router.push(href);
-        return;
-      }
-      const a = document.createElement("a");
-      a.href = href;
-      a.style.display = "none";
-      document.body.appendChild(a);
-      a.click(); // RouteTransition's capture listener catches + preventDefaults
-      document.body.removeChild(a);
+      router.push(href);
     },
     [onClose, router]
   );

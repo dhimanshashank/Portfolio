@@ -15,9 +15,10 @@ type NetInfo = { saveData?: boolean; effectiveType?: string };
  * *when* the avatar dock appears:
  *  - only if the 3D world has a URL (see src/lib/world.ts);
  *  - never on save-data / 2G connections;
- *  - after the page has loaded, the welcome curtain has played and the
- *    browser is idle — and, on a first desktop visit, after the ⌘K hint
- *    (same corner) has had its moment.
+ *  - only on laptops and desktops (wide screen, mouse);
+ *  - not while someone is reading the top of a page: only once they have
+ *    scrolled through more than half of it, or after 25 s on the page, so
+ *    its greeting never lands on top of the hero or a diagram mid-read.
  */
 export function AvatarDockMount() {
   const [href, setHref] = useState("");
@@ -28,29 +29,30 @@ export function AvatarDockMount() {
     const net = (navigator as Navigator & { connection?: NetInfo }).connection;
     if (net?.saveData || /(^|-)2g$/.test(net?.effectiveType ?? "")) return;
 
-    let hintPending = false;
-    try {
-      hintPending =
-        !window.matchMedia("(hover: none)").matches &&
-        localStorage.getItem("term-hint-seen") !== "1";
-    } catch {}
-    const delay = hintPending ? 12000 : 4500;
-
+    // Phones and tablets get the header "3D" link and an in-page invite
+    // instead: the avatar would cover text and its model is 2.8 MB.
+    if (!window.matchMedia("(min-width: 1024px) and (hover: hover) and (pointer: fine)").matches) return;
     let idleId = 0;
-    let t: ReturnType<typeof setTimeout> | null = null;
-    const start = () => {
-      t = setTimeout(() => {
-        const go = () => setHref(url);
-        if ("requestIdleCallback" in window) idleId = window.requestIdleCallback(go, { timeout: 3000 });
-        else go();
-      }, delay);
+    let done = false;
+    const show = () => {
+      if (done) return;
+      done = true;
+      window.removeEventListener("scroll", onScroll);
+      const go = () => setHref(url);
+      if ("requestIdleCallback" in window) idleId = window.requestIdleCallback(go, { timeout: 3000 });
+      else go();
     };
-    if (document.readyState === "complete") start();
-    else window.addEventListener("load", start, { once: true });
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (max > 0 && window.scrollY / max > 0.55) show();
+    };
+    const t = setTimeout(show, 25000);
+    window.addEventListener("scroll", onScroll, { passive: true });
 
     return () => {
-      window.removeEventListener("load", start);
-      if (t) clearTimeout(t);
+      done = true;
+      window.removeEventListener("scroll", onScroll);
+      clearTimeout(t);
       if (idleId && "cancelIdleCallback" in window) window.cancelIdleCallback(idleId);
     };
   }, []);
