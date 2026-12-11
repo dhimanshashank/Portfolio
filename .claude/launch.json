@@ -9,6 +9,12 @@
       "autoPort": true
     },
     {
+      "name": "portfolio-prod",
+      "runtimeExecutable": "C:\\Users\\SHASHA~1\\Desktop\\Personal\\portfolio-v2\\node_modules\\.bin\\next.cmd",
+      "runtimeArgs": ["start", "C:\\Users\\Shashank Dhiman\\Desktop\\Personal\\portfolio-v2", "-p", "3001"],
+      "port": 3001
+    },
+    {
       "name": "prototypes",
       "runtimeExecutable": "python",
       "runtimeArgs": ["-m", "http.server", "4179", "-d", "C:\\Users\\Shashank Dhiman\\Desktop\\Personal\\portfolio-v2\\prototypes"],

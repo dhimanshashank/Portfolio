@@ -378,7 +378,7 @@ export const commands: Command[] = [
           kind: "list",
           items: [
             { label: "github", value: person.github.handle, href: person.github.url, external: true },
-            { label: "linkedin", value: "shashank-dhiman", href: person.linkedin.url, external: true },
+            { label: "linkedin", value: "shashankdhiman-in", href: person.linkedin.url, external: true },
             { label: "leetcode", value: person.leetcode.handle, href: person.leetcode.url, external: true },
           ],
         },

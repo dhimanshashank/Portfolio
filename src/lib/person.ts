@@ -19,7 +19,7 @@ export const person = {
     user: "dhimanshashank",
   },
   linkedin: {
-    url: "https://www.linkedin.com/in/shashank-dhiman-358535219/",
+    url: "https://www.linkedin.com/in/shashankdhiman-in/",
     label: "LinkedIn",
   },
   leetcode: {
