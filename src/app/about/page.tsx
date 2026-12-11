@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { MeArt } from "@/components/sections/me-art";
 import Image from "next/image";
 import { person } from "@/lib/person";
 import { educationLine } from "@/lib/experience-data";
@@ -56,14 +57,14 @@ export default function AboutPage() {
           </div>
 
           <aside className="md:pt-12">
-            <div className="relative aspect-[3/4] overflow-hidden rounded-[24px] border border-line bg-paper-soft">
-              <Image
-                src={assetUrl("/hero/portrait-sketch.webp")}
-                alt="Pencil sketch portrait of Shashank Dhiman"
-                fill
-                sizes="(max-width: 768px) 100vw, 340px"
-                className="object-cover"
+            <div className="relative overflow-hidden rounded-[24px] border border-line bg-paper-soft px-6 pt-6">
+              <MeArt
+                pose="servers"
+                motion="rise"
                 priority
+                alt="Pencil sketch of Shashank sitting on a stack of servers with a laptop"
+                sizes="(max-width: 768px) 80vw, 300px"
+                className="mx-auto max-w-[300px]"
               />
             </div>
             <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-4 text-[15px]">

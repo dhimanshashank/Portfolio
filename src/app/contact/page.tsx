@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { MeArt } from "@/components/sections/me-art";
 import { person } from "@/lib/person";
 import { ContactForm } from "@/components/contact/contact-form";
 import { CopyEmail } from "@/components/sections/copy-email";
@@ -17,7 +18,10 @@ export default function ContactPage() {
           <p className="kicker">
             Open to new roles
           </p>
-          <h1 className="display-xl mt-3 max-w-[12ch]">Let&apos;s talk.</h1>
+          <div className="flex items-end justify-between gap-4">
+            <h1 className="display-xl mt-3 max-w-[12ch]">Let&apos;s talk.</h1>
+            <MeArt pose="wave" motion="wave" priority sizes="(max-width: 768px) 112px, 170px" className="-mb-3 w-[112px] shrink-0 md:w-[150px] lg:w-[170px]" />
+          </div>
           <p className="mt-5 max-w-[44ch] text-[18px] leading-relaxed text-ink-2">
             Hiring for backend or AI engineering, or want to refer me? Send the role and I&apos;ll tell you
             honestly whether I fit.

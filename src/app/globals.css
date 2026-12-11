@@ -1045,3 +1045,36 @@ select {
   .roll-host:hover .world-orbit::after { opacity: 1; transform: scale(1); animation: orbit 6s linear infinite; }
 }
 @keyframes orbit { to { transform: rotate(360deg); } }
+
+/* ─── Drawings of me (MeArt) ─────────────────────────────────────────────── */
+.me-art img {
+  mix-blend-mode: multiply;
+  -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 99%);
+  mask-image: linear-gradient(to bottom, #000 80%, transparent 99%);
+}
+.me-mirror img { transform: scaleX(-1); }
+.me-wave, .me-pop, .me-rise { transform-origin: 50% 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  /* Rises in, then a small side-to-side "hello". */
+  .me-wave {
+    animation:
+      me-rise 0.9s var(--ease-out-expo) 0.25s both,
+      me-hello 1.5s ease-in-out 1.05s both;
+  }
+  .me-rise { animation: me-rise 0.9s var(--ease-out-expo) 0.2s both; }
+  /* Celebration: pops up with a little overshoot. */
+  .me-pop { animation: me-pop 0.7s cubic-bezier(0.34, 1.45, 0.64, 1) both; }
+}
+@keyframes me-rise {
+  from { opacity: 0; translate: 0 26px; }
+}
+@keyframes me-hello {
+  0%, 100% { rotate: 0deg; }
+  18% { rotate: -3.5deg; }
+  38% { rotate: 3deg; }
+  58% { rotate: -2deg; }
+  78% { rotate: 1deg; }
+}
+@keyframes me-pop {
+  from { opacity: 0; translate: 0 18px; scale: 0.9; }
+}

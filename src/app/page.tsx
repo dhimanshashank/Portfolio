@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { MeArt } from "@/components/sections/me-art";
 import Image from "next/image";
 import { person } from "@/lib/person";
 import { projects, R } from "@/lib/work-data";
@@ -145,7 +146,11 @@ export default function Home() {
       </section>
 
       {/* ─── Work ─────────────────────────────────────────────────────── */}
-      <section className="container-site mt-14 md:mt-32" aria-labelledby="work-h">
+      <section className="container-site relative mt-14 md:mt-32" aria-labelledby="work-h">
+        {/* Laptop: me, pointing at the heading (drawing flipped to face it). */}
+        <Reveal from="right" delay={0.15} className="pointer-events-none absolute -top-14 right-[150px] hidden w-[150px] lg:block xl:right-[190px] xl:w-[165px]">
+          <MeArt pose="point" mirror sizes="165px" />
+        </Reveal>
         <SectionHead
           kicker="Selected work"
           title={<span id="work-h">Built for real people, then measured.</span>}
@@ -187,7 +192,10 @@ export default function Home() {
       </section>
 
       {/* ─── What broke ───────────────────────────────────────────────── */}
-      <section className="container-site mt-14 md:mt-32">
+      <section className="container-site relative mt-14 md:mt-32">
+        <Reveal from="up" delay={0.1} className="pointer-events-none absolute -top-10 right-8 hidden w-[150px] lg:block xl:right-16">
+          <MeArt pose="think" sizes="150px" />
+        </Reveal>
         <SectionHead
           kicker="What broke"
           title="The day it fell over at five students."

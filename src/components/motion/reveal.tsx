@@ -5,11 +5,20 @@ import { useLayoutEffect, useRef } from "react";
 import { EASE_OUT } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
-type From = "up" | "left" | "scale";
+type From = "up" | "left" | "right" | "scale";
 const HIDDEN: Record<From, string> = {
   up: "translateY(48px) rotate(1.2deg)",
   left: "translateX(-40px)",
+  right: "translateX(56px) rotate(-3deg)",
   scale: "translateY(28px) scale(0.94)",
+};
+// The resting state written with the same functions, so the animation
+// interpolates value by value (animating to "none" ended at scale(0)).
+const SHOWN: Record<From, string> = {
+  up: "translateY(0px) rotate(0deg)",
+  left: "translateX(0px)",
+  right: "translateX(0px) rotate(0deg)",
+  scale: "translateY(0px) scale(1)",
 };
 
 /**
@@ -53,11 +62,20 @@ export function Reveal({
   useLayoutEffect(() => {
     if (!inView || !armed.current) return;
     armed.current = false;
-    if (!scope.current) return;
-    animate(
-      scope.current,
-      { opacity: [0, 1], transform: [HIDDEN[from], "none"] },
+    const el = scope.current;
+    if (!el) return;
+    const controls = animate(
+      el,
+      { opacity: [0, 1], transform: [HIDDEN[from], SHOWN[from]] },
       { duration: 0.9, ease: EASE_OUT, delay },
+    );
+    // Leave nothing behind once it lands: no inline opacity or transform.
+    // (Next frame: Motion writes its final values just after it resolves.)
+    controls.then(() =>
+      requestAnimationFrame(() => {
+        el.style.removeProperty("opacity");
+        el.style.removeProperty("transform");
+      }),
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [inView]);
