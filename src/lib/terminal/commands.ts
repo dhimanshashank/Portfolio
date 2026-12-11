@@ -7,7 +7,36 @@
  */
 
 import { person } from "@/lib/person";
-import { projects, type WorkProject } from "@/lib/work-data";
+import { projects as siteProjects } from "@/lib/work-data";
+
+/** The terminal's view of a project (numbered like directories). */
+export type WorkProject = {
+  id: string;
+  slug: string;
+  num: string;
+  title: string;
+  tagline: string;
+  blurb: string;
+  stack: string[];
+  metrics: { value: string; label: string }[];
+  context?: string;
+  caseStudy: boolean;
+  liveUrl?: string;
+};
+
+const projects: WorkProject[] = siteProjects.map((p, i) => ({
+  id: p.id,
+  slug: p.slug,
+  num: String(i + 1).padStart(2, "0"),
+  title: p.title,
+  tagline: p.oneLiner,
+  blurb: p.summary,
+  stack: p.stack,
+  metrics: p.proof.map((r) => ({ value: r.value, label: r.label })),
+  context: p.org,
+  caseStudy: true,
+  liveUrl: p.live,
+}));
 
 export type Tone = "normal" | "muted" | "signal" | "success" | "error";
 
@@ -27,7 +56,7 @@ export type CommandResultLine =
 export type CommandContext = {
   args: string[];
   raw: string;
-  navigate: (href: string) => void; // curtain-aware internal nav
+  navigate: (href: string) => void; // client-side internal nav
   openExternal: (href: string) => void; // new tab / mailto
   clear: () => void;
   print: (lines: CommandResultLine[]) => void;
@@ -57,9 +86,14 @@ const ROUTES: Record<string, string> = {
   home: "/",
   work: "/work",
   about: "/about",
-  log: "/log",
-  writing: "/log",
-  notes: "/log",
+  log: "/writing",
+  writing: "/writing",
+  notes: "/writing",
+  blog: "/writing",
+  ai: "/work/ai-features",
+  "ai-features": "/work/ai-features",
+  tracklane: "/work/tracklane",
+  chat: "/work/messaging-system",
   contact: "/contact",
   proctoring: "/work/proctoring-system",
   "proctoring-system": "/work/proctoring-system",
@@ -174,7 +208,7 @@ export const commands: Command[] = [
     run: ({ print }) =>
       print([
         t(person.name),
-        t(person.roleLong, "muted"),
+        t(person.headline, "muted"),
         t(`${person.location} · ${person.locationDetail}`, "muted"),
       ]),
   },
@@ -185,11 +219,11 @@ export const commands: Command[] = [
     run: ({ navigate }) => navigate("/about"),
   },
   {
-    name: "play",
-    aliases: ["draw", "sketch"],
-    summary: "open the drafting table — draw something",
+    name: "writing",
+    aliases: ["blog", "log"],
+    summary: "long write-ups and incident notes",
     group: "navigate",
-    run: ({ navigate }) => navigate("/play"),
+    run: ({ navigate }) => navigate("/writing"),
   },
   {
     name: "work",
@@ -312,7 +346,7 @@ export const commands: Command[] = [
       if (file === "about") {
         return print([
           t(person.name, "signal"),
-          t(person.roleLong),
+          t(person.headline),
           t(`${person.location} · ${person.locationDetail}`, "muted"),
         ]);
       }
@@ -403,8 +437,8 @@ export const commands: Command[] = [
     group: "explore",
     run: ({ print }) =>
       print([
-        t(`${projects.length} production systems · 1.5+ years shipping`, "normal"),
-        t("real-time · APIs · LLM integration — still running.", "muted"),
+        t(`${projects.length - 1} production systems · 2 years shipping · 1 in the works`, "normal"),
+        t("backend · live features · AI — still running.", "muted"),
       ]),
   },
   {

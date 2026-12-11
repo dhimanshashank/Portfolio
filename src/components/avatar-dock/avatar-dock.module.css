@@ -16,12 +16,13 @@
   --w: 260px;
   --h: 325px;
   --peek: 190px; /* how much of him shows when peeking: head to mid-chest */
-  /* his voice: graphite with light sans text, so nothing he says reads as page copy */
-  --voice-bg: #1b1a1e;
-  --voice-ink: #f4f0e6;
-  --voice-dim: rgba(244, 240, 230, 0.56);
-  --voice-em: #ff8a5c;
-  --voice-edge: 0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 0 0 1px rgba(14, 14, 14, 0.5);
+  /* his voice: frosted paper with ink text and the site's orange, so it
+     belongs to the page but floats above it */
+  --voice-bg: rgba(255, 253, 248, 0.86);
+  --voice-ink: #121110;
+  --voice-dim: rgba(18, 17, 16, 0.55);
+  --voice-em: #b3400b;
+  --voice-edge: 0 0 0 1px rgba(18, 17, 16, 0.08);
 
   position: fixed;
   right: clamp(4px, 1.2vw, 20px);
@@ -106,7 +107,7 @@
   pointer-events: none;
 }
 .tag i { font-style: normal; color: var(--voice-em); }
-.tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 0 3px var(--signal-dim); }
+.tag::before { content: ""; width: 12px; height: 2px; border-radius: 2px; background: var(--signal-cta); }
 .dock[data-mode="peek"]:hover .tag,
 .dock[data-mode="peek"]:focus-within .tag { opacity: 1; transform: none; }
 
@@ -139,11 +140,13 @@
   overflow: hidden;
   border-radius: 22px;
   background: var(--voice-bg);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
   box-shadow:
     var(--voice-edge),
-    0 1px 0 rgba(255, 255, 255, 0.08) inset,
-    0 2px 6px -2px rgba(14, 14, 14, 0.2),
-    0 24px 48px -18px rgba(14, 14, 14, 0.45);
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 2px 6px -2px rgba(14, 14, 14, 0.12),
+    0 24px 48px -18px rgba(14, 14, 14, 0.32);
   transform-origin: 100% 100%;
   transform: scale(0.3);
   opacity: 0;
@@ -193,12 +196,12 @@
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(18, 17, 16, 0.06);
   color: var(--voice-dim);
   cursor: pointer;
   transition: background 0.2s, color 0.2s, transform 0.2s;
 }
-.close:hover { background: rgba(255, 255, 255, 0.16); color: var(--voice-ink); }
+.close:hover { background: rgba(18, 17, 16, 0.1); color: var(--voice-ink); }
 .close:active { transform: scale(0.92); }
 
 .msg {
@@ -211,7 +214,7 @@
   color: var(--voice-ink);
   text-wrap: pretty;
 }
-.msg b { font-weight: 650; color: #fff; }
+.msg b { font-weight: 650; color: var(--voice-ink); }
 .msg em { font-style: normal; font-weight: 650; color: var(--voice-em); }
 /* words materialise one after another */
 .w {
@@ -228,7 +231,7 @@
 
 /* typing indicator — three dots in a capsule */
 .dots { display: flex; gap: 5px; padding: 3px 2px; }
-.dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.55); animation: dot 1.2s ease-in-out infinite; }
+.dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(18, 17, 16, 0.35); animation: dot 1.2s ease-in-out infinite; }
 .dots i:nth-child(2) { animation-delay: 0.16s; }
 .dots i:nth-child(3) { animation-delay: 0.32s; }
 @keyframes dot { 0%, 60%, 100% { transform: none; opacity: 0.45; } 30% { transform: translateY(-3px) scale(1.08); opacity: 1; } }
@@ -257,7 +260,7 @@
   cursor: pointer;
   transition: transform 0.25s var(--spring), background 0.2s, color 0.2s;
 }
-.go { padding: 0 6px 0 16px; background: var(--voice-ink); color: var(--ink); border: 0; }
+.go { padding: 0 6px 0 16px; background: #121110; color: #fffdf8; border: 0; }
 .go span {
   display: grid;
   place-items: center;
@@ -268,10 +271,10 @@
   color: #fff;
   transition: transform 0.35s var(--spring), background 0.2s;
 }
-.go:hover { background: #fff; }
+.go:hover { background: #2a2724; }
 .go:hover span { transform: translateX(2px); background: var(--signal-cta-hi); }
-.later { padding: 0 16px; border: 0; background: rgba(255, 255, 255, 0.1); color: var(--voice-ink); }
-.later:hover { background: rgba(255, 255, 255, 0.17); color: #fff; }
+.later { padding: 0 16px; border: 0; background: rgba(18, 17, 16, 0.06); color: var(--voice-ink); }
+.later:hover { background: rgba(18, 17, 16, 0.1); color: var(--voice-ink); }
 .go:active, .later:active { transform: scale(0.96); }
 .go:focus-visible, .later:focus-visible, .close:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
 

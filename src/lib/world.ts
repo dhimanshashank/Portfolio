@@ -84,3 +84,6 @@ export const AVATAR_ASSETS = {
   model: assetUrl("avatar/avatar.glb?v=1"),
   mask: assetUrl("avatar/clothmask.png?v=1"),
 };
+
+/** Server-safe link into the 3D version, for plain <a> tags. */
+export const WORLD_LINK = `${WORLD_URL}${WORLD_URL.includes("?") ? "&" : "?"}from=site`;

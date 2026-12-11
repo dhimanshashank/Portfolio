@@ -1,43 +1,65 @@
 /**
- * Experience — homepage timeline data.
- *
- * Sourced from the same facts as the /about page (about-content.ts) so the two
- * never drift. Kept deliberately short: current role first, one prior role,
- * education as a quiet footer. Recruiters skim — this is the "where has he
- * actually shipped" answer in five seconds, replacing the near-empty manifesto.
+ * Career — one source for the homepage career line, /about and SEO.
+ * Facts match public/Shashank_Resume.pdf.
  */
 
-export type ExperienceEntry = {
+export type CareerStop = {
+  date: string;
+  title: string;
   org: string;
-  role: string;
-  period: string;
-  /** Marks the current role — gets the live dot + "now" treatment. */
-  current?: boolean;
-  summary: string;
-  tags: string[];
+  line: string;
+  kind: "job" | "promotion" | "award" | "education";
   href?: string;
 };
 
-export const experience: ExperienceEntry[] = [
+/** Oldest first: it reads as a line you walk along. */
+export const career: CareerStop[] = [
   {
+    date: "2021 – 2025",
+    title: "B.Tech, Computer Science",
+    org: "Guru Nanak Dev Engineering College, Ludhiana",
+    line: "CGPA 8.45. Data structures, operating systems, databases, networks.",
+    kind: "education",
+  },
+  {
+    date: "Jun – Jul 2024",
+    title: "Software Developer Intern",
+    org: "Qspider, Chandigarh",
+    line: "Built Eventify: event booking with Stripe payments, sign-in and roles.",
+    kind: "job",
+  },
+  {
+    date: "Jan 2025",
+    title: "Associate Software Developer",
     org: "Masters' Union",
-    role: "Associate Software Developer · EdTech",
-    period: "Jan 2025 — Present",
-    current: true,
-    summary:
-      "Own the real-time backbone of the learning platform (LMS) at an MBA-equivalent EdTech institution — AI proctoring at exam scale (WebRTC/SFU, 200+ concurrent streams), a unified messaging layer, and an event-analytics pipeline. Shipped to production, serving live student cohorts.",
-    tags: ["EdTech", "LMS", "WebRTC", "Real-time", "LLM infra"],
+    line: "Joined the learning-platform team. Took the proctoring system from 5 students to 200+.",
+    kind: "job",
     href: "https://mastersunion.org",
   },
   {
-    org: "Qspider",
-    role: "Software Development Intern",
-    period: "2024",
-    summary:
-      "Shipped Eventify — a MERN event platform with Stripe webhook-driven orders, JWT auth, and role-scoped access.",
-    tags: ["MERN", "Stripe", "JWT"],
+    date: "Aug 2026",
+    title: "Execution Expert award",
+    org: "Masters' Union & TETR",
+    line: "Annual Rewards & Recognition, for a year of platform work.",
+    kind: "award",
+  },
+  {
+    date: "Oct 2026",
+    title: "Executive Software Developer",
+    org: "Masters' Union",
+    line: "Promoted after 21 months. Proctoring, AI features, chat and analytics.",
+    kind: "promotion",
   },
 ];
+
+/** Current role, for headers and structured data. */
+export const currentRole = {
+  title: "Executive Software Developer",
+  org: "Masters' Union",
+  orgUrl: "https://mastersunion.org",
+  since: "Jan 2025",
+  location: "Phagwara, India",
+};
 
 export const educationLine = {
   degree: "B.Tech, Computer Science & Engineering",

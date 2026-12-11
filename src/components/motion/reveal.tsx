@@ -1,57 +1,70 @@
 "use client";
 
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { animate, useInView, useReducedMotion } from "framer-motion";
+import { useLayoutEffect, useRef } from "react";
+import { EASE_OUT } from "@/lib/motion";
 import { cn } from "@/lib/utils";
-import type { ReactNode } from "react";
+
+type From = "up" | "left" | "scale";
+const HIDDEN: Record<From, string> = {
+  up: "translateY(48px) rotate(1.2deg)",
+  left: "translateX(-40px)",
+  scale: "translateY(28px) scale(0.94)",
+};
 
 /**
  * <Reveal>
  *
- * Small viewport-triggered fade for text blocks / cards that don't justify
- * a full GSAP timeline. Use this for simple "appears on scroll" cases.
- * Anything more elaborate → use GSAP via PinnedSection / useGSAP.
- *
- * Respects prefers-reduced-motion: snaps in with no transform.
+ * Rises into place the first time it scrolls into view. Anything already on
+ * screen when the page loads is left alone, and the server HTML is never
+ * hidden, so the page reads fine before (or without) scripting.
  */
-const baseVariants: Variants = {
-  hidden: { opacity: 0, y: 18, filter: "blur(4px)" },
-  visible: {
-    opacity: 1,
-    y: 0,
-    filter: "blur(0px)",
-    transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] },
-  },
-};
-
 export function Reveal({
   children,
-  delay = 0,
   className,
-  as: Tag = "div",
+  from = "up",
+  delay = 0,
+  laptopOnly = false,
 }: {
-  children: ReactNode;
-  delay?: number;
+  children: React.ReactNode;
   className?: string;
-  as?: "div" | "section" | "h1" | "h2" | "h3" | "p" | "span";
+  from?: From;
+  delay?: number;
+  /** Skip on phones (e.g. inside a swipe row, which has its own motion). */
+  laptopOnly?: boolean;
 }) {
+  const scope = useRef<HTMLDivElement>(null);
+  const armed = useRef(false);
+  const inView = useInView(scope, { once: true, margin: "0px 0px -12% 0px" });
   const reduce = useReducedMotion();
 
-  const MotionTag = motion[Tag] as typeof motion.div;
+  useLayoutEffect(() => {
+    const el = scope.current;
+    if (!el || reduce) return;
+    if (laptopOnly && window.matchMedia("(max-width: 767px)").matches) return;
+    const r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight * 0.92) return; // already visible
+    el.style.opacity = "0";
+    el.style.transform = HIDDEN[from];
+    armed.current = true;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
-  if (reduce) {
-    return <Tag className={cn(className)}>{children}</Tag>;
-  }
+  useLayoutEffect(() => {
+    if (!inView || !armed.current) return;
+    armed.current = false;
+    if (!scope.current) return;
+    animate(
+      scope.current,
+      { opacity: [0, 1], transform: [HIDDEN[from], "none"] },
+      { duration: 0.9, ease: EASE_OUT, delay },
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [inView]);
 
   return (
-    <MotionTag
-      className={cn(className)}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, margin: "-10% 0px" }}
-      variants={baseVariants}
-      transition={{ delay }}
-    >
+    <div ref={scope} className={cn(className)}>
       {children}
-    </MotionTag>
+    </div>
   );
 }

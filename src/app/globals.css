@@ -1,201 +1,111 @@
 @import "tailwindcss";
 
-/* ─── DESIGN TOKENS ────────────────────────────────────────────────────────
-   Single source of truth. Touch only if a real design decision is changing.
+/* ─── DESIGN TOKENS — "lab notebook" ───────────────────────────────────────
+   Warm paper, graphite ink, signal orange reserved for proof (numbers you
+   can open, primary actions). Type: Archivo at full width, heavy, for
+   headings; Figtree for reading; IBM Plex Mono for receipts, code, data.
    ─────────────────────────────────────────────────────────────────────── */
 
 :root {
-  /* ─── Signature ──────────────────────────────────────────────────── */
-  --signal: #FF5B1F;           /* Signature orange — primary brand */
-  --signal-hi: #FF7440;         /* Hover / brighter state */
-  --signal-low: #C9410F;        /* Active / pressed state */
+  /* Signature orange */
+  --signal: #FF5B1F;
+  --signal-hi: #FF7440;
+  --signal-low: #C9410F;
   --signal-dim: rgba(255, 91, 31, 0.12);
   --signal-glow: rgba(255, 91, 31, 0.22);
+  --signal-cta: #CE4A0D;        /* filled buttons: white text 4.56:1 */
+  --signal-cta-hi: #B8410B;
+  --accent: #B3400B;            /* orange TEXT on paper: 5.2:1 */
 
-  /* Filled-button fill. --signal itself is too light to carry light text:
-     white on #FF5B1F is 3.10:1, well under the 4.5:1 AA floor for 12px
-     labels, and paper (#F5F1E8) is worse still at 2.75:1. #CE4A0D is
-     essentially the lightest orange that clears the floor with pure white
-     (4.56:1), so this is as close to the signature orange as a legible
-     light-on-orange button can get. --signal stays untouched everywhere it
-     is used as an accent: glyphs, borders, rules, text-signal. */
-  --signal-cta: #CE4A0D;        /* Filled CTA — white text clears 4.56:1 */
-  --signal-cta-hi: #B8410B;     /* Filled CTA hover — 5.53:1 */
+  /* Paper + ink */
+  --paper: #F5F1E8;
+  --paper-soft: #EEE8DC;
+  --paper-deep: #E4DCCB;
+  --card: #FBF8F2;
+  --ink: #121110;
+  --ink-2: #33302C;
+  --ink-3: #5A564F;             /* 6.1:1 on paper */
+  --ink-4: #6E6A62;             /* 4.7:1 on paper */
+  --line: #DCD3C2;
+  --line-strong: #C7BCA8;
 
-  /* ─── Neutrals (warm) ────────────────────────────────────────────── */
-  --paper: #F5F1E8;             /* Warm off-white — light mode bg */
-  --paper-soft: #EFEADF;        /* Recessed bg in light mode */
-  --paper-deep: #E6E0D2;        /* Card divider in light mode */
+  /* Dark surfaces (code, lightbox, terminal) */
+  --void: #121110;
+  --void-soft: #1A1816;
+  --void-deep: #211F1C;
+  --void-edge: #2E2B27;
+  --bone: #F1ECDD;
+  --bone-2: #C3BDB0;
+  --bone-3: #8F897E;
+  --bone-4: #4D4A45;
 
-  --ink: #0E0E0E;               /* Graphite black — text on paper */
-  --ink-2: #2A2A2A;             /* Secondary text on paper */
-  --ink-3: #5C5C5C;             /* Tertiary text on paper */
-  /* Was #8A8A8A, which read at 3.06:1 on paper — below the 4.5:1 AA floor
-     for body-size text, and it is used for body-size text all over the site.
-     #6E6E6E clears it at 4.57:1 while staying clearly quieter than ink-3. */
-  --ink-4: #6E6E6E;             /* Quaternary / disabled */
+  --ok: #2E7D5C;
+  --warn: #C28A1A;
+  --danger: #C13A2A;
 
-  /* ─── Neutrals (cool / dark mode) ────────────────────────────────── */
-  --void: #0A0A0B;              /* Deep graphite — dark mode bg */
-  --void-soft: #111114;         /* Recessed bg in dark mode */
-  --void-deep: #18181D;         /* Cards / elevated surfaces */
-  --void-edge: #23232A;         /* Borders / dividers */
-
-  --bone: #F1ECDD;              /* Off-white text on void */
-  --bone-2: #B8B4A8;            /* Secondary text on void */
-  --bone-3: #7A7770;            /* Tertiary text on void */
-  --bone-4: #4D4B47;            /* Quaternary on void */
-
-  /* ─── Semantic ───────────────────────────────────────────────────── */
-  --ok:      #2E7D5C;
-  --warn:    #C28A1A;
-  --danger:  #C13A2A;
-
-  /* ─── Borders ────────────────────────────────────────────────────── */
-  --hairline:        rgba(14, 14, 14, 0.08);
-  --hairline-strong: rgba(14, 14, 14, 0.16);
-  --hairline-on-void:        rgba(241, 236, 221, 0.08);
+  --hairline: rgba(18, 17, 16, 0.09);
+  --hairline-strong: rgba(18, 17, 16, 0.18);
+  --hairline-on-void: rgba(241, 236, 221, 0.08);
   --hairline-on-void-strong: rgba(241, 236, 221, 0.16);
 
-  /* ─── Spacing (8pt grid) ─────────────────────────────────────────── */
-  --space-1:  4px;
-  --space-2:  8px;
-  --space-3:  12px;
-  --space-4:  16px;
-  --space-5:  20px;
-  --space-6:  24px;
-  --space-8:  32px;
-  --space-10: 40px;
-  --space-12: 48px;
-  --space-16: 64px;
-  --space-20: 80px;
-  --space-24: 96px;
-  --space-32: 128px;
-  --space-40: 160px;
+  /* Older components still read these names */
+  --font-inter: var(--font-figtree);
+  --font-jetbrains: var(--font-plex-mono);
+  --font-fraunces: var(--font-archivo);
 
-  /* ─── Typography ─────────────────────────────────────────────────── */
-  --text-hero:    clamp(48px, 9vw, 132px);
-  --text-display: clamp(36px, 6vw, 72px);
-  --text-h1:      clamp(32px, 4.5vw, 56px);
-  --text-h2:      clamp(24px, 3vw, 36px);
-  --text-h3:      clamp(20px, 2vw, 24px);
-  --text-lead:    clamp(17px, 1.5vw, 20px);
-  --text-body:    16px;
-  --text-small:   14px;
-  --text-label:   12px;
-  --text-mono:    13px;
-
-  --leading-tight:    1.05;
-  --leading-snug:     1.2;
-  --leading-normal:   1.5;
-  --leading-relaxed:  1.65;
-
-  --tracking-tightest: -0.04em;
-  --tracking-tight:    -0.02em;
-  --tracking-normal:   0;
-  --tracking-wide:     0.04em;
-  --tracking-label:    0.12em;
-
-  /* ─── Chrome ─────────────────────────────────────────────────────── */
-  /* The sticky header's rendered height. The hero subtracts it so "one
-     screen" actually means one screen; keep in sync with <Nav>'s padding. */
-  --nav-h: 84px;
-
-  /* ─── Container widths ───────────────────────────────────────────── */
-  --container-xs:    480px;
-  --container-sm:    640px;
-  --container-md:    768px;
-  --container-lg:    1024px;
-  --container-base:  1280px;
-  --container-wide:  1440px;
-
-  /* ─── Motion ─────────────────────────────────────────────────────── */
-  --ease-out-expo:   cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out:     cubic-bezier(0.65, 0, 0.35, 1);
-  --ease-out-quart:  cubic-bezier(0.25, 1, 0.5, 1);
-
-  --dur-fast:        180ms;
-  --dur-base:        320ms;
-  --dur-slow:        640ms;
-  --dur-cinematic:   1100ms;
+  --nav-h: 64px;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 }
-
-/* ─── TAILWIND THEME WIRING ─────────────────────────────────────────────
-   Expose tokens to Tailwind so we can use them as utilities.
-   ─────────────────────────────────────────────────────────────────── */
 
 @theme inline {
-  /* Colors — kept short so utilities read clean: bg-signal, text-ink, etc. */
-  --color-signal:        var(--signal);
-  --color-signal-hi:     var(--signal-hi);
-  --color-signal-low:    var(--signal-low);
-  --color-signal-dim:    var(--signal-dim);
-  --color-signal-glow:   var(--signal-glow);
-  --color-signal-cta:    var(--signal-cta);
+  --color-signal: var(--signal);
+  --color-signal-hi: var(--signal-hi);
+  --color-signal-low: var(--signal-low);
+  --color-signal-dim: var(--signal-dim);
+  --color-signal-glow: var(--signal-glow);
+  --color-signal-cta: var(--signal-cta);
   --color-signal-cta-hi: var(--signal-cta-hi);
+  --color-accent: var(--accent);
 
-  --color-paper:         var(--paper);
-  --color-paper-soft:    var(--paper-soft);
-  --color-paper-deep:    var(--paper-deep);
+  --color-paper: var(--paper);
+  --color-paper-soft: var(--paper-soft);
+  --color-paper-deep: var(--paper-deep);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-ink-4: var(--ink-4);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
 
-  --color-ink:           var(--ink);
-  --color-ink-2:         var(--ink-2);
-  --color-ink-3:         var(--ink-3);
-  --color-ink-4:         var(--ink-4);
+  --color-void: var(--void);
+  --color-void-soft: var(--void-soft);
+  --color-void-deep: var(--void-deep);
+  --color-void-edge: var(--void-edge);
+  --color-bone: var(--bone);
+  --color-bone-2: var(--bone-2);
+  --color-bone-3: var(--bone-3);
+  --color-bone-4: var(--bone-4);
 
-  --color-void:          var(--void);
-  --color-void-soft:     var(--void-soft);
-  --color-void-deep:     var(--void-deep);
-  --color-void-edge:     var(--void-edge);
-
-  --color-bone:          var(--bone);
-  --color-bone-2:        var(--bone-2);
-  --color-bone-3:        var(--bone-3);
-  --color-bone-4:        var(--bone-4);
-
-  --color-ok:            var(--ok);
-  --color-warn:          var(--warn);
-  --color-danger:        var(--danger);
-
-  --color-hairline:        var(--hairline);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
+  --color-hairline: var(--hairline);
   --color-hairline-strong: var(--hairline-strong);
-  --color-hairline-void:        var(--hairline-on-void);
+  --color-hairline-void: var(--hairline-on-void);
   --color-hairline-void-strong: var(--hairline-on-void-strong);
 
-  /* Typography */
-  --font-display: var(--font-fraunces);
-  --font-sans:    var(--font-inter);
-  --font-mono:    var(--font-jetbrains);
+  --font-display: var(--font-archivo);
+  --font-sans: var(--font-figtree);
+  --font-mono: var(--font-plex-mono);
 
-  --text-hero:    var(--text-hero);
-  --text-display: var(--text-display);
-  --text-h1:      var(--text-h1);
-  --text-h2:      var(--text-h2);
-  --text-h3:      var(--text-h3);
-  --text-lead:    var(--text-lead);
-
-  --tracking-tightest: var(--tracking-tightest);
-  --tracking-tight:    var(--tracking-tight);
-  --tracking-wide:     var(--tracking-wide);
-  --tracking-label:    var(--tracking-label);
-
-  --leading-tight:   var(--leading-tight);
-  --leading-snug:    var(--leading-snug);
-  --leading-normal:  var(--leading-normal);
-  --leading-relaxed: var(--leading-relaxed);
-
-  /* Spacing — extends Tailwind's defaults with semantic large sizes */
-  --spacing-section:    var(--space-24);
-  --spacing-section-sm: var(--space-16);
-
-  /* Containers */
-  --container-base: var(--container-base);
-  --container-wide: var(--container-wide);
+  --spacing-section: 96px;
+  --spacing-section-sm: 64px;
 }
 
-/* ─── BASE STYLES ──────────────────────────────────────────────────────
-   Lean — only what every page needs. Component styles live in components.
-   ─────────────────────────────────────────────────────────────────── */
+/* ─── BASE ────────────────────────────────────────────────────────────── */
 
 *,
 *::before,
@@ -207,25 +117,29 @@ html {
   -webkit-text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-  /* Lenis manages scroll. Keep native scroll-behavior off so it doesn't fight. */
   scroll-behavior: auto;
+  scroll-padding-top: calc(var(--nav-h) + 16px);
 }
 
 body {
   margin: 0;
-  background: var(--paper);
   color: var(--ink);
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-  font-feature-settings: "ss01", "cv01", "cv11";
   font-size: 16px;
-  line-height: var(--leading-normal);
+  line-height: 1.6;
+  /* Paper: a static, very light tooth on the body itself. No fixed blend
+     layer over the page, so scrolling never repaints a full-screen filter. */
+  background-color: var(--paper);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23g)' opacity='0.05'/></svg>");
 }
 
-/* Form inputs — let the browser handle focus/keyboard natively.
-   touch-action: manipulation tells the OS to process taps immediately
-   (show keyboard) even when a parent has touch-action: none from Lenis.
-   font-size: 16px minimum prevents iOS Safari from auto-zooming on focus. */
+h1, h2, h3, h4 {
+  text-wrap: balance;
+}
+p, li {
+  text-wrap: pretty;
+}
+
 input,
 textarea,
 select,
@@ -238,17 +152,17 @@ select {
   font-size: max(16px, 1em);
 }
 
-/* Selection — quietly branded */
 ::selection {
   background: var(--signal);
   color: var(--paper);
 }
 
-/* Tactile press feedback on touch devices only. Hover states never fire on
-   a finger, so taps feel unacknowledged — give every button and link-button
-   a subtle press-shrink and kill the default blue tap-highlight flash. Scoped
-   to (hover: none) so desktop hover styling is untouched. Inline text links
-   ignore transform (inline boxes), so only the real CTAs/cards respond. */
+:focus-visible {
+  outline: 2px solid var(--signal-cta);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
 @media (hover: none) {
   a,
   button,
@@ -256,54 +170,16 @@ select {
     -webkit-tap-highlight-color: transparent;
   }
   a[href]:active,
-  button:not(:disabled):active,
-  [role="button"]:active {
-    transform: scale(0.97);
+  button:not(:disabled):active {
+    transform: scale(0.98);
     transition: transform 0.09s ease;
   }
 }
 
-/* Scrollbar — narrow, neutral. Lenis handles smoothness. */
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb {
-  background: var(--hairline-strong);
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover { background: var(--ink-4); }
+::-webkit-scrollbar-thumb { background: var(--hairline-strong); border-radius: 4px; }
 
-/* Command-terminal first-visit hint entrance (used via a motion-safe:
-   animate-[term-hint-in_...] utility on the hint chip). */
-@keyframes term-hint-in {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-/* Soft attention pulse — runs twice after the hint settles, then rests. */
-@keyframes term-hint-pulse {
-  0%, 100% { transform: scale(1); }
-  50%      { transform: scale(1.035); }
-}
-
-/* Terminal caret blink (skills mini-terminal on mobile). The global
-   reduced-motion rule would freeze this at the LAST keyframe (invisible),
-   so an explicit override pins it to a visible static caret instead. */
-@keyframes term-caret-blink {
-  0%, 49%   { opacity: 1; }
-  50%, 100% { opacity: 0; }
-}
-.term-caret {
-  color: var(--signal);
-  animation: term-caret-blink 1.1s step-end infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .term-caret {
-    animation: none !important;
-    opacity: 1 !important;
-  }
-}
-
-/* Reduced-motion — kill all transforms & long transitions when requested */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -315,99 +191,174 @@ select {
   }
 }
 
-/* ─── UTILITIES ────────────────────────────────────────────────────────
-   Hand-built — only the ones we'll actually reuse. Resist adding more.
-   ─────────────────────────────────────────────────────────────────── */
+/* ─── LAYOUT UTILITIES ────────────────────────────────────────────────── */
 
+@utility container-site {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 20px;
+  @media (min-width: 768px) {
+    padding-inline: 40px;
+  }
+}
+
+/* Older pages/components still use these two names. */
 @utility container-base {
   width: 100%;
-  max-width: var(--container-base);
+  max-width: 1200px;
   margin-inline: auto;
-  padding-inline: var(--space-6);
+  padding-inline: 20px;
+  @media (min-width: 768px) {
+    padding-inline: 40px;
+  }
 }
-@media (min-width: 768px) {
-  .container-base { padding-inline: var(--space-10); }
-}
-
 @utility container-wide {
   width: 100%;
-  max-width: var(--container-wide);
+  max-width: 1320px;
   margin-inline: auto;
-  padding-inline: var(--space-6);
+  padding-inline: 20px;
+  @media (min-width: 768px) {
+    padding-inline: 40px;
+  }
 }
 
 @utility hairline {
   border: 1px solid var(--hairline);
 }
-
 @utility hairline-b {
   border-bottom: 1px solid var(--hairline);
 }
 
-/* ─── PAPER TEXTURE (site-wide) ────────────────────────────────────────
-   One fixed sheet the whole site is "drawn on". Sits at z-60: above every
-   page surface (opaque bg-paper panels would otherwise punch holes in it)
-   but below the functional overlays — terminal chip (80), cursor (90),
-   terminal (95), route transition (100). Multiply blend means it darkens
-   the warm paper by a few percent and vanishes into dark ink/graphite, so
-   text contrast is never reduced.
-   Layers, back to front:
-     1. vignette        — soft edge darkening, cinematic desk-lamp falloff
-     2. fibers          — anisotropic streaks, the pulp direction of the sheet
-     3. mottling        — low-frequency clouds, handmade-paper unevenness
-     4. tooth grain     — fine speckle the pencil would catch on
-   Per-layer strength is baked into each SVG's rect opacity; the element's
-   own opacity is the single master knob. */
-.paper-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  mix-blend-mode: multiply;
-  opacity: 0.17;
-  background-image:
-    radial-gradient(ellipse 130% 110% at 50% 42%, transparent 60%, rgba(26, 24, 21, 0.6) 100%),
-    /* Graphite smudges — asymmetric hand-shaded patches, the side of a
-       palm resting on the sheet. Deliberately uneven placement. */
-    radial-gradient(42% 30% at 5% 3%, rgba(26, 24, 21, 0.38), transparent 70%),
-    radial-gradient(26% 38% at 99% 34%, rgba(26, 24, 21, 0.22), transparent 70%),
-    radial-gradient(36% 26% at 10% 98%, rgba(26, 24, 21, 0.3), transparent 70%),
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='700' height='700'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.004 0.12' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23f)' opacity='0.25'/></svg>"),
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='560' height='560'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='0.012' numOctaves='5' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23m)' opacity='0.35'/></svg>"),
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23g)' opacity='0.55'/></svg>");
-  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 700px 700px, 560px 560px, 220px 220px;
+/* Small section label — sentence case, quiet. Replaces the old tracked
+   uppercase mono eyebrows. */
+@utility kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 13px;
+  color: var(--ink-3);
+  &::before {
+    content: "";
+    width: 22px;
+    height: 1.5px;
+    background: var(--signal-cta);
+  }
 }
 
-/* ─── HAND-DRAWN UI ────────────────────────────────────────────────────
-   Pencil-built interface primitives. Shapes wobble the way a hand cuts
-   them; hovers underline the way a hand annotates. Pair with the sketch
-   marks in src/components/ui/sketch-marks.tsx.
-   ─────────────────────────────────────────────────────────────────── */
+/* Display headings: Archivo at its widest and heavy. Wide letters need
+   less negative tracking than narrow ones. */
+@utility display-xl {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 800;
+  font-stretch: 125%;
+  font-size: clamp(33px, 5.8vw, 76px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+@utility display-lg {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 780;
+  font-stretch: 122%;
+  font-size: clamp(27px, 3.8vw, 46px);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+@utility display-md {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 740;
+  font-stretch: 115%;
+  font-size: clamp(21px, 2.3vw, 28px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
 
-/* Wobbly hand-cut button shape + graphite outline. Drop on any button
-   or CTA link; keeps whatever fill it already has.
-   Hover re-traces the shape (the wobble shifts, like a hand going over
-   the outline again); press squishes into the paper. Both stay subtle. */
-@utility sketch-btn {
-  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
-  border: 1.5px solid rgba(14, 14, 14, 0.35);
-  transition:
-    border-radius 260ms ease-out,
-    transform 140ms ease-out,
-    background-color 300ms,
-    color 300ms,
-    border-color 300ms;
-}
-.sketch-btn:hover {
-  border-radius: 15px 225px 15px 255px / 255px 15px 225px 15px;
-  border-color: rgba(14, 14, 14, 0.5);
-}
-.sketch-btn:active {
-  transform: scale(0.97);
+/* Horizontal snap row on phones; normal grid takes over from md up. */
+@utility swipe-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 86%;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+  margin-inline: -20px;
+  padding-inline: 20px;
+  scroll-padding-inline: 20px;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  & > * {
+    scroll-snap-align: start;
+  }
 }
 
-/* Pencil underline on hover — the wavy double stroke from SketchUnderline
-   as a data-URI, so any inline link can take it without extra markup. */
+/* ─── RECEIPTS ────────────────────────────────────────────────────────── */
+
+/* A printed slip: off-white, mono, dashed rules, torn zig-zag bottom. */
+@utility receipt-slip {
+  background: #FFFDF8;
+  color: #1a1817;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 13px;
+  line-height: 1.55;
+  padding: 16px 18px 24px;
+  box-shadow: 0 1px 0 #e6dfd0, 0 14px 30px -18px rgba(0, 0, 0, 0.45);
+  -webkit-mask:
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 12px 7px repeat-x,
+    linear-gradient(#000, #000) top / 100% calc(100% - 7px) no-repeat;
+  mask:
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 12px 7px repeat-x,
+    linear-gradient(#000, #000) top / 100% calc(100% - 7px) no-repeat;
+}
+
+/* The number itself: dotted orange underline says "tap me". */
+@utility proof-number {
+  /* A solid orange rule under the figure that fills in as a highlighter
+     on hover / while its receipt is open. */
+  background-image: linear-gradient(var(--signal-dim), var(--signal-dim)),
+    linear-gradient(var(--signal-cta), var(--signal-cta));
+  background-size: 100% 0%, 100% 2px;
+  background-position: 0 100%, 0 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 0.06em;
+  transition: background-size 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  &:hover,
+  &[aria-expanded="true"] {
+    background-size: 100% 42%, 100% 2px;
+  }
+}
+
+@keyframes receipt-in {
+  from { transform: translateY(-8px) scaleY(0.94); opacity: 0.4; }
+  to   { transform: none; opacity: 1; }
+}
+@keyframes sheet-in {
+  from { transform: translateY(100%); }
+  to   { transform: none; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Code blocks scroll sideways on phones with a fade hint at the edge. */
+@media (max-width: 767px) {
+  .scroll-hint-x-dark {
+    background-image:
+      linear-gradient(to left, var(--void) 44px, transparent 88px),
+      linear-gradient(to left, var(--void) 6px, rgba(18, 17, 16, 0.85) 20px, transparent 44px);
+    background-position: right center, right center;
+    background-size: 88px 100%, 44px 100%;
+    background-repeat: no-repeat, no-repeat;
+    background-attachment: local, scroll;
+  }
+}
+
+/* Kept for components that still use the pencil underline on hover. */
 @utility sketch-link {
   position: relative;
 }
@@ -421,89 +372,676 @@ select {
   pointer-events: none;
   opacity: 0;
   transition: opacity 160ms ease-out;
-  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'><g fill='none' stroke='rgba(14,14,14,0.75)' stroke-linecap='round'><path d='M3 7 Q 28 3, 55 6.5 T 110 6 T 165 7 L 197 6' stroke-width='1.6'/><path d='M8 10 Q 50 7.5, 90 10.5 T 160 10 L 192 9.5' stroke-width='1' opacity='0.55'/></g></svg>") center / 100% 100% no-repeat;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'><g fill='none' stroke='rgba(18,17,16,0.7)' stroke-linecap='round'><path d='M3 7 Q 28 3, 55 6.5 T 110 6 T 165 7 L 197 6' stroke-width='1.6'/></g></svg>") center / 100% 100% no-repeat;
 }
 .sketch-link:hover::after,
-.sketch-link:focus-visible::after,
-/* Touch has no hover — the press shows the pencil underline instead */
-.sketch-link:active::after {
+.sketch-link:focus-visible::after {
   opacity: 1;
 }
 
-/* Hand-drawn card frame — replaces a clean 1px hairline border with the
-   imperfect SketchFrame rectangle, stretched to the card's aspect ratio.
-   vector-effect keeps the stroke weight constant while the box stretches.
-   On hover a second, slightly-offset trace fades in over the first — the
-   hand going over the frame again, darkening it. */
-@utility sketch-edge {
-  position: relative;
+@keyframes term-hint-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
-.sketch-edge::after {
-  content: "";
-  position: absolute;
-  inset: -3px;
-  pointer-events: none;
-  z-index: 2;
-  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 260' preserveAspectRatio='none'><g fill='none' stroke='rgba(14,14,14,0.5)' stroke-width='1.7' stroke-linecap='round'><path vector-effect='non-scaling-stroke' d='M4 5 Q 70 1.5, 100 3 T 196 5'/><path vector-effect='non-scaling-stroke' d='M196 4 Q 198.5 90, 197 130 T 195 256'/><path vector-effect='non-scaling-stroke' d='M197 255 Q 130 258.5, 100 257 T 3 255'/><path vector-effect='non-scaling-stroke' d='M4 256 Q 1.5 170, 3 130 T 5 4'/></g></svg>") center / 100% 100% no-repeat;
-}
-.sketch-edge::before {
-  content: "";
-  position: absolute;
-  inset: -3px;
-  pointer-events: none;
-  z-index: 2;
-  opacity: 0;
-  transition: opacity 280ms ease-out;
-  /* Second trace — same frame, wobbles bowed the other way */
-  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 260' preserveAspectRatio='none'><g fill='none' stroke='rgba(14,14,14,0.45)' stroke-width='1.4' stroke-linecap='round'><path vector-effect='non-scaling-stroke' d='M4 4 Q 60 6, 105 4.5 T 196 3.5'/><path vector-effect='non-scaling-stroke' d='M197 5 Q 195 80, 196.5 140 T 196 255'/><path vector-effect='non-scaling-stroke' d='M196 256 Q 140 254, 95 255.5 T 4 256.5'/><path vector-effect='non-scaling-stroke' d='M3 255 Q 5 180, 3.5 120 T 4 5'/></g></svg>") center / 100% 100% no-repeat;
-}
-.sketch-edge:hover::before {
-  opacity: 1;
+@keyframes term-hint-pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.035); }
 }
 
-/* ─── MOBILE SCROLL HINTS ──────────────────────────────────────────────
-   Right-edge fade on horizontally-scrolling code blocks, so cut-off lines
-   read as "scrollable" instead of "broken". CSS-only scroll shadows:
-   the background-attachment:local cover layer scrolls WITH the content
-   and slides over the fixed shadow once you reach the end — the hint
-   hides itself. Backgrounds sit under the glyphs, never covering text.
-   Layer order: cover (local) first so it paints over the shadow.
-   ─────────────────────────────────────────────────────────────────── */
-@media (max-width: 767px) {
-  /* Longhands (not the `background` shorthand) so the host element's own
-     background-color utility survives. */
-  .scroll-hint-x-dark,
-  .scroll-hint-x-light {
-    background-position: right center, right center;
-    /* Cover (local) is twice the shadow's width: solid across the whole
-       shadow zone at scroll-end, feathering out past it. */
-    background-size: 88px 100%, 44px 100%;
-    background-repeat: no-repeat, no-repeat;
-    background-attachment: local, scroll;
+/* ─── LINE DRAWINGS ───────────────────────────────────────────────────────
+   SVG strokes in a .draw wrapper all use pathLength="1" (opt out with
+   .nodraw). InView animates their dash offset when they reach the screen. */
+.draw :is(path, circle, rect):not(.nodraw) {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+/* Content rises in slightly once in view. Visible by default: only hidden
+   when JS is running and motion is allowed. */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .rise {
+    opacity: 0;
+    transform: translateY(14px);
+    transition-property: opacity, transform;
+    transition-duration: 0.6s, 0.7s;
+    transition-timing-function: cubic-bezier(0.25, 1, 0.5, 1), cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: calc(var(--d, 0) * 70ms);
   }
-  .scroll-hint-x-dark {
-    background-image:
-      linear-gradient(to left, var(--void) 44px, transparent 88px),
-      linear-gradient(to left, var(--void) 6px, rgba(10, 10, 11, 0.85) 20px, transparent 44px);
-  }
-  .scroll-hint-x-light {
-    background-image:
-      linear-gradient(to left, var(--paper) 44px, transparent 88px),
-      linear-gradient(to left, var(--paper) 6px, rgba(245, 241, 232, 0.85) 20px, transparent 44px);
+  [data-inview] .rise,
+  .rise[data-inview] {
+    opacity: 1;
+    transform: none;
   }
 }
 
-@utility grain {
-  position: relative;
-  isolation: isolate;
+/* ─── LONG-FORM TEXT (case studies, about, writing) ───────────────────── */
+.prose-doc {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--ink-2);
 }
-.grain::after {
+.prose-doc > * + * {
+  margin-top: 1em;
+}
+.prose-doc strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.prose-doc a:not([class]) {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.prose-doc ul:not([class]) {
+  padding-left: 1.1em;
+  list-style: disc;
+}
+.prose-doc ul:not([class]) > li + li {
+  margin-top: 0.4em;
+}
+.prose-doc code:not(pre code) {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.88em;
+  background: var(--paper-deep);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+  color: var(--ink);
+}
+@media (min-width: 768px) {
+  .prose-doc { font-size: 18px; }
+}
+
+@keyframes flow {
+  to { stroke-dashoffset: -26; }
+}
+
+/* Every use of the display face gets the same voice, whatever weight or
+   tracking utility sits next to it. */
+.font-display {
+  font-weight: 760;
+  font-stretch: 118%;
+  letter-spacing: -0.025em;
+}
+/* Figures line up in tables, receipts and proof numbers. */
+.font-mono,
+.proof-number {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Pencil underline under a hero word: drawn once on load. */
+.scribble {
+  position: relative;
+  white-space: nowrap;
+}
+.scribble svg {
+  position: absolute;
+  left: -2%;
+  bottom: -0.12em;
+  width: 104%;
+  height: 0.32em;
+  overflow: visible;
+  pointer-events: none;
+}
+.scribble path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scribble path {
+    animation: scribble-draw 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.5s both;
+  }
+  .scribble path + path {
+    animation-delay: 0.85s;
+  }
+}
+@keyframes scribble-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* Tracklane: the version being built shows moving diagonal stripes. */
+.segment-building::after {
   content: "";
   position: absolute;
   inset: 0;
-  pointer-events: none;
-  z-index: 1;
-  opacity: 0.018;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background: repeating-linear-gradient(-45deg, var(--signal-cta) 0 5px, transparent 5px 10px);
+  background-size: 14.14px 14.14px;
 }
+@media (prefers-reduced-motion: no-preference) {
+  .segment-building::after {
+    animation: stripes 0.9s linear infinite;
+  }
+}
+@keyframes stripes {
+  to { background-position: 14.14px 0; }
+}
+
+/* Career rail: the hairline draws downward when the list is reached. */
+.career-rail::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.4em;
+  bottom: 0.4em;
+  width: 1px;
+  background: var(--line-strong);
+  transform-origin: top;
+}
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .career-rail::before {
+    transform: scaleY(0);
+    transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .career-rail[data-inview]::before {
+    transform: scaleY(1);
+  }
+}
+
+/* Exam diagram: an overloaded server trembles. */
+.ef-shake {
+  animation: ef-shake 0.18s linear infinite;
+}
+@keyframes ef-shake {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-1.5px, 0.5px); }
+  75% { transform: translate(1.5px, -0.5px); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Text link whose underline grows from the left on hover. */
+.link-slide {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1.5px;
+  background-position: 0 calc(100% - 8px);
+  background-repeat: no-repeat;
+  transition: background-size 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.link-slide:hover,
+.link-slide:focus-visible {
+  background-size: 100% 1.5px;
+}
+@media (hover: none) {
+  .link-slide { background-size: 100% 1.5px; }
+}
+
+@keyframes pop {
+  0% { transform: scale(0.6); }
+  100% { transform: scale(1); }
+}
+@keyframes bubble-in {
+  from { opacity: 0; transform: translateY(6px) scale(0.85); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Hero portrait tilt (TiltCard). */
+.tilt-card {
+  position: relative;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+.tilt-card[data-tilt] {
+  transition-duration: 0.12s;
+}
+.tilt-light {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at var(--lx, 50%) var(--ly, 30%), rgb(255 255 255 / 0.32), transparent 55%);
+  transition: opacity 0.4s;
+}
+.tilt-card[data-tilt] .tilt-light {
+  opacity: 1;
+}
+
+/* Magnetic CTA springs back when released. */
+.magnetic {
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Shared press feedback: everything tappable sinks a little. */
+@media (prefers-reduced-motion: no-preference) {
+  .press {
+    transition-property: transform, background-color, border-color, color, box-shadow;
+    transition-duration: 0.2s;
+  }
+  .press:active {
+    transform: scale(0.97);
+  }
+}
+
+/* Primary button: a sheen sweeps across on hover. */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.28) 50%, transparent 65%);
+  transform: translateX(-120%);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .btn-sheen:hover::after {
+    transform: translateX(120%);
+    transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+/* Work card: the motif panel warms and the line drawing drifts on hover. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .group:hover .motif-drift {
+    transform: translateY(-3px) scale(1.025);
+  }
+}
+.motif-drift {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Reading progress on case studies: a thin orange line under the header,
+   driven by the page scroll itself (no JS). Browsers without scroll
+   timelines simply don't show it. */
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--signal-cta);
+  transform-origin: left;
+  transform: scaleX(0);
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    display: block;
+    animation: grow-x linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes grow-x {
+  to { transform: scaleX(1); }
+}
+
+/* Case-study header art settles in once on load. */
+@media (prefers-reduced-motion: no-preference) {
+  .case-art img {
+    animation: art-in 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+@keyframes art-in {
+  from { opacity: 0; transform: scale(1.04); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Work index gyroscope: a slow, barely-there sway, faster on hover. */
+@media (prefers-reduced-motion: no-preference) {
+  .spin-slow img {
+    animation: sway 7s ease-in-out infinite;
+    transform-origin: 50% 85%;
+  }
+  .spin-slow:hover img {
+    animation-duration: 2.4s;
+  }
+}
+@keyframes sway {
+  0%, 100% { transform: rotate(-2.5deg); }
+  50% { transform: rotate(2.5deg); }
+}
+
+/* ─── Liquid nav pill (LiquidNav) ─────────────────────────────────────────
+   A frosted glass pill. Moving right, the right edge leads and the left
+   edge follows a beat later (and the reverse moving left), so the pill
+   stretches between links and lands with a small overshoot. */
+.liquid-nav {
+  background: rgb(18 17 16 / 0.035);
+  box-shadow: inset 0 0 0 1px rgb(18 17 16 / 0.05);
+}
+.liquid-pill {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.92), rgb(255 255 255 / 0.7));
+  box-shadow:
+    0 1px 1px rgb(18 17 16 / 0.06),
+    0 6px 16px -6px rgb(18 17 16 / 0.22),
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    inset 0 -1px 0 rgb(18 17 16 / 0.05);
+  backdrop-filter: blur(8px) saturate(1.4);
+  opacity: 0;
+  transform: scale(0.9);
+  transition:
+    opacity 0.25s ease,
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.liquid-pill[data-show] {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .liquid-pill[data-dir="right"] {
+    transition:
+      right 0.32s cubic-bezier(0.34, 1.3, 0.64, 1),
+      left 0.52s cubic-bezier(0.34, 1.25, 0.64, 1) 0.06s,
+      opacity 0.25s ease,
+      transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .liquid-pill[data-dir="left"] {
+    transition:
+      left 0.32s cubic-bezier(0.34, 1.3, 0.64, 1),
+      right 0.52s cubic-bezier(0.34, 1.25, 0.64, 1) 0.06s,
+      opacity 0.25s ease,
+      transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+}
+
+/* Live status: a heartbeat trace that keeps travelling. */
+.pulse-trace path {
+  stroke-dasharray: 0.35 0.65;
+  stroke-dashoffset: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pulse-trace path {
+    animation: pulse-run 1.8s linear infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pulse-trace path { stroke-dasharray: none; }
+}
+@keyframes pulse-run {
+  to { stroke-dashoffset: 0; }
+}
+/* In development: a short striped bar that keeps moving. */
+.build-mini::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: repeating-linear-gradient(-45deg, currentColor 0 3px, transparent 3px 6px);
+  border-radius: inherit;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .build-mini::after { animation: build-slide 1.6s ease-in-out infinite alternate; }
+}
+@keyframes build-slide {
+  from { transform: translateX(-10%); width: 30%; }
+  to   { transform: translateX(60%); width: 50%; }
+}
+
+/* ─── Award prints (AwardCard) ──────────────────────────────────────────── */
+.award-print {
+  padding: 7px 7px 6px;
+  border-radius: 10px;
+  background: #fffdf8;
+  box-shadow: 0 1px 2px rgb(18 17 16 / 0.08), 0 18px 34px -18px rgb(18 17 16 / 0.45);
+  text-align: left;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s;
+}
+.award-print--photo { left: 5%; top: 9%; width: 57%; z-index: 2; transform: rotate(-4deg); }
+.award-print--cert  { right: 5%; top: 20%; width: 46%; z-index: 1; transform: rotate(5deg); }
+@media (hover: hover) {
+  .group\/desk:hover .award-print--photo { transform: rotate(-7deg) translate(-8px, -4px); }
+  .group\/desk:hover .award-print--cert  { transform: rotate(8deg) translate(10px, 2px); }
+  .award-print:hover { z-index: 3; box-shadow: 0 2px 4px rgb(18 17 16 / 0.1), 0 30px 50px -22px rgb(18 17 16 / 0.55); }
+}
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .award-desk:not([data-inview]) .award-print { opacity: 0; transform: translateY(-36px) rotate(0deg); }
+  .award-desk[data-inview] .award-print {
+    animation: print-drop 0.9s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+  }
+  .award-desk[data-inview] .award-print--cert { animation-delay: 0.14s; }
+}
+@keyframes print-drop {
+  from { opacity: 0; translate: 0 -36px; rotate: 0deg; }
+  to   { opacity: 1; translate: 0 0; rotate: 0deg; }
+}
+
+/* ─── Career rail: an orange fill follows your scroll down the line ─────── */
+.career-rail::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.4em;
+  bottom: 0.4em;
+  width: 2px;
+  margin-left: -0.5px;
+  background: var(--signal-cta);
+  transform-origin: top;
+  transform: scaleY(0);
+  display: none;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .career-rail::after {
+      display: block;
+      animation: grow-y linear both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 65%;
+    }
+    .career-rail > li {
+      animation: entry-slide linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 70%;
+    }
+  }
+}
+@keyframes grow-y { to { transform: scaleY(1); } }
+@keyframes entry-slide {
+  from { opacity: 0.25; transform: translateX(18px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ═══ Motion layer ═════════════════════════════════════════════════════════
+   CSS handles load-time and hover motion (runs off the main thread);
+   Framer Motion handles springs, scroll-linked and pointer-driven motion. */
+
+/* Hero headline: words rise out of their own line, one after another. */
+.hero-words .w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+.hero-words .w > span,
+.hero-words .w-free {
+  display: inline-block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-words .w > span {
+    animation: word-up 1s var(--ease-out-expo) both;
+    animation-delay: calc(60ms + var(--i) * 55ms);
+  }
+  .hero-words .w-free {
+    animation: word-pop 1s var(--ease-out-expo) both;
+    animation-delay: calc(60ms + var(--i) * 55ms);
+  }
+  .hero-words .scribble path { animation-delay: 0.85s; }
+  .hero-words .scribble path + path { animation-delay: 1.15s; }
+  .hero-after {
+    animation: hero-after 0.9s var(--ease-out-expo) both;
+    animation-delay: calc(0.55s + var(--i, 0) * 90ms);
+  }
+}
+@keyframes word-up {
+  from { transform: translateY(108%) rotate(4deg); }
+}
+@keyframes word-pop {
+  from { transform: translateY(40%) scale(0.92); opacity: 0; }
+}
+@keyframes hero-after {
+  from { transform: translateY(18px); opacity: 0; }
+}
+
+/* Count-up numbers: hidden until the counter takes over (no end-number flash). */
+.count-up { font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .count-up:not([data-ready]) { opacity: 0; }
+}
+
+/* Rolling letters on call-to-action labels. */
+.roll {
+  display: inline-flex;
+  overflow: hidden;
+  line-height: 1.25;
+}
+.roll-ch {
+  position: relative;
+  display: inline-block;
+  transition: transform 0.45s var(--ease-out-expo);
+  transition-delay: calc(var(--i) * 18ms);
+}
+.roll-ch::after {
+  content: attr(data-ch);
+  position: absolute;
+  left: 0;
+  top: 100%;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .roll-host:hover .roll-ch,
+  .roll-host:focus-visible .roll-ch { transform: translateY(-100%); }
+}
+
+/* Arrow swap: the arrow leaves, a copy slides in from behind. */
+.swap-arrow {
+  position: relative;
+  display: inline-grid;
+  overflow: hidden;
+  line-height: 1;
+}
+.swap-arrow > span {
+  grid-area: 1 / 1;
+  transition: transform 0.4s var(--ease-out-expo);
+}
+.swap-arrow--out > span:last-child { transform: translate(-110%, 110%); }
+.swap-arrow--right > span:last-child { transform: translateX(-120%); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .roll-host:hover .swap-arrow--out > span:first-child { transform: translate(110%, -110%); }
+  .roll-host:hover .swap-arrow--right > span:first-child { transform: translateX(120%); }
+  .roll-host:hover .swap-arrow > span:last-child { transform: none; }
+}
+
+/* Resume pill: orange rises from the bottom on hover. */
+.fill-rise {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.fill-rise::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--signal-cta);
+  border-radius: inherit;
+  transform: translateY(101%);
+  transition: transform 0.45s var(--ease-out-expo);
+}
+@media (hover: hover) and (pointer: fine) {
+  .fill-rise:hover::before { transform: none; }
+}
+
+/* 3D pill: the cube spins a third of a turn (it lands looking the same). */
+.cube-spin {
+  transition: transform 0.7s var(--ease-out-expo);
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .roll-host:hover .cube-spin { transform: rotate(120deg) scale(1.12); }
+}
+
+/* Small hover note under a header button. */
+.hover-note {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: max-content;
+  max-width: 240px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 12.5px;
+  line-height: 1.35;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-4px) scale(0.97);
+  transform-origin: top right;
+  transition: opacity 0.16s ease, transform 0.2s var(--ease-out-expo);
+}
+@media (hover: hover) and (pointer: fine) {
+  .roll-host:hover .hover-note {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.25s;
+  }
+}
+
+/* ─── Glass ───────────────────────────────────────────────────────────────
+   One frosted material for everything that floats over the page: the header
+   bar, the phone menu, the liquid nav pill, popovers and the photo viewer
+   controls. Warm paper tint, strong blur, a light top edge, a soft shadow. */
+:root {
+  --glass-tint: rgb(250 247 240 / 0.62);
+  --glass-tint-strong: rgb(248 244 236 / 0.92);
+  --glass-edge: inset 0 1px 0 rgb(255 255 255 / 0.75), inset 0 0 0 1px rgb(255 255 255 / 0.28);
+  --glass-shadow: 0 10px 30px -18px rgb(18 17 16 / 0.35);
+  --glass-blur: blur(22px) saturate(1.7);
+}
+.glass {
+  background: var(--glass-tint);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-edge), var(--glass-shadow);
+}
+.glass-dark {
+  background: rgb(22 20 18 / 0.55);
+  -webkit-backdrop-filter: blur(22px) saturate(1.4);
+  backdrop-filter: blur(22px) saturate(1.4);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), inset 0 0 0 1px rgb(255 255 255 / 0.08);
+  color: #f5f1e8;
+}
+.glass-bar {
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.glass-bar.is-glass {
+  background: var(--glass-tint);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-bottom-color: rgb(18 17 16 / 0.07);
+  box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.5), 0 12px 32px -26px rgb(18 17 16 / 0.4);
+}
+.glass-sheet {
+  background: var(--glass-tint-strong);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass, .glass-bar.is-glass, .glass-sheet { background: var(--paper); }
+}
+
+/* 3D card: a dashed orbit ring turns around the cube on hover. */
+.world-orbit::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 20px;
+  border: 1.5px dashed rgb(206 74 13 / 0.55);
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.25s ease, transform 0.5s var(--ease-out-expo);
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .roll-host:hover .world-orbit::after { opacity: 1; transform: scale(1); animation: orbit 6s linear infinite; }
+}
+@keyframes orbit { to { transform: rotate(360deg); } }

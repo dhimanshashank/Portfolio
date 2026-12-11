@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -26,13 +26,11 @@ type Props = {
 /**
  * <ImageLightbox>
  *
- * Minimal image viewer on the dark (void) surface — same overlay grammar as
- * the command terminal: portal to body, scrim click closes, Escape closes,
- * body scroll locked while open, focus parked inside and restored on exit.
- * Arrow keys step through the set.
- *
- * Deliberately not a gallery: no zoom, no pinch, no thumbnails. It exists so
- * a recruiter can read the certificate text, and nothing more.
+ * Photo viewer over a warm, heavily blurred backdrop. Glass controls: a round
+ * close button, side arrows, and a bottom bar with the caption, thumbnails
+ * and a counter. Images slide in from the side you're heading to; on touch,
+ * drag sideways to change image. Scrim click, Escape and arrow keys work;
+ * body scroll is locked and focus is kept inside, then restored on close.
  */
 export function ImageLightbox({ images, index, onIndex, onClose, label }: Props) {
   const reduce = useReducedMotion();
@@ -41,6 +39,13 @@ export function ImageLightbox({ images, index, onIndex, onClose, label }: Props)
 
   const open = index !== null;
   const many = images.length > 1;
+  // Which way the last step went, so the next image enters from that side.
+  const [dir, setDir] = useState(1);
+  const go = (step: 1 | -1) => {
+    if (index === null) return;
+    setDir(step);
+    onIndex((index + step + images.length) % images.length);
+  };
 
   // Portals need a DOM, and createPortal can't run during SSR. This is the
   // effect-free "am I hydrated yet" read: false on the server and through
@@ -59,8 +64,10 @@ export function ImageLightbox({ images, index, onIndex, onClose, label }: Props)
         e.preventDefault();
         onClose();
       } else if (e.key === "ArrowRight" && many) {
+        setDir(1);
         onIndex((index + 1) % images.length);
       } else if (e.key === "ArrowLeft" && many) {
+        setDir(-1);
         onIndex((index - 1 + images.length) % images.length);
       }
     };
@@ -98,18 +105,22 @@ export function ImageLightbox({ images, index, onIndex, onClose, label }: Props)
   if (!mounted) return null;
 
   const img = index === null ? null : images[index];
-  const dur = reduce ? 0 : undefined;
+  const ease = [0.16, 1, 0.3, 1] as const;
+  const shift = reduce ? 0 : 70;
+  const arrowCls =
+    "glass-dark press absolute top-1/2 z-10 hidden h-12 w-12 -translate-y-1/2 place-items-center rounded-full text-[18px] transition-[transform,background-color] hover:bg-white/15 md:grid";
 
   return createPortal(
     <AnimatePresence>
       {img && (
         <motion.div
           key="lightbox-scrim"
-          className="fixed inset-0 z-[95] flex items-center justify-center bg-[var(--void)]/85 p-4 backdrop-blur-sm md:p-8"
+          className="fixed inset-0 z-[95] flex items-center justify-center p-3 md:p-8"
+          style={{ background: "rgb(20 17 14 / 0.72)", WebkitBackdropFilter: "blur(18px) saturate(1.2)", backdropFilter: "blur(18px) saturate(1.2)" }}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: dur ?? 0.18 }}
+          transition={{ duration: 0.22 }}
           onMouseDown={onClose}
         >
           <motion.div
@@ -117,72 +128,115 @@ export function ImageLightbox({ images, index, onIndex, onClose, label }: Props)
             role="dialog"
             aria-modal="true"
             aria-label={label}
-            className="flex w-full max-w-[1100px] flex-col items-center"
-            initial={{ opacity: 0, y: 10, scale: 0.985 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 10, scale: 0.985 }}
-            transition={{ duration: dur ?? 0.22, ease: [0.16, 1, 0.3, 1] }}
+            className="relative flex w-full max-w-[1120px] flex-col items-center"
+            initial={{ opacity: 0, transform: reduce ? "none" : "translateY(16px) scale(0.96)" }}
+            animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
+            exit={{ opacity: 0, transform: reduce ? "none" : "translateY(10px) scale(0.98)" }}
+            transition={{ duration: 0.32, ease }}
             onMouseDown={(e) => e.stopPropagation()}
           >
-            {/* Title bar — mono, matches the terminal's chrome */}
-            <div className="mb-3 flex w-full items-center justify-between gap-4 font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--bone-3)]">
-              <span>
-                {label}
-                {many && (
-                  <span className="ml-3 text-[var(--bone-4)]">
-                    {(index ?? 0) + 1} / {images.length}
-                  </span>
-                )}
-              </span>
+            {/* Top: what this is, and close */}
+            <div className="mb-4 flex w-full items-center justify-between gap-4 text-[#f5f1e8]">
+              <p className="text-[14px] font-medium text-[#f5f1e8]/80">{label}</p>
               <button
                 ref={closeRef}
                 type="button"
                 onClick={onClose}
-                className="px-2 py-1 text-[var(--bone-3)] transition-colors hover:text-[var(--bone)]"
+                aria-label="Close"
+                className="glass-dark press grid h-11 w-11 place-items-center rounded-full transition-colors hover:bg-white/15"
               >
-                Close ✕
+                <svg viewBox="0 0 16 16" className="h-4 w-4" aria-hidden>
+                  <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                </svg>
               </button>
             </div>
 
-            {/* The image itself — contained, never cropped */}
-            <div className="relative w-full">
-              <Image
-                key={img.src}
-                src={img.src}
-                alt={img.alt}
-                width={img.width}
-                height={img.height}
-                sizes="(max-width: 768px) 92vw, 1100px"
-                priority
-                className="mx-auto h-auto max-h-[74svh] w-auto max-w-full rounded-sm border border-[var(--void-edge)] object-contain"
-              />
+            {/* The image: slides in from the side you're heading to; drag on touch */}
+            <div className="relative grid h-[58svh] w-full place-items-center md:h-[66svh]">
+              <AnimatePresence initial={false} custom={dir}>
+                <motion.div
+                  key={img.src}
+                  custom={dir}
+                  className="col-start-1 row-start-1 flex h-full w-full touch-pan-y items-center justify-center"
+                  initial={{ opacity: 0, transform: `translateX(${dir * shift}px) scale(0.98)` }}
+                  animate={{ opacity: 1, transform: "translateX(0px) scale(1)" }}
+                  exit={{ opacity: 0, transform: `translateX(${-dir * shift}px) scale(0.98)` }}
+                  transition={{ duration: 0.4, ease }}
+                  drag={many ? "x" : false}
+                  dragSnapToOrigin
+                  dragElastic={0.18}
+                  onDragEnd={(_, info) => {
+                    if (info.offset.x < -70 || info.velocity.x < -450) go(1);
+                    else if (info.offset.x > 70 || info.velocity.x > 450) go(-1);
+                  }}
+                >
+                  <Image
+                    src={img.src}
+                    alt={img.alt}
+                    width={img.width}
+                    height={img.height}
+                    sizes="(max-width: 768px) 94vw, 1100px"
+                    priority
+                    draggable={false}
+                    className="h-auto max-h-full w-auto max-w-full select-none rounded-[18px] object-contain shadow-[0_40px_90px_-30px_rgba(0,0,0,0.7)] ring-1 ring-white/10"
+                  />
+                </motion.div>
+              </AnimatePresence>
 
               {many && (
                 <>
-                  <button
-                    type="button"
-                    aria-label="Previous image"
-                    onClick={() => onIndex(((index ?? 0) - 1 + images.length) % images.length)}
-                    className="absolute left-1 top-1/2 -translate-y-1/2 rounded-sm bg-[var(--void)]/70 px-3 py-4 font-mono text-[var(--bone-2)] transition-colors hover:text-[var(--bone)] md:-left-12"
-                  >
-                    ←
+                  <button type="button" aria-label="Previous image" onClick={() => go(-1)} className={arrowCls + " left-2 md:-left-16"}>
+                    <span aria-hidden>←</span>
                   </button>
-                  <button
-                    type="button"
-                    aria-label="Next image"
-                    onClick={() => onIndex(((index ?? 0) + 1) % images.length)}
-                    className="absolute right-1 top-1/2 -translate-y-1/2 rounded-sm bg-[var(--void)]/70 px-3 py-4 font-mono text-[var(--bone-2)] transition-colors hover:text-[var(--bone)] md:-right-12"
-                  >
-                    →
+                  <button type="button" aria-label="Next image" onClick={() => go(1)} className={arrowCls + " right-2 md:-right-16"}>
+                    <span aria-hidden>→</span>
                   </button>
                 </>
               )}
             </div>
 
-            {/* Caption — the claim lives in text, not baked into the JPEG */}
-            <p className="mt-4 max-w-[62ch] text-center font-mono text-[11px] leading-relaxed tracking-[0.06em] text-[var(--bone-2)]">
-              {img.caption}
-            </p>
+            {/* Bottom bar: caption, thumbnails, counter */}
+            <div className="glass-dark mt-5 flex w-full max-w-[760px] items-center gap-4 rounded-[20px] p-2.5 pl-4">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.p
+                  key={img.src}
+                  className="min-w-0 flex-1 text-[14px] leading-snug text-[#f5f1e8]/85"
+                  initial={{ opacity: 0, transform: "translateY(6px)" }}
+                  animate={{ opacity: 1, transform: "translateY(0px)" }}
+                  exit={{ opacity: 0, transform: "translateY(-6px)" }}
+                  transition={{ duration: 0.2, ease }}
+                >
+                  {img.caption}
+                </motion.p>
+              </AnimatePresence>
+              {many && (
+                <div className="flex shrink-0 items-center gap-2">
+                  {images.map((t, i) => (
+                    <button
+                      key={t.src}
+                      type="button"
+                      aria-label={`Show image ${i + 1} of ${images.length}`}
+                      aria-current={i === index ? "true" : undefined}
+                      onClick={() => {
+                        if (index === null || i === index) return;
+                        setDir(i > index ? 1 : -1);
+                        onIndex(i);
+                      }}
+                      className={
+                        "press relative h-11 w-14 overflow-hidden rounded-[10px] transition-[opacity,box-shadow] " +
+                        (i === index ? "opacity-100 ring-2 ring-[#ce4a0d]" : "opacity-55 hover:opacity-90")
+                      }
+                    >
+                      <Image src={t.src} alt="" fill sizes="56px" className="object-cover" />
+                    </button>
+                  ))}
+                  <span className="ml-1 hidden font-mono text-[12px] tabular-nums text-[#f5f1e8]/55 sm:inline">
+                    {(index ?? 0) + 1}/{images.length}
+                  </span>
+                </div>
+              )}
+            </div>
+            {many && <p className="mt-3 text-[12px] text-[#f5f1e8]/45 md:hidden">Swipe to see the next one</p>}
           </motion.div>
         </motion.div>
       )}

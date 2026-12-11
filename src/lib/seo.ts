@@ -8,9 +8,8 @@
  */
 
 import { person } from "@/lib/person";
-import { projects, type WorkProject } from "@/lib/work-data";
-import { experience, educationLine } from "@/lib/experience-data";
-import { assetUrl } from "@/lib/assets";
+import { projects, type Project } from "@/lib/work-data";
+import { currentRole, educationLine } from "@/lib/experience-data";
 
 export const BASE_URL = "https://shashankdhiman.in";
 
@@ -24,10 +23,10 @@ function personNode() {
     "@id": PERSON_ID,
     name: person.name,
     url: BASE_URL,
-    image: assetUrl("/hero/portrait-halftone2.png"),
-    jobTitle: person.role,
+    image: `${BASE_URL}/opengraph-image.jpg`,
+    jobTitle: currentRole.title,
     description:
-      "Full stack engineer based in Jalandhar, India — real-time systems, API & backend engineering, LLM/AI infrastructure. Builds the EdTech learning platform (LMS) at Masters' Union: AI proctoring, real-time messaging, and event analytics in production.",
+      "Backend and AI engineer based in Jalandhar, India, with 2 years in production at Masters' Union: online exam proctoring for 200+ students, three AI features in daily use, and a chat system for the whole learning platform.",
     email: `mailto:${person.email}`,
     address: {
       "@type": "PostalAddress",
@@ -36,8 +35,8 @@ function personNode() {
     },
     worksFor: {
       "@type": "Organization",
-      name: experience[0].org,
-      url: experience[0].href,
+      name: currentRole.org,
+      url: currentRole.orgUrl,
     },
     alumniOf: {
       "@type": "CollegeOrUniversity",
@@ -45,18 +44,18 @@ function personNode() {
     },
     sameAs: [person.github.url, person.linkedin.url, person.leetcode.url],
     knowsAbout: [
-      "Full Stack Engineering",
       "Backend Engineering",
-      "Real-time Systems",
+      "Node.js",
+      "PostgreSQL",
+      "Redis",
+      "System Design",
+      "Distributed Systems",
       "WebRTC",
       "WebSockets",
-      "Node.js",
-      "Distributed Systems",
       "Event-driven Architecture",
       "LLM Integration",
-      "AI Infrastructure",
-      "EdTech",
-      "Learning Management Systems (LMS)",
+      "AI Engineering",
+      "AWS",
     ],
   };
 }
@@ -73,7 +72,7 @@ export function siteGraph() {
         url: BASE_URL,
         name: person.name,
         description:
-          "Portfolio of Shashank Dhiman — full stack engineer. Real-time systems, APIs, LLM integration.",
+          "Portfolio of Shashank Dhiman, backend and AI engineer.",
         publisher: { "@id": PERSON_ID },
         inLanguage: "en",
       },
@@ -83,7 +82,7 @@ export function siteGraph() {
 
 /** Case-study graph — TechArticle + breadcrumbs for a /work/<slug> page. */
 export function caseStudyGraph(projectId: string) {
-  const p = projects.find((x) => x.id === projectId) as WorkProject;
+  const p = projects.find((x) => x.id === projectId) as Project;
   const url = `${BASE_URL}/work/${p.slug}`;
 
   return {
@@ -92,8 +91,8 @@ export function caseStudyGraph(projectId: string) {
       {
         "@type": "TechArticle",
         "@id": `${url}/#article`,
-        headline: `${p.title} — ${p.tagline}`,
-        description: p.blurb,
+        headline: p.title,
+        description: p.oneLiner,
         url,
         author: { "@id": PERSON_ID },
         keywords: p.stack.join(", "),

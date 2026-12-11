@@ -1,385 +1,122 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
-import {
-  SketchAsterisk,
-  SketchDivider,
-  SketchUnderline,
-} from "@/components/ui/sketch-marks";
-import { JsonLd } from "@/components/seo/json-ld";
+import { projectById, R } from "@/lib/work-data";
 import { caseStudyGraph } from "@/lib/seo";
-import { assetUrl } from "@/lib/assets";
+import { JsonLd } from "@/components/seo/json-ld";
+import { ProofNumber } from "@/components/receipt/receipt";
+import { CaseHeader, DocSection, BeforeAfter, ForEngineers, NextCase } from "@/components/case/case-parts";
+import { RoomsDemo } from "@/components/case/rooms-demo";
+import { ZoomFigure } from "@/components/case/zoom-figure";
 
 export const metadata: Metadata = {
-  title: "Doubt & Discussion — Case Study · Shashank Dhiman",
+  title: "Chat for a learning platform: four kinds of conversation, one system",
   description:
-    "Four chat surfaces — direct, group, course thread, announcement — on a single realtime layer. A general case study of the system's design.",
+    "Private questions, study groups, class discussions and announcements on one chat system. Replies 70% faster, messages delivered in under 100ms.",
   alternates: { canonical: "/work/messaging-system" },
 };
 
-/**
- * /work/messaging-system
- *
- * General case study — no API routes, no specific filenames, no internal
- * jargon. Just the design story: what the product needed, why one realtime
- * layer beat four separate ones, how delivery and read-tracking work, and
- * the small UX move that made the product feel native.
- *
- * Composition is deliberately lean — editorial sections + the real
- * architecture image. No pinned animations, no scroll choreography. The
- * proctoring case study earns the production polish; this one is a quieter
- * read at the same visual register.
- */
-export default function MessagingCaseStudy() {
+export default function MessagingCase() {
+  const p = projectById("messaging")!;
   return (
-    <main className="bg-paper">
+    <article>
       <JsonLd data={caseStudyGraph("messaging")} />
-      {/* ─── Hero ────────────────────────────────────────────────────── */}
-      <section className="container-wide pt-20 pb-12 md:pt-28 md:pb-16">
-        <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-ink-3 mb-8">
-          <span className="text-signal">▍</span> Case Study · Doubt &amp; Discussion
-        </p>
+      <CaseHeader project={p} kicker="Case study · about 4 minutes" />
 
-        <h1
-          className="font-display italic text-ink"
-          style={{
-            fontSize: "clamp(36px, 5.4vw, 76px)",
-            lineHeight: 1.05,
-            letterSpacing: "-0.025em",
-            wordSpacing: "0.04em",
-            fontWeight: 400,
-            maxWidth: "18ch",
-          }}
-        >
-          Four chat types,{" "}
-          <span className="relative inline-block whitespace-nowrap">
-            <span className="not-italic">one</span>
-            <span
-              aria-hidden
-              className="pointer-events-none absolute left-0 right-0"
-              style={{ bottom: "-0.06em", color: "var(--signal)" }}
-            >
-              <SketchUnderline color="currentColor" weight={1} drawMs={900} />
-            </span>
-          </span>{" "}
-          socket layer.
-        </h1>
-
-        <p
-          className="mt-8 text-ink-2 max-w-[58ch]"
-          style={{ fontSize: "clamp(15px, 1.2vw, 18px)", lineHeight: 1.65 }}
-        >
-          Inside a learning platform, students, instructors, and admins
-          needed four kinds of conversation. This is how one module ended
-          up handling all of them.
-        </p>
-
-        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[10px] uppercase tracking-[0.22em] text-ink-4">
-          <span>Masters&apos; Union · EdTech · production</span>
-          <span aria-hidden>·</span>
-          <span>2025 — present</span>
-          <span aria-hidden>·</span>
-          <span>node · socket.io · redis · postgres</span>
-        </div>
-      </section>
-
-      {/* ─── Metrics band — the numbers behind the story ─────────────── */}
-      <section className="container-wide pb-16 md:pb-20">
-        <ul className="grid grid-cols-1 gap-10 sm:grid-cols-3 sm:gap-6 border-t border-ink/10 pt-10">
-          {[
-            { value: "<100ms", label: "message delivery" },
-            { value: "−70%", label: "API latency" },
-            { value: "−60%", label: "DB round-trips" },
-          ].map((m) => (
-            <li key={m.label}>
-              <span
-                className="block font-display tabular-nums text-ink"
-                style={{
-                  fontSize: "clamp(36px, 4.4vw, 60px)",
-                  lineHeight: 1,
-                  letterSpacing: "-0.03em",
-                  fontWeight: 400,
-                }}
-              >
-                {m.value}
-              </span>
-              <span className="mt-3 block font-mono text-[10px] uppercase tracking-[0.22em] text-ink-3">
-                {m.label}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* ─── Section 1 — Four conversations ──────────────────────────── */}
-      <Section eyebrow="01 / Context" title="Four conversations, one module.">
+      <DocSection n="01" label="The problem" title="Four kinds of conversation.">
         <p>
-          The platform needed four kinds of conversation. A student asking
-          a private question. A small group working through a problem
-          together. A whole class discussing a topic with their instructor.
-          Someone announcing something to everyone at once.
+          A student asking a private question. A small group working through a problem together. A whole class
+          discussing a topic with their teacher. Someone announcing something to everyone at once.
+        </p>
+        <p>Four screens and four audiences. The easy path was four separate modules. We didn&apos;t take it.</p>
+      </DocSection>
+
+      <DocSection n="02" label="The decision" title="One delivery path for all four.">
+        <p>
+          Whether you send a private message or an announcement to the whole campus, it travels the same path. Only
+          who receives it changes.
         </p>
         <p>
-          Four interfaces. Four scopes. The easy path was four modules —
-          built once each, owned by whoever needed them.
+          That one call made every later feature cheaper. Read receipts, mentions, replies and attachments were
+          written once and worked everywhere. <strong>Four products on the outside, one engine on the inside.</strong>
         </p>
-        <p>
-          We didn&apos;t take it.
-        </p>
-      </Section>
+      </DocSection>
 
-      {/* ─── Section 2 — One layer ───────────────────────────────────── */}
-      <Section eyebrow="02 / The decision" title="One realtime layer.">
+      <DocSection n="03" label="How delivery works" title="Everyone sits in two rooms." id="delivery">
         <p>
-          The decision that shaped every part of the build was the refusal
-          to fragment. One realtime layer. One message shape. One delivery
-          primitive. Whether you were sending a private message or a
-          campus-wide announcement, the path was the same — only the
-          routing changed.
+          When you sign in, you join your own room: that&apos;s where your badges and unread counts arrive. When you
+          open a chat, you also join that chat&apos;s room and see messages the moment they&apos;re sent, in{" "}
+          <ProofNumber receipt={R.delivery}>under 100ms</ProofNumber>.
         </p>
         <p>
-          That call made every later feature cheaper. Read receipts worked
-          the same way for a direct message and an announcement. Mentions,
-          replies, file attachments — written once, available everywhere.
-          What looked like four products from the outside was one engine on
-          the inside.
+          The small detail I like most: if you&apos;re already looking at the chat when a message comes in, it arrives
+          already read. Nobody notices it until it&apos;s missing.
         </p>
-      </Section>
+        <RoomsDemo />
+      </DocSection>
 
-      {/* ─── Section 3 — Two-room delivery ───────────────────────────── */}
-      <Section
-        eyebrow="03 / Delivery"
-        title="A user lives in two rooms at a time."
-      >
+      <DocSection n="04" label="Staying fast" title="Who's online, without asking the database." id="presence">
         <p>
-          Every connected person joins a personal room the moment they sign
-          in. That&apos;s the address for anything aimed at them specifically —
-          unread counts, new-message badges, conversation-list updates.
+          &ldquo;Who&apos;s online&rdquo;, unread counts and the conversation list are asked for constantly. Answering
+          them from the main database every time was the slow part, so they moved into a fast in-memory store. Server
+          replies got <ProofNumber receipt={R.chatLatency}>70% faster</ProofNumber> and the database did about 40%
+          less work.
         </p>
-        <p>
-          When they open a chat, they also join the room for that
-          conversation. Messages get sent to the room; everyone inside sees
-          them in real time. Leave the chat, and you stop receiving its
-          live traffic — the personal room is enough to know
-          something new arrived.
-        </p>
-        <p>
-          The two-room model was easy to reason about and easy to scale.
-          Adding a feature meant choosing which room it belonged to. Nothing
-          more.
-        </p>
-      </Section>
-
-      {/* ─── Section 4 — Reading the room ────────────────────────────── */}
-      <Section
-        eyebrow="04 / The small move"
-        title="Reading the room — literally."
-      >
-        <p>
-          The most satisfying part of the build came from a small UX
-          problem. If the recipient was already looking at the thread when
-          a new message arrived, marking it unread felt wrong. The module
-          should know they&apos;d already seen it.
-        </p>
-        <p>
-          So the system kept a quiet, running record of which conversation
-          each person was currently viewing — small, cheap to update,
-          faster than any database hit. When a message arrived, the system
-          checked: is the recipient already here? If yes, the message
-          arrived already read. If no, it queued an unread badge for later.
-        </p>
-        <p>
-          Nothing visible to the user except that the module just felt
-          right inside the larger platform. The kind of detail nobody
-          notices until you take it away.
-        </p>
-      </Section>
-
-      {/* ─── Section 5 — Presence ────────────────────────────────────── */}
-      <Section eyebrow="05 / Presence" title="Who's here, in O(log n).">
-        <p>
-          That &quot;quiet, running record&quot; is a Redis sorted set. Every
-          heartbeat is a ZADD with the timestamp as the score — so
-          &quot;who&apos;s online&quot; is a single range query, and stale
-          entries age out by score with no sweeper job. Presence reads never
-          touch PostgreSQL.
-        </p>
-        <p>
-          With Redis fronting the hot path — presence, unread counts, the
-          conversation list — measured API latency dropped 70% under
-          concurrency, and message delivery stayed under 100ms end to end.
-        </p>
-      </Section>
-
-      {/* ─── Section 6 — The data layer ──────────────────────────────── */}
-      <Section eyebrow="06 / History" title="Scrollback without OFFSET.">
-        <p>
-          Chat history breaks naive pagination. OFFSET walks every skipped
-          row, so page fifty of a busy thread costs fifty times page one —
-          and rows shift under you as new messages land. Keyset pagination
-          fixes both: remember the last message&apos;s id, ask for what came
-          before it, let the index do the work. Every page costs the same
-          O(log n) lookup.
-        </p>
-        <p>
-          The other classic failure was N+1: load twenty conversations, fire
-          twenty more queries for their senders and attachments. DataLoader
-          collapses those into one batched query per entity type within a
-          tick. DB round-trips for high-concurrency chat history fell by 60%
-          — the same screens, a fraction of the database&apos;s attention.
-        </p>
-      </Section>
-
-      {/* ─── Architecture image ──────────────────────────────────────── */}
-      <section className="container-wide py-16 md:py-24">
-        <div className="mx-auto w-24 text-ink-3 mb-12">
-          <SketchDivider color="currentColor" weight={1} />
-        </div>
-
-        <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-signal mb-6">
-          <span aria-hidden>▍</span> Architecture
-        </p>
-        <h2
-          className="font-display text-ink mb-10 max-w-[22ch]"
-          style={{
-            fontSize: "clamp(24px, 3.2vw, 38px)",
-            lineHeight: 1.1,
-            letterSpacing: "-0.02em",
-            fontWeight: 400,
-          }}
-        >
-          The system on one page.
-        </h2>
-
-        <div className="relative aspect-[4/3] w-full max-w-[1100px] mx-auto overflow-hidden border border-ink/10 bg-paper-soft rounded-sm">
-          <Image
-            src={assetUrl("/work/chat/chatSystemArchitecture.png")}
-            alt="Doubt & Discussion system architecture — production"
-            fill
-            sizes="(max-width: 768px) 100vw, 1100px"
-            className="object-contain p-4 md:p-8"
-          />
-        </div>
-        <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.22em] text-ink-4 text-center">
-          FIG. — System architecture, production
-        </p>
-      </section>
-
-      {/* ─── Outro ───────────────────────────────────────────────────── */}
-      <section className="bg-paper-soft py-24 md:py-32">
-        <div className="container-wide flex flex-col items-center text-center gap-8">
-          <SketchAsterisk
-            className="text-ink-3"
-            style={{ width: 18, height: 18, opacity: 0.55 }}
-          />
-
-          <p
-            className="font-display italic text-ink max-w-[28ch]"
-            style={{
-              fontSize: "clamp(22px, 2.8vw, 36px)",
-              lineHeight: 1.2,
-              letterSpacing: "-0.01em",
-              fontWeight: 400,
-            }}
-          >
-            What looked like four modules from the outside was one engine
-            on the inside.
+        <ForEngineers>
+          <p>
+            Presence is a Redis sorted set: each heartbeat is a <code>ZADD</code> with the timestamp as the score, so
+            &ldquo;who&apos;s online&rdquo; is one range query and stale entries age out by score with no cleanup job.
+            Presence reads never touch PostgreSQL.
           </p>
+        </ForEngineers>
+      </DocSection>
 
-          <div className="mt-2 flex flex-wrap items-center justify-center gap-4">
-            <Link
-              href="/work"
-              className="
-                group inline-flex items-center gap-3
-                border border-ink/20
-                px-5 py-3
-                font-mono text-[11px] uppercase tracking-[0.18em] text-ink
-                rounded-sm
-                transition-colors duration-300
-                hover:bg-ink hover:text-paper hover:border-ink
-              "
-            >
-              <span
-                aria-hidden
-                className="inline-block transition-transform duration-300 group-hover:-translate-x-1"
-              >
-                ←
-              </span>
-              Selected work
-            </Link>
-
-            <Link
-              href="/contact"
-              className="
-                group inline-flex items-center gap-3
-                bg-signal-cta text-white
-                px-5 py-3
-                font-mono text-[11px] uppercase tracking-[0.18em]
-                rounded-sm
-                transition-colors duration-300
-                hover:bg-signal-cta-hi
-              "
-            >
-              Talk shop
-              <span
-                aria-hidden
-                className="inline-block transition-transform duration-300 group-hover:translate-x-1.5"
-              >
-                →
-              </span>
-            </Link>
-          </div>
-        </div>
-      </section>
-    </main>
-  );
-}
-
-// ─── Section shell — eyebrow + title + body, mirrors EssayBlock ─────────
-function Section({
-  eyebrow,
-  title,
-  children,
-}: {
-  eyebrow: string;
-  title: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <section className="container-wide py-16 md:py-20 hairline-b">
-      <div className="grid grid-cols-1 gap-10 md:grid-cols-[180px_1fr] md:gap-16 lg:gap-24">
-        <div className="flex flex-col items-start gap-3 md:sticky md:top-32 md:self-start">
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-signal">
-            {eyebrow}
+      <DocSection n="05" label="Chat history" title="Scrolling back stays fast, however far you go." id="history">
+        <p>
+          The usual way of loading older messages gets slower the further back you scroll, and messages can shift
+          while new ones arrive. Instead, each page asks for &ldquo;the messages before this one&rdquo;, which costs
+          the same on page fifty as on page one.
+        </p>
+        <p>
+          Loading twenty conversations also used to mean twenty extra trips to the database for senders and
+          attachments. Those are now batched into one trip per kind of data:{" "}
+          <ProofNumber receipt={R.roundTrips}>60% fewer round-trips</ProofNumber>.
+        </p>
+        <ForEngineers>
+          <p>
+            Keyset pagination instead of <code>OFFSET</code>: remember the last message id, query for what came before
+            it, and let the index do the work. DataLoader collapses the N+1 lookups for senders and attachments into one
+            batched query per entity type within a tick.
           </p>
-        </div>
+        </ForEngineers>
+      </DocSection>
 
-        <div className="max-w-[62ch]">
-          <h2
-            className="font-display text-ink mb-8"
-            style={{
-              fontSize: "clamp(26px, 3.4vw, 44px)",
-              lineHeight: 1.1,
-              letterSpacing: "-0.02em",
-              fontWeight: 400,
-              maxWidth: "20ch",
-            }}
-          >
-            {title}
-          </h2>
+      <DocSection n="06" label="Results" title="What changed, measured." wide>
+        <BeforeAfter
+          rows={[
+            { label: "Chat server reply time", before: "baseline", after: "−70%", receipt: R.chatLatency },
+            { label: "Database round-trips for history", before: "baseline", after: "−60%", receipt: R.roundTrips },
+            { label: "Database load", before: "baseline", after: "about −40%" },
+            { label: "Message delivery", before: "—", after: "<100ms", receipt: R.delivery },
+          ]}
+        />
+      </DocSection>
 
-          <div
-            className="text-ink-2 space-y-6"
-            style={{
-              fontSize: "clamp(15px, 1.15vw, 17px)",
-              lineHeight: 1.7,
-              wordSpacing: "0.03em",
-            }}
-          >
-            {children}
-          </div>
-        </div>
-      </div>
-    </section>
+      <DocSection n="07" label="Architecture" title="The whole system on one page." wide>
+        {p.diagram && (
+          <ZoomFigure
+            src={p.diagram.src}
+            alt={p.diagram.alt}
+            width={p.diagram.width}
+            height={p.diagram.height}
+            caption="Chat system in production"
+          />
+        )}
+      </DocSection>
+
+      <NextCase
+        href="/work/tracklane"
+        title="Tracklane"
+        line="The product I'm building in public, one tested and deployed version at a time."
+      />
+    </article>
   );
 }

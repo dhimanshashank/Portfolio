@@ -1,17 +1,25 @@
 /**
  * Canonical contact / identity. Every component imports from here.
- * If a URL or handle changes, change it once.
+ * If a URL, handle or title changes, change it once.
+ *
+ * Role wording matches public/Shashank_Resume.pdf: "Software Engineer ·
+ * Backend & AI". The current job title is Executive Software Developer.
  */
 
 export const person = {
   name: "Shashank Dhiman",
   firstName: "Shashank",
-  role: "Full Stack Engineer",
-  roleLong: "Full Stack Engineer · Real-Time Systems · API & Backend Engineering",
+  role: "Software Engineer · Backend & AI",
+  roleShort: "Backend & AI engineer",
+  title: "Executive Software Developer",
+  company: "Masters' Union",
+  headline:
+    "I build backend systems that hold up when hundreds of people use them at once, and AI features people actually use.",
   location: "Jalandhar, India",
   locationDetail: "Open to remote & relocation",
   email: "contact@shashankdhiman.in",
   phone: "+91 88476 80989",
+  resumeUrl: "https://assets.shashankdhiman.in/Shashank_Resume.pdf",
 
   github: {
     url: "https://github.com/dhimanshashank",
@@ -28,7 +36,6 @@ export const person = {
     handle: "shashankdhiman",
   },
   blog: {
-    // Long-form writing lives on GitHub Pages for now
     proctoringSystem:
       "https://dhimanshashank.github.io/proctoring-system-architecture/",
   },

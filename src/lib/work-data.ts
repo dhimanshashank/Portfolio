@@ -1,133 +1,292 @@
 /**
- * Selected Work — project metadata.
+ * Work — every project and every number on the site.
  *
- * Each project gets one of three visual identities:
- *   - "architecture" : hand-built SVG topology
- *   - "code"         : editor-style code-snippet
- *   - "big-number"   : massive Fraunces metric (reserved; not used yet)
- *
- * The list intentionally mixes employer work (MU systems) with personal
- * work (Eventify). The portfolio is about range, not one job.
- *
- * `slug` matches the route under /work/<slug>. Only projects with a
- * shipped deep-dive page have `caseStudy: true`; the others show a small
- * "case study coming soon" affordance instead of routing to 404.
+ * The rule: every figure is a Receipt. A receipt says what changed, what
+ * did it, and where the proof is told. Use only numbers from the resume or
+ * the published case studies; when the proof isn't online yet, say so in
+ * `pending` instead of inventing a method.
  */
 
-export type WorkVisualKind = "architecture" | "code" | "big-number";
+import { person } from "./person";
+import { assetUrl } from "./assets";
 
-export type WorkMetric = {
+export type Receipt = {
+  /** The figure as displayed: "200+", "−70%". */
   value: string;
+  /** Plain-words label under the figure. */
   label: string;
+  /** Optional before/after (or breakdown) lines printed on the slip. */
+  rows?: [string, string][];
+  /** One or two sentences: what made the change. */
+  how: string;
+  /** Where the full story or proof lives. */
+  source?: { label: string; href?: string };
+  /** Honest note when the proof isn't published yet. */
+  pending?: string;
 };
 
-export type WorkProject = {
+export type ProjectStatus = "In production" | "In development";
+
+export type Project = {
   id: string;
   slug: string;
-  num: string;                   // "01", "02" … as eyebrow
-  title: string;                 // Card title
-  tagline: string;               // One-liner subtitle
-  blurb: string;                 // 2–3 sentence body
-  stack: string[];               // Stack chips, lowercase
-  metrics: WorkMetric[];         // 1–3 max — restraint
-  visualKind: WorkVisualKind;
-  /** Whether the deep-dive page is shipped. False = "coming soon" treatment. */
-  caseStudy: boolean;
-  /** Where it lived in production — kept honest. Empty for personal work. */
-  context?: string;
-  /** Card variant in the grid — only one "featured" allowed. */
-  variant: "featured" | "regular";
-  /** External live-demo URL. Rendered as a small "Live ↗" link on the card
-   *  when present. Reserved for projects with a publicly accessible deploy. */
-  liveUrl?: string;
+  title: string;
+  /** What it does for people, in plain words. Shown first everywhere. */
+  oneLiner: string;
+  /** Short paragraph, still plain. */
+  summary: string;
+  org: string;
+  period: string;
+  status: ProjectStatus;
+  proof: Receipt[];
+  /** Tech names, shown small, after the plain words. */
+  stack: string[];
+  live?: string;
+  diagram?: { src: string; alt: string; width: number; height: number };
+  /**
+   * Optional card illustration (2:1, e.g. /art/work-proctoring.webp in
+   * public/). When set it replaces the line-drawn motif on the work card.
+   * Prompts for generating these: docs/asset-prompts.md.
+   */
+  art?: string;
+  /** Wide header illustration for the case study page (2.2:1). */
+  caseArt?: string;
 };
 
-export const projects: WorkProject[] = [
+/* ─── Shared receipts ─────────────────────────────────────────────────── */
+
+export const R = {
+  students: {
+    value: "200+",
+    label: "students in one live exam",
+    rows: [
+      ["before", "5 students, server at 100%"],
+      ["after", "200+ students, server steady"],
+    ],
+    how: "Video analysis moved out of the server and into each student's browser. The server now forwards video without decoding it.",
+    source: { label: "Proctoring case study", href: "/work/proctoring-system#results" },
+  },
+  throughput: {
+    value: "+35%",
+    label: "more exam sessions handled",
+    how: "Video intake made asynchronous, so the server no longer waits on each stream before taking the next.",
+    source: { label: "Resume, Masters' Union", href: person.resumeUrl },
+  },
+  alertDelay: {
+    value: "110ms",
+    label: "from a flag to the admin's screen",
+    rows: [
+      ["before", "820ms"],
+      ["after", "110ms"],
+      ["screen redraws per update", "200 → 1"],
+    ],
+    how: "Live scores moved outside React's state, so only the one student's tile redraws when their score changes.",
+    source: { label: "Proctoring case study", href: "/work/proctoring-system#results" },
+  },
+  queryLatency: {
+    value: "−50%",
+    label: "faster exam event lookups",
+    how: "PostgreSQL indexes matched to how reviewers actually search session events.",
+    source: { label: "Resume, Masters' Union", href: person.resumeUrl },
+  },
+  saved: {
+    value: "≈ ₹1 lakh",
+    label: "saved per 100 exam sessions",
+    how: "Proctoring built in-house instead of paying a third-party service for every session.",
+    source: { label: "Execution Expert award", href: "/about#award" },
+  },
+  aiFeatures: {
+    value: "3",
+    label: "AI features in production",
+    rows: [
+      ["1", "exam summaries for reviewers"],
+      ["2", "session-notes assistant"],
+      ["3", "create work by chatting"],
+    ],
+    how: "Built on OpenRouter, with model calls treated like any other unreliable dependency: routed, rate-limited and retried.",
+    source: { label: "AI features", href: "/work/ai-features" },
+  },
+  chatLatency: {
+    value: "−70%",
+    label: "chat server reply time",
+    rows: [
+      ["server reply time", "−70%"],
+      ["database load", "about −40%"],
+    ],
+    how: "Redis caching in front of the hot paths: who is online, unread counts and the conversation list.",
+    source: { label: "Chat case study", href: "/work/messaging-system#presence" },
+  },
+  roundTrips: {
+    value: "−60%",
+    label: "database round-trips for chat history",
+    how: "DataLoader batching turned twenty small queries per screen into one per kind of data.",
+    source: { label: "Chat case study", href: "/work/messaging-system#history" },
+  },
+  delivery: {
+    value: "<100ms",
+    label: "message delivery",
+    how: "One delivery path for every chat type: personal rooms for badges, conversation rooms for live messages.",
+    source: { label: "Chat case study", href: "/work/messaging-system#delivery" },
+  },
+  promotion: {
+    value: "21 mo",
+    label: "to promotion",
+    rows: [
+      ["joined", "Jan 2025, Associate Software Developer"],
+      ["promoted", "Oct 2026, Executive Software Developer"],
+    ],
+    how: "Promoted at Masters' Union after owning the proctoring platform from design to production.",
+    source: { label: "Resume", href: person.resumeUrl },
+  },
+  analyticsQuery: {
+    value: "−55%",
+    label: "analytics query time",
+    how: "ClickHouse tables partitioned by month and sorted by the columns dashboards filter on.",
+    pending: "Short write-up planned.",
+  },
+} satisfies Record<string, Receipt>;
+
+/* ─── Main projects ───────────────────────────────────────────────────── */
+
+export const projects: Project[] = [
   {
     id: "proctoring",
+    art: "/art/work-proctoring.webp",
+    caseArt: "/art/case-proctoring.webp",
     slug: "proctoring-system",
-    num: "01",
-    title: "AI Proctoring Platform",
-    tagline: "WebRTC at exam scale",
-    blurb:
-      "An SFU-based proctoring platform routing 200+ concurrent student streams without decoding a single frame on the server. Behavioral classification (eye-gaze, tab-switch, multi-signal correlation) runs in client worker threads; OpenRouter-powered LLM summaries turn raw session events into reviewer-ready reports. Sub-200ms alert delivery to admin dashboards.",
-    stack: ["webrtc", "mediasoup", "mediapipe", "openrouter", "node", "postgres", "redis"],
-    metrics: [
-      { value: "200+", label: "concurrent streams" },
-      { value: "+35%", label: "proctoring throughput" },
-      { value: "<200ms", label: "alert latency" },
-    ],
-    visualKind: "architecture",
-    caseStudy: true,
-    context: "Masters' Union · EdTech · production",
-    variant: "featured",
-    liveUrl: "https://proctoring.shashankdhiman.in",
+    title: "Online exam proctoring",
+    oneLiner:
+      "Live exams where a webcam watches each student. I rebuilt it so one server handles 200+ students instead of failing at 5.",
+    summary:
+      "I owned the platform from design to production. Detection runs in each student's browser, the server only forwards video, and AI writes a summary of every session for reviewers.",
+    org: "Masters' Union",
+    period: "2025 – now",
+    status: "In production",
+    proof: [R.students, R.alertDelay, R.throughput],
+    stack: ["Node.js", "WebRTC (Mediasoup)", "MediaPipe", "PostgreSQL", "Redis", "DynamoDB", "S3", "OpenRouter"],
+    live: "https://proctoring.shashankdhiman.in",
+    diagram: {
+      src: assetUrl("/work/proctoring/architecture-1.png"),
+      alt: "Proctoring system architecture in production",
+      width: 1536,
+      height: 1024,
+    },
+  },
+  {
+    id: "ai",
+    art: "/art/work-ai.webp",
+    caseArt: "/art/case-ai.webp",
+    slug: "ai-features",
+    title: "AI features",
+    oneLiner:
+      "Three AI features students and staff use every day: exam summaries, a notes assistant that remembers context, and creating work by chatting.",
+    summary:
+      "Each one treats the model as an unreliable network call: routed, rate-limited, retried and kept within budget.",
+    org: "Masters' Union",
+    period: "2025 – now",
+    status: "In production",
+    proof: [R.aiFeatures],
+    stack: ["OpenRouter", "Node.js", "PostgreSQL", "Prompt design", "Multi-turn context"],
   },
   {
     id: "messaging",
+    art: "/art/work-messaging.webp",
+    caseArt: "/art/case-messaging.webp",
     slug: "messaging-system",
-    num: "02",
-    title: "Doubt & Discussion",
-    tagline: "Four chat types, one socket layer",
-    blurb:
-      "Direct chats, group threads, course discussions, and announcements — four conversation types sharing one realtime layer with sub-100ms delivery. DataLoader batching killed the N+1 patterns in chat history; the system tracks who's viewing what, so messages auto-mark-read when the recipient is already inside the thread.",
-    stack: ["node", "socket.io", "redis", "postgres", "sequelize"],
-    metrics: [
-      { value: "4", label: "chat types unified" },
-      { value: "−70%", label: "API latency" },
-      { value: "−60%", label: "DB round-trips" },
-    ],
-    visualKind: "architecture",
-    caseStudy: true,
-    context: "Masters' Union · EdTech · production",
-    variant: "regular",
+    title: "Chat for a learning platform",
+    oneLiner:
+      "One chat system for private questions, study groups, class discussions and announcements. Replies come back 70% faster.",
+    summary:
+      "Four kinds of conversation share one delivery path, so read receipts, mentions and attachments were written once and work everywhere.",
+    org: "Masters' Union",
+    period: "2025 – now",
+    status: "In production",
+    proof: [R.chatLatency, R.roundTrips, R.delivery],
+    stack: ["Node.js", "Socket.IO", "Redis", "PostgreSQL", "DataLoader"],
+    diagram: {
+      src: assetUrl("/work/chat/chatSystemArchitecture.png"),
+      alt: "Chat system architecture in production",
+      width: 2528,
+      height: 1684,
+    },
   },
   {
-    id: "analytics",
-    slug: "analytics-pipeline",
-    num: "03",
-    title: "Event Analytics Pipeline",
-    tagline: "Serverless ingest, columnar query",
-    blurb:
-      "Event-driven analytics: thousands of LMS events per day flow through Lambda into ClickHouse with YYYYMM partitioning and composite sort keys. A regex classifier maps raw events into nine categories, configurable without redeploy.",
-    stack: ["aws lambda", "sqs", "clickhouse", "node"],
-    metrics: [
-      { value: "−55%", label: "query time" },
-      { value: "9+", label: "event categories" },
-    ],
-    visualKind: "architecture",
-    caseStudy: false,
-    context: "Masters' Union · EdTech · production",
-    variant: "regular",
-  },
-  {
-    id: "eventify",
-    slug: "eventify",
-    num: "04",
-    title: "Eventify",
-    tagline: "MERN · Stripe · webhook-driven orders",
-    blurb:
-      "Full-stack event-management platform — browse, book, and pay for events end-to-end. Stripe Checkout handles payment, but order state lives in the webhook handler — never the client confirmation — so a closed browser mid-payment doesn't lose a paid order. JWT auth + role-scoped middleware keeps organisers, attendees, and admins on their own surfaces.",
-    stack: ["react", "node", "express", "mongo", "stripe", "jwt"],
-    metrics: [
-      { value: "0", label: "lost payments" },
-      { value: "3", label: "user roles, scoped" },
-    ],
-    visualKind: "code",
-    caseStudy: false,
-    context: "Qspider · internship",
-    variant: "regular",
-    liveUrl: "https://eventify.shashankdhiman.in/",
+    id: "tracklane",
+    art: "/art/work-tracklane.webp",
+    caseArt: "/art/case-tracklane.webp",
+    slug: "tracklane",
+    title: "Tracklane",
+    oneLiner:
+      "A work record for developers: what you did on each task, why, on which branch, and what is left. Built so coding agents can read and write it too.",
+    summary:
+      "My own product, built in public, one tested and deployed version at a time. Tasks come from ClickUp; Tracklane keeps the history of the work.",
+    org: "Personal project",
+    period: "2026 – now",
+    status: "In development",
+    proof: [],
+    stack: ["TypeScript", "Node.js", "PostgreSQL", "React", "TanStack Query", "Docker", "MCP"],
   },
 ];
 
-export const featured = projects.find((p) => p.variant === "featured")!;
-export const regular = projects.filter((p) => p.variant === "regular");
+/* ─── Smaller pieces of work ──────────────────────────────────────────── */
 
-/**
- * Projects surfaced on the HOME PAGE showcase. Currently all four — the
- * homepage work section is an autoplay carousel, so length no longer costs
- * scroll distance the way the old pinned scrub did. The "Four systems"
- * heading and "/ 0N" counters derive from this length, so add/remove here.
- */
-export const homepageProjects = projects;
+export type MoreWork = {
+  id: string;
+  title: string;
+  line: string;
+  org: string;
+  year: string;
+  proof?: Receipt;
+  stack: string[];
+  live?: string;
+};
+
+export const moreWork: MoreWork[] = [
+  {
+    id: "analytics",
+    title: "Event analytics pipeline",
+    line: "Every click in the learning platform flows into ClickHouse through AWS Lambda and is sorted into categories without a redeploy.",
+    org: "Masters' Union",
+    year: "2025",
+    proof: R.analyticsQuery,
+    stack: ["AWS Lambda", "SQS", "ClickHouse", "Node.js"],
+  },
+  {
+    id: "resubmit",
+    title: "Ask to Resubmit",
+    line: "Took over a long-stalled module that lets teachers send work back to students, untangled its state logic and shipped it.",
+    org: "Masters' Union",
+    year: "2026",
+    stack: ["Node.js", "PostgreSQL", "React"],
+  },
+  {
+    id: "eventify",
+    title: "Eventify",
+    line: "Book and pay for events. The payment webhook, not the browser, decides when an order is paid, so a closed tab never loses a payment.",
+    org: "Qspider internship",
+    year: "2024",
+    stack: ["React", "Node.js", "MongoDB", "Stripe", "JWT"],
+    live: "https://eventify.shashankdhiman.in/",
+  },
+];
+
+export const projectBySlug = (slug: string) => projects.find((p) => p.slug === slug);
+export const projectById = (id: string) => projects.find((p) => p.id === id);
+
+/* ─── Tracklane roadmap — update `status` as versions ship ─────────────── */
+
+export type Version = {
+  v: string;
+  name: string;
+  teaches: string;
+  status: "shipped" | "building" | "next";
+};
+
+export const tracklaneRoadmap: Version[] = [
+  { v: "v0.1", name: "Records and sign-in", teaches: "Auth with rotating refresh tokens, workspaces and roles, cursor pagination", status: "building" },
+  { v: "v0.2", name: "History and search", teaches: "Append-only event log, row-level security, full-text search, query plans before and after", status: "next" },
+  { v: "v0.3", name: "Background work and ClickUp sync", teaches: "Postgres job queue with an outbox, retries, webhooks", status: "next" },
+  { v: "v0.4", name: "Live updates", teaches: "WebSockets with resume and backpressure, catching up after being offline", status: "next" },
+  { v: "v0.5", name: "Agents can read and write", teaches: "An MCP server with scoped tokens and guardrails, retrieval with an accuracy score", status: "next" },
+  { v: "v1.0", name: "Summaries and hardening", teaches: "Structured output, evaluating generated text, cost and latency budgets", status: "next" },
+];

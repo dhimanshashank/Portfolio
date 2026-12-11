@@ -25,11 +25,13 @@ const nextConfig: NextConfig = {
     ],
   },
 
-  // Retired routes — /now had only draft content, /blog merged into /log.
+  // Retired routes: /now and /play were cut, /blog and /log became /writing.
   async redirects() {
     return [
       { source: "/now", destination: "/about", permanent: true },
-      { source: "/blog", destination: "/log", permanent: true },
+      { source: "/blog", destination: "/writing", permanent: true },
+      { source: "/log", destination: "/writing", permanent: true },
+      { source: "/play", destination: "/", permanent: true },
       // The 3D world is static files in public/world; its page loads its files relative to /world/.
       { source: "/world", destination: "/world/index.html", permanent: false },
     ];

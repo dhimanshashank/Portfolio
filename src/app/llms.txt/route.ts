@@ -1,67 +1,59 @@
 import { person } from "@/lib/person";
-import { projects } from "@/lib/work-data";
-import { experience, educationLine } from "@/lib/experience-data";
-import { notes } from "@/lib/notes-content";
+import { projects, moreWork } from "@/lib/work-data";
+import { career, currentRole, educationLine } from "@/lib/experience-data";
+import { articles, incidents } from "@/lib/writing";
+import { BASE_URL } from "@/lib/seo";
 
 /**
- * /llms.txt — the AEO (answer-engine optimization) surface.
- *
- * The llms.txt convention (llmstxt.org) gives AI models a single, clean
- * markdown summary of the site: who this is, what he shipped, where to read
- * more. Generated from the same canonical data files the pages render from
- * (person.ts, work-data.ts, experience-data.ts, notes-content.ts) so it can
- * never drift from the visible site.
- *
- * Statically prerendered — pure build-time data, no request dependency.
+ * /llms.txt — a clean markdown summary of the site for AI assistants
+ * (llmstxt.org). Built from the same data files the pages render from.
  */
-
-const BASE_URL = "https://shashankdhiman.in";
 
 export const dynamic = "force-static";
 
 function buildLlmsTxt(): string {
-  const workLines = projects.map((p) => {
-    const url = p.caseStudy ? `${BASE_URL}/work/${p.slug}` : `${BASE_URL}/work`;
-    const metrics = p.metrics.map((m) => `${m.value} ${m.label}`).join(", ");
-    const context = p.context ? ` Shipped at ${p.context}.` : "";
-    return `- [${p.title}](${url}): ${p.tagline}. ${p.blurb}${context} Key metrics: ${metrics}. Stack: ${p.stack.join(", ")}.`;
+  const work = projects.map((p) => {
+    const proof = p.proof.map((r) => `${r.value} ${r.label}`).join(", ");
+    return `- [${p.title}](${BASE_URL}/work/${p.slug}) (${p.org}, ${p.status.toLowerCase()}): ${p.oneLiner}${proof ? ` Proof: ${proof}.` : ""} Stack: ${p.stack.join(", ")}.`;
   });
+  const smaller = moreWork.map((w) => `- ${w.title} (${w.org}, ${w.year}): ${w.line}`);
+  const careerLines = career.map((c) => `- ${c.date}: ${c.title}, ${c.org}. ${c.line}`);
+  const writing = [
+    ...articles.map((a) => `- [${a.title}](${a.url}): ${a.minutes} min, ${a.date}.`),
+    ...incidents.map((n) => `- [Incident: ${n.title}](${BASE_URL}/writing#${n.id}): ${n.fix}`),
+  ];
 
-  const experienceLines = experience.map(
-    (e) => `- ${e.role} — ${e.org} (${e.period}). ${e.summary}`
-  );
+  return `# ${person.name}: ${person.role}
 
-  const writingLines = notes.map(
-    (n) => `- [${n.title}](${n.url}) — ${n.readingTime}, published ${n.publishedAt}.`
-  );
+> ${person.name} is a backend engineer based in ${person.location}, with 2 years in production. ${person.headline} Currently ${currentRole.title} at ${currentRole.org} (since ${currentRole.since}), promoted in 21 months.
 
-  return `# ${person.name} — ${person.role}
-
-> ${person.name} is a ${person.role.toLowerCase()} based in ${person.location}, specialising in real-time systems, API & backend engineering, and LLM/AI infrastructure. He builds the EdTech learning platform (LMS) at Masters' Union — WebRTC media servers, event-driven pipelines, realtime messaging — production systems that survive real load for live student cohorts. ${person.locationDetail}.
-
-Currently: ${experience[0].role} at ${experience[0].org} (${experience[0].period}).
 Education: ${educationLine.degree}, ${educationLine.school} (${educationLine.years}, ${educationLine.note}).
+Looking for: backend or AI engineering roles at product companies.
 
-## Selected Work
+## Work
 
-${workLines.join("\n")}
+${work.join("\n")}
 
-## Experience
+## Smaller pieces
 
-${experienceLines.join("\n")}
+${smaller.join("\n")}
+
+## Career
+
+${careerLines.join("\n")}
 
 ## Writing
 
-${writingLines.join("\n")}
+${writing.join("\n")}
 
 ## Pages
 
-- [Home](${BASE_URL}/): portfolio overview — selected work, engineering log, live proof-of-work stats
-- [Work](${BASE_URL}/work): all projects with case studies
-- [About](${BASE_URL}/about): background, working principles, and the longer story
-- [Log](${BASE_URL}/log): long-form engineering writing
-- [Contact](${BASE_URL}/contact): get in touch
-- [Resume (PDF)](https://assets.shashankdhiman.in/Shashank_Resume.pdf)
+- [Home](${BASE_URL}/)
+- [Work](${BASE_URL}/work)
+- [Writing](${BASE_URL}/writing)
+- [About](${BASE_URL}/about)
+- [Contact](${BASE_URL}/contact)
+- [Resume (PDF)](${person.resumeUrl})
 
 ## Contact
 
@@ -76,7 +68,6 @@ export function GET() {
   return new Response(buildLlmsTxt(), {
     headers: {
       "Content-Type": "text/plain; charset=utf-8",
-      // Cache at the edge for a day; content only changes on deploy anyway.
       "Cache-Control": "public, max-age=86400",
     },
   });
