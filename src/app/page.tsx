@@ -25,6 +25,8 @@ import { SwipeDepth } from "@/components/motion/swipe-depth";
 import { RollText, SwapArrow } from "@/components/motion/roll-text";
 import { CubeIcon } from "@/components/site/nav-data";
 import { Fragment } from "react";
+import { JsonLd } from "@/components/seo/json-ld";
+import { profilePageGraph } from "@/lib/seo";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -50,6 +52,7 @@ function Words({ text, from }: { text: string; from: number }) {
 export default function Home() {
   return (
     <>
+      <JsonLd data={profilePageGraph()} />
       {/* ─── Hero ─────────────────────────────────────────────────────── */}
       <section className="container-site pt-8 md:pt-16">
         <div className="grid items-start gap-10 md:grid-cols-[1fr_300px] lg:grid-cols-[1fr_360px] lg:gap-16">

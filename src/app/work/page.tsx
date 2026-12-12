@@ -7,6 +7,8 @@ import { ProofNumber } from "@/components/receipt/receipt";
 import { Closing } from "@/components/sections/closing";
 import { InView } from "@/components/sections/in-view";
 import { artUrl } from "@/lib/assets";
+import { JsonLd } from "@/components/seo/json-ld";
+import { workGraph } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Work",
@@ -18,6 +20,7 @@ export const metadata: Metadata = {
 export default function WorkPage() {
   return (
     <>
+      <JsonLd data={workGraph()} />
       <section className="container-site pt-10 md:pt-16">
         <div className="grid items-center gap-6 md:grid-cols-[1fr_260px] lg:grid-cols-[1fr_320px]">
           <SectionHead

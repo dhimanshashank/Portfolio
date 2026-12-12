@@ -1,8 +1,10 @@
 import { person } from "@/lib/person";
 import { projects, moreWork } from "@/lib/work-data";
-import { career, currentRole, educationLine } from "@/lib/experience-data";
+import { career, currentRole, educationLine, recognition } from "@/lib/experience-data";
 import { articles, incidents } from "@/lib/writing";
 import { BASE_URL } from "@/lib/seo";
+import { EXPERTISE, ONE_LINER } from "@/lib/profile";
+import { SKILL_GROUPS } from "@/lib/skills";
 
 /**
  * /llms.txt — a clean markdown summary of the site for AI assistants
@@ -25,10 +27,22 @@ function buildLlmsTxt(): string {
 
   return `# ${person.name}: ${person.role}
 
-> ${person.name} is a backend engineer based in ${person.location}, with 2 years in production. ${person.headline} Currently ${currentRole.title} at ${currentRole.org} (since ${currentRole.since}), promoted in 21 months.
+> ${ONE_LINER}
+
+${person.headline} Joined ${currentRole.org} in ${currentRole.since}; promoted to ${currentRole.title} in 21 months. Based in ${person.location}.
 
 Education: ${educationLine.degree}, ${educationLine.school} (${educationLine.years}, ${educationLine.note}).
-Works on: backend systems and AI features.
+Recognition: ${recognition.award}, ${recognition.kind}, ${recognition.org} (${recognition.issued}).
+
+For the full detail in one file, read [llms-full.txt](${BASE_URL}/llms-full.txt). Structured resume: [resume.json](${BASE_URL}/resume.json).
+
+## Expertise
+
+${EXPERTISE.map((e) => `- ${e.area}: ${e.line}`).join("\n")}
+
+## Skills
+
+${SKILL_GROUPS.map((g) => `- ${g.label}: ${g.items.join(", ")}`).join("\n")}
 
 ## Work
 
@@ -53,7 +67,8 @@ ${writing.join("\n")}
 - [Writing](${BASE_URL}/writing)
 - [About](${BASE_URL}/about)
 - [Contact](${BASE_URL}/contact)
-- [Resume](${BASE_URL}${person.resumeUrl}) · [PDF](${BASE_URL}${person.resumePdf})
+- [Resume](${BASE_URL}${person.resumeUrl}) · [PDF](${BASE_URL}${person.resumePdf}) · [JSON Resume](${BASE_URL}/resume.json)
+- [Everything in one file](${BASE_URL}/llms-full.txt)
 
 ## Contact
 

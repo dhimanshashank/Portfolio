@@ -27,11 +27,17 @@ import { cn } from "@/lib/utils";
 
 type Entry =
   | { kind: "input"; text: string; path: string }
-  | { kind: "output"; lines: CommandResultLine[] };
+  /** `instant` once the reader skips ahead (any key or click): shown in full. */
+  | { kind: "output"; lines: CommandResultLine[]; instant?: boolean };
 
 const PROMPT_HOST = "shashank@portfolio";
-const TYPE_WORD_MS = 42;
-const TYPE_LINE_PAUSE_MS = 80;
+// Quick enough that it reads as output arriving, not a performance; and any
+// key or click skips the rest.
+const TYPE_WORD_MS = 16;
+const TYPE_LINE_PAUSE_MS = 28;
+
+/** One-tap starters, so mouse and trackpad readers can use it too. */
+const QUICK = ["help", "curl /api/me", "career", "status", "ls"];
 
 const toneClass: Record<Tone, string> = {
   normal: "text-[var(--bone)]",
@@ -42,8 +48,8 @@ const toneClass: Record<Tone, string> = {
 };
 
 const BANNER: CommandResultLine[] = [
-  { kind: "text", text: "portfolio interface — v1", tone: "muted" },
-  { kind: "text", text: "type 'help' to see what you can do.", tone: "muted" },
+  { kind: "text", text: "This whole portfolio, as a terminal.", tone: "normal" },
+  { kind: "text", text: "Type 'help', or tap a command below.", tone: "muted" },
 ];
 
 // Once the visitor has actually run a command (in any prior session), the
@@ -80,7 +86,8 @@ export function CommandTerminal({
   // Current working "directory" — a project id, or null at ~ (root). Drives the
   // Linux-style prompt path and cd/open/pwd behaviour.
   const [cwd, setCwd] = useState<string | null>(null);
-  const historyRef = useRef<string[]>([]);
+  // Commands typed this visit, newest first (↑ walks back through them).
+  const [history, setHistory] = useState<string[]>([]);
   const histIdxRef = useRef<number>(-1);
 
   const inputRef = useRef<HTMLInputElement>(null);
@@ -106,14 +113,23 @@ export function CommandTerminal({
 
   // Fish-style ghost: the dim remainder of the suggested line, rendered
   // inline after the caret. Accept with → (caret at end) or Tab.
-  // historyRef isn't reactive, but history only mutates on submit — which
-  // also clears `value`, so this recomputes exactly when it needs to.
   const ghost = useMemo(() => {
-    const s = suggest(value, historyRef.current);
+    const s = suggest(value, history);
     return s && s.startsWith(value) && s.length > value.length
       ? s.slice(value.length)
       : null;
-  }, [value]);
+  }, [value, history]);
+
+  // Finish any output still typing itself out.
+  const skipTyping = useCallback(
+    () =>
+      setEntries((e) =>
+        e.some((x) => x.kind === "output" && !x.instant)
+          ? e.map((x) => (x.kind === "output" && !x.instant ? { ...x, instant: true } : x))
+          : e
+      ),
+    []
+  );
 
   const print = useCallback(
     (lines: CommandResultLine[]) =>
@@ -139,10 +155,7 @@ export function CommandTerminal({
       const line = raw.trim();
       setEntries((e) => [...e, { kind: "input", text: line, path: cwdPath(cwd) }]);
       if (line) {
-        historyRef.current = [
-          line,
-          ...historyRef.current.filter((h) => h !== line),
-        ].slice(0, 50);
+        setHistory((h) => [line, ...h.filter((x) => x !== line)].slice(0, 50));
         // They've "had a chat" — skip the intro banner on future loads.
         try {
           localStorage.setItem(CHATTED_KEY, "1");
@@ -236,7 +249,15 @@ export function CommandTerminal({
     };
   }, [open]);
 
+  const run = (line: string) => {
+    skipTyping();
+    submit(line);
+    setValue("");
+    inputRef.current?.focus();
+  };
+
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (!["Shift", "Control", "Alt", "Meta"].includes(e.key)) skipTyping();
     if (e.key === "Enter") {
       submit(value);
       setValue("");
@@ -245,13 +266,13 @@ export function CommandTerminal({
       onClose();
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
-      const h = historyRef.current;
+      const h = history;
       if (!h.length) return;
       histIdxRef.current = Math.min(histIdxRef.current + 1, h.length - 1);
       setValue(h[histIdxRef.current] ?? "");
     } else if (e.key === "ArrowDown") {
       e.preventDefault();
-      const h = historyRef.current;
+      const h = history;
       histIdxRef.current = Math.max(histIdxRef.current - 1, -1);
       setValue(histIdxRef.current === -1 ? "" : h[histIdxRef.current] ?? "");
     } else if (e.key === "ArrowRight" || e.key === "End") {
@@ -305,14 +326,13 @@ export function CommandTerminal({
   };
 
   const dur = reduce ? 0 : undefined;
-  const prompt = `${PROMPT_HOST}:${cwdPath(cwd)}$`;
 
   return createPortal(
     <AnimatePresence>
       {open && (
         <motion.div
           key="term-scrim"
-          className="fixed inset-0 z-[95] flex items-start justify-center bg-[var(--void)]/70 backdrop-blur-sm"
+          className="fixed inset-0 z-[95] flex items-start justify-center bg-[var(--void)]/45 backdrop-blur-[6px]"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -324,42 +344,43 @@ export function CommandTerminal({
             role="dialog"
             aria-modal="true"
             aria-label="Command terminal"
-            className="mt-[8svh] flex max-h-[80svh] w-[92vw] max-w-[680px] flex-col overflow-hidden rounded-sm border border-[var(--void-edge)] bg-[var(--void)] text-[var(--bone)] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.7)] md:mt-[12vh]"
+            className="term-panel mt-[8svh] flex max-h-[78svh] w-[92vw] max-w-[700px] flex-col overflow-hidden rounded-[20px] text-[var(--bone)] md:mt-[11vh]"
             style={{ fontFamily: "var(--font-jetbrains), ui-monospace, monospace" }}
-            initial={{ opacity: 0, y: 8, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 8, scale: 0.98 }}
-            transition={{ duration: dur ?? 0.2, ease: [0.16, 1, 0.3, 1] }}
+            initial={{ opacity: 0, transform: "translateY(10px) scale(0.98)" }}
+            animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
+            exit={{ opacity: 0, transform: "translateY(6px) scale(0.985)" }}
+            transition={{ duration: dur ?? 0.22, ease: [0.23, 1, 0.32, 1] }}
             onMouseDown={(e) => e.stopPropagation()}
           >
             {/* Title bar */}
-            <div className="flex items-center justify-between border-b border-[var(--void-edge)] px-4 py-2.5">
-              <span className="text-[11px] uppercase tracking-[0.2em] text-[var(--bone-3)]">
-                {prompt}
+            <div className="flex h-12 shrink-0 items-center justify-between gap-3 border-b border-white/[0.07] px-4">
+              <span className="flex min-w-0 items-center gap-2.5 text-[12.5px]">
+                <span aria-hidden className="grid h-6 w-7 shrink-0 place-items-center rounded-md bg-white/[0.07] text-[11px] font-semibold text-[var(--signal)]">
+                  &gt;_
+                </span>
+                <span className="truncate text-[var(--bone-3)]">
+                  {PROMPT_HOST}
+                  <span className="text-[var(--bone-4)]">:</span>
+                  <span className="text-[var(--bone-2)]">{cwdPath(cwd)}</span>
+                </span>
               </span>
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label="Close terminal"
-                className="text-[10px] uppercase tracking-[0.18em] text-[var(--bone-3)] transition-colors hover:text-[var(--bone)]"
-              >
+              <button type="button" onClick={onClose} aria-label="Close terminal" className="term-key">
                 esc
               </button>
             </div>
 
-            {/* Scrollback */}
+            {/* Scrollback (a click finishes anything still typing) */}
             <div
               ref={scrollRef}
+              onMouseDown={skipTyping}
               className="min-h-0 flex-1 overflow-y-auto px-4 py-3 text-[13px] leading-[1.7]"
             >
               {entries.map((entry, i) =>
                 entry.kind === "input" ? (
-                  <p key={i} className="mt-2 break-words">
-                    <span className="text-[var(--bone-3)]">
-                      {PROMPT_HOST}:{entry.path}
-                      <span className="text-[var(--signal)]"> $</span>{" "}
-                    </span>
-                    <span className="text-[var(--bone-2)]">{entry.text}</span>
+                  <p key={i} className="mt-3 break-words first:mt-0">
+                    <span className="text-[var(--bone-3)]">{entry.path}</span>
+                    <span className="text-[var(--signal)]"> ❯ </span>
+                    <span className="text-[var(--bone)]">{entry.text}</span>
                   </p>
                 ) : (
                   <div key={i} className="mt-1">
@@ -376,7 +397,7 @@ export function CommandTerminal({
                             key={j}
                             line={ln}
                             delayMs={lineDelayMs}
-                            reduce={Boolean(reduce)}
+                            reduce={Boolean(reduce) || Boolean(entry.instant)}
                             onInternal={navigate}
                             onExternal={openExternal}
                           />
@@ -388,19 +409,29 @@ export function CommandTerminal({
               )}
             </div>
 
+            {/* One-tap starters */}
+            <div className="flex shrink-0 gap-1.5 overflow-x-auto border-t border-white/[0.07] px-4 pb-1 pt-3 [scrollbar-width:none]">
+              {QUICK.map((q) => (
+                <button key={q} type="button" onClick={() => run(q)} className="term-chip">
+                  {q}
+                </button>
+              ))}
+            </div>
+
             {/* Input — with fish-style ghost suggestion behind the caret.
                 The overlay renders the typed text invisibly (to position the
                 ghost) and the suggestion remainder in dim bone. Mono font =
                 identical metrics, so ghost aligns exactly after the caret. */}
-            <div className="flex items-center gap-2 border-t border-[var(--void-edge)] px-4 py-3">
-              <span aria-hidden className="text-[13px] text-[var(--signal)]">
-                ❯
+            <div className="flex shrink-0 items-center gap-2 px-4 pb-3.5 pt-2">
+              <span aria-hidden className="shrink-0 text-[13px]">
+                <span className="text-[var(--bone-3)]">{cwdPath(cwd)}</span>
+                <span className="text-[var(--signal)]"> ❯</span>
               </span>
               <div className="relative w-full">
                 {ghost && (
                   <div
                     aria-hidden
-                    className="pointer-events-none absolute inset-0 flex items-center overflow-hidden text-[13px]"
+                    className="pointer-events-none absolute inset-0 flex items-center overflow-hidden text-[16px] md:text-[13px]"
                   >
                     <span className="invisible whitespace-pre">{value}</span>
                     <span className="whitespace-pre text-[var(--bone-4)]">
@@ -419,8 +450,8 @@ export function CommandTerminal({
                   spellCheck={false}
                   enterKeyHint="send"
                   aria-label="Command input"
-                  className="relative w-full bg-transparent text-[13px] text-[var(--bone)] caret-[var(--signal)] outline-none placeholder:text-[var(--bone-4)]"
-                  placeholder="type a command…  (help)"
+                  className="relative w-full bg-transparent text-[16px] text-[var(--bone)] caret-[var(--signal)] outline-none placeholder:text-[var(--bone-4)] md:text-[13px]"
+                  placeholder="type a command…"
                 />
               </div>
             </div>
@@ -447,6 +478,16 @@ function ResultLine({
   onExternal: (href: string) => void;
 }) {
   if (line.kind === "spacer") return <div className="h-2" aria-hidden />;
+
+  if (line.kind === "code")
+    return (
+      <pre
+        className="term-code my-1.5 overflow-x-auto rounded-xl border border-white/[0.06] bg-white/[0.035] px-3.5 py-2.5 text-[12.5px] leading-[1.6]"
+        style={reduce ? undefined : { animationDelay: `${delayMs}ms` }}
+      >
+        <code>{highlightJson(line.text)}</code>
+      </pre>
+    );
 
   if (line.kind === "text")
     return (
@@ -602,12 +643,37 @@ function useTypedText(text: string, delayMs: number, enabled: boolean) {
   return enabled ? typed : { done: true, started: true, text };
 }
 
+/** Light JSON colouring: keys, strings, numbers, literals. */
+function highlightJson(text: string): React.ReactNode[] {
+  const out: React.ReactNode[] = [];
+  const re = /("(?:\\.|[^"\\])*")(\s*:)?|(-?\d+(?:\.\d+)?)|\b(true|false|null)\b/g;
+  let last = 0;
+  let m: RegExpExecArray | null;
+  let k = 0;
+  while ((m = re.exec(text))) {
+    if (m.index > last) out.push(text.slice(last, m.index));
+    if (m[1] && m[2]) {
+      out.push(<span key={k++} className="text-[var(--bone-2)]">{m[1]}</span>, m[2]);
+    } else if (m[1]) {
+      out.push(<span key={k++} className="text-[#9CC5A1]">{m[1]}</span>);
+    } else if (m[3]) {
+      out.push(<span key={k++} className="text-[var(--signal)]">{m[3]}</span>);
+    } else {
+      out.push(<span key={k++} className="text-[var(--bone-3)]">{m[4]}</span>);
+    }
+    last = re.lastIndex;
+  }
+  if (last < text.length) out.push(text.slice(last));
+  return out;
+}
+
 function wordCount(text: string) {
   return text.match(/\S+/g)?.length ?? 0;
 }
 
 function lineWordCount(line: CommandResultLine) {
   if (line.kind === "spacer") return 0;
+  if (line.kind === "code") return 6;
   if (line.kind === "text") return wordCount(line.text);
   if (line.kind === "link") return wordCount(line.label);
   return line.items.reduce(

@@ -42,7 +42,7 @@ const plexMono = IBM_Plex_Mono({
 
 const TITLE = "Shashank Dhiman — Backend & AI Engineer";
 const DESCRIPTION =
-  "Backend engineer with 2 years in production. I rebuilt an online exam system to handle 200+ students at once, shipped three AI features people use daily, and made a chat system reply 70% faster.";
+  "Backend and AI engineer (Node.js, PostgreSQL, Redis, React / Next.js) with 2 years in production. Rebuilt an online exam system to handle 200+ students at once, shipped three AI features people use daily, and made a chat system reply 70% faster.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
@@ -51,13 +51,19 @@ export const metadata: Metadata = {
   keywords: [
     "Shashank Dhiman",
     "backend engineer",
-    "software engineer",
+    "full-stack engineer",
     "AI engineer",
-    "Node.js",
+    "software engineer",
+    "Node.js developer",
+    "TypeScript",
     "PostgreSQL",
     "Redis",
+    "React",
+    "Next.js",
     "LLM integration",
+    "WebRTC",
     "system design",
+    "AWS",
     "India",
   ],
   authors: [{ name: "Shashank Dhiman", url: BASE_URL }],
@@ -100,6 +106,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     >
       <head>
         <JsonLd data={siteGraph()} />
+        {/* Machine-readable versions of the site, for AI assistants and agents. */}
+        <link rel="alternate" type="text/markdown" title="Summary for AI assistants" href="/llms.txt" />
+        <link rel="alternate" type="text/markdown" title="Full portfolio as markdown" href="/llms-full.txt" />
+        <link rel="alternate" type="application/json" title="JSON Resume" href="/resume.json" />
       </head>
       <body className="min-h-screen text-ink" suppressHydrationWarning>
         <a

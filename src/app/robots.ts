@@ -30,6 +30,13 @@ const AI_CRAWLERS = [
   "CCBot",
   // Meta AI
   "meta-externalagent",
+  // Microsoft Copilot runs on Bing's index (Bingbot, covered by "*").
+  // Amazon (Alexa / Rufus), DuckDuckGo's assistant, Mistral, Cohere, You.com
+  "Amazonbot",
+  "DuckAssistBot",
+  "MistralAI-User",
+  "cohere-ai",
+  "YouBot",
 ];
 
 export default function robots(): MetadataRoute.Robots {

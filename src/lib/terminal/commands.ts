@@ -7,7 +7,10 @@
  */
 
 import { person } from "@/lib/person";
-import { projects as siteProjects } from "@/lib/work-data";
+import { projects as siteProjects, tracklaneRoadmap } from "@/lib/work-data";
+import { career, currentRole } from "@/lib/experience-data";
+import { SKILL_GROUPS } from "@/lib/skills";
+import { articles, incidents } from "@/lib/writing";
 
 /** The terminal's view of a project (numbered like directories). */
 export type WorkProject = {
@@ -51,6 +54,8 @@ export type CommandResultLine =
   | { kind: "text"; text: string; tone?: Tone }
   | { kind: "link"; label: string; href: string; external?: boolean }
   | { kind: "list"; items: ListItem[] }
+  /** Preformatted block (JSON from `curl`). Shown at once, never typed out. */
+  | { kind: "code"; text: string }
   | { kind: "spacer" };
 
 export type CommandContext = {
@@ -102,6 +107,44 @@ const ROUTES: Record<string, string> = {
 };
 
 const CAT_FILES = ["about", "resume", "work", "contact"];
+
+/* ─── Fake API for `curl` — every value comes from the site's own data ─── */
+
+const live = siteProjects.filter((p) => p.status === "In production");
+const building = siteProjects.filter((p) => p.status === "In development");
+const nowBuilding = tracklaneRoadmap.find((v) => v.status === "building");
+
+const API: Record<string, () => unknown> = {
+  "/api/me": () => ({
+    name: person.name,
+    role: person.role,
+    title: person.title,
+    company: person.company,
+    since: currentRole.since,
+    location: person.location,
+    focus: ["backend systems", "AI features"],
+    links: {
+      github: person.github.url,
+      linkedin: person.linkedin.url,
+      resume: `https://shashankdhiman.in${person.resumeUrl}`,
+    },
+  }),
+  "/api/work": () =>
+    siteProjects.map((p) => ({
+      id: p.id,
+      title: p.title,
+      status: p.status === "In production" ? "live" : "building",
+      result: p.proof[0] ? `${p.proof[0].value} ${p.proof[0].label}` : undefined,
+      read: `/work/${p.slug}`,
+    })),
+  "/api/status": () => ({
+    project: "Tracklane",
+    building: nowBuilding ? `${nowBuilding.v} · ${nowBuilding.name}` : null,
+    shipped: tracklaneRoadmap.filter((v) => v.status === "shipped").map((v) => v.v),
+    next: tracklaneRoadmap.filter((v) => v.status === "next").map((v) => `${v.v} · ${v.name}`),
+  }),
+};
+const ENDPOINTS = Object.keys(API);
 
 const t = (text: string, tone?: Tone): CommandResultLine => ({
   kind: "text",
@@ -167,6 +210,13 @@ function projectReadme(p: WorkProject): CommandResultLine[] {
   return lines;
 }
 
+/** `help` lists the backend-flavoured commands first. */
+const HELP_ORDER = ["curl", "career", "stack", "status", "incidents", "whoami", "uptime", "cat", "demo"];
+const rank = (name: string) => {
+  const i = HELP_ORDER.indexOf(name);
+  return i === -1 ? HELP_ORDER.length : i;
+};
+
 export const commands: Command[] = [
   {
     name: "help",
@@ -183,7 +233,9 @@ export const commands: Command[] = [
 
       const lines: CommandResultLine[] = [];
       for (const s of sections) {
-        const cmds = registry.filter((c) => !c.hidden && c.group === s.key);
+        const cmds = registry
+          .filter((c) => !c.hidden && c.group === s.key)
+          .sort((x, y) => rank(x.name) - rank(y.name));
         if (!cmds.length) continue;
         lines.push(t(s.label, "signal"));
         lines.push({
@@ -194,8 +246,8 @@ export const commands: Command[] = [
       }
 
       lines.push(
-        t("keys   tab → autocomplete · ↑ ↓ → history · esc → close", "muted"),
-        t("try    cd 01 · cat resume · sudo hire-me", "muted")
+        t("keys   tab completes · ↑ ↓ history · esc closes", "muted"),
+        t("try    curl /api/me · career · cd 01", "muted")
       );
       print(lines);
     },
@@ -207,7 +259,8 @@ export const commands: Command[] = [
     group: "explore",
     run: ({ print }) =>
       print([
-        t(person.name),
+        t(person.name, "signal"),
+        t(`${person.title} · at ${person.company} since ${currentRole.since}`),
         t(person.headline, "muted"),
         t(`${person.location} · ${person.locationDetail}`, "muted"),
       ]),
@@ -326,7 +379,7 @@ export const commands: Command[] = [
     usage: "cat <about|resume|work|contact>",
     group: "explore",
     complete: ({ args }) => CAT_FILES.filter((x) => x.startsWith(args[0] ?? "")),
-    run: ({ args, openExternal, print }) => {
+    run: ({ args, navigate, print }) => {
       const file = (args[0] ?? "").toLowerCase();
 
       if (!file) {
@@ -374,18 +427,8 @@ export const commands: Command[] = [
       }
 
       if (file === "resume") {
-        print([
-          t("resume.pdf has its own page, so cat opens it in a new tab.", "muted"),
-          {
-            kind: "link",
-            label: "Shashank_Resume.pdf",
-            href: "/resume",
-            external: true,
-          },
-        ]);
-        return openExternal(
-          "/resume"
-        );
+        // The resume has its own viewer page (with a download button).
+        return navigate(person.resumeUrl);
       }
 
       print([t(`cat: ${file}: no such file`, "error")]);
@@ -433,12 +476,118 @@ export const commands: Command[] = [
   },
   {
     name: "uptime",
-    summary: "systems shipped",
+    summary: "what's running right now",
     group: "explore",
     run: ({ print }) =>
       print([
-        t(`${projects.length - 1} production systems · 2 years shipping · 1 in the works`, "normal"),
-        t("backend · live features · AI — still running.", "muted"),
+        t(`${live.length} systems in use · ${building.length} being built`),
+        t(`at ${currentRole.org} since ${currentRole.since}`, "muted"),
+        {
+          kind: "list",
+          items: siteProjects.map((p) => ({
+            label: p.status === "In production" ? "● live    " : "◐ building",
+            value: p.title,
+          })),
+        },
+      ]),
+  },
+  {
+    name: "curl",
+    summary: "ask the portfolio API — curl /api/me",
+    usage: "curl </api/me|/api/work|/api/status>",
+    group: "explore",
+    complete: ({ args }) => ENDPOINTS.filter((e) => e.startsWith(args[0] ?? "")),
+    run: ({ args, print }) => {
+      const raw = args.find((a) => !a.startsWith("-")) ?? "";
+      const path = raw.replace(/^https?:\/\/[^/]+/, "") || "";
+      if (!path) {
+        return print([
+          t("usage: curl /api/me", "muted"),
+          { kind: "list", items: ENDPOINTS.map((e) => ({ label: e })) },
+        ]);
+      }
+      const handler = API[path];
+      if (!handler) {
+        return print([
+          t(`HTTP/1.1 404 Not Found  ${path}`, "error"),
+          t(`try: ${ENDPOINTS.join(" · ")}`, "muted"),
+        ]);
+      }
+      print([
+        t("HTTP/1.1 200 OK · application/json", "success"),
+        { kind: "code", text: JSON.stringify(handler(), null, 2) },
+      ]);
+    },
+  },
+  {
+    name: "career",
+    aliases: ["experience", "history"],
+    summary: "where I've worked and studied",
+    group: "explore",
+    run: ({ print }) =>
+      print([
+        {
+          kind: "list",
+          items: [...career].reverse().map((c) => ({
+            label: c.date.padEnd(14, " "),
+            value: `${c.title} · ${c.org}`,
+          })),
+        },
+        { kind: "spacer" },
+        { kind: "link", label: "the full story → /about", href: "/about" },
+      ]),
+  },
+  {
+    name: "stack",
+    aliases: ["skills", "tools"],
+    summary: "the tools I use, by area",
+    group: "explore",
+    run: ({ print }) =>
+      print([
+        {
+          kind: "list",
+          items: SKILL_GROUPS.map((g) => ({
+            label: g.label.toLowerCase().padEnd(13, " "),
+            value: g.items.join(" · "),
+          })),
+        },
+      ]),
+  },
+  {
+    name: "status",
+    aliases: ["tracklane", "building"],
+    summary: "what I'm building on the side",
+    group: "explore",
+    run: ({ print }) =>
+      print([
+        t("Tracklane, built in public, one version at a time", "signal"),
+        {
+          kind: "list",
+          items: tracklaneRoadmap.map((v) => ({
+            label: `${v.status === "shipped" ? "✓" : v.status === "building" ? "◐" : "○"} ${v.v.padEnd(5, " ")}`,
+            value: v.status === "building" ? `${v.name}  ← now` : v.name,
+          })),
+        },
+        { kind: "spacer" },
+        { kind: "link", label: "open /work/tracklane", href: "/work/tracklane" },
+      ]),
+  },
+  {
+    name: "incidents",
+    aliases: ["broke", "postmortems"],
+    summary: "things that broke, and the fix",
+    group: "explore",
+    run: ({ print }) =>
+      print([
+        {
+          kind: "list",
+          items: [
+            ...incidents.map((n) => ({ label: n.date.padEnd(9, " "), value: n.title })),
+            ...articles.map((a) => ({ label: a.date.padEnd(9, " "), value: a.title })),
+          ],
+        },
+        { kind: "spacer" },
+        { kind: "link", label: "read them → /writing", href: "/writing" },
       ]),
   },
   {
@@ -452,19 +601,17 @@ export const commands: Command[] = [
     name: "sudo",
     summary: "elevated",
     hidden: true,
-    run: ({ args, print, openExternal }) => {
-      if (args.join(" ").toLowerCase() === "hire-me") {
-        print([
-          t("[sudo] permission granted.", "signal"),
-          t("opening a line to the hiring manager…", "muted"),
+    run: ({ args, print }) => {
+      const what = args.join(" ").toLowerCase();
+      if (what.startsWith("rm")) {
+        return print([
+          t("sudo: nice try. this site has backups.", "error"),
         ]);
-        setTimeout(
-          () => openExternal(`mailto:${person.email}?subject=Let's talk`),
-          650
-        );
-        return;
       }
-      print([t(`sudo: ${args.join(" ") || "usage: sudo hire-me"}`, "error")]);
+      print([
+        t("sudo: permission denied. this terminal only reads.", "error"),
+        t("want to say hello instead? → contact", "muted"),
+      ]);
     },
   },
 ];
