@@ -1,13 +1,14 @@
 import Image from "next/image";
 import { cn } from "@/lib/utils";
+import { assetUrl } from "@/lib/assets";
 
 /** The pencil drawings of Shashank in public/art/me (see docs/character-prompts.md). */
 export const ME = {
-  wave: { src: "/art/me/me-wave.webp", w: 850, h: 1100 },
-  point: { src: "/art/me/me-point.webp", w: 721, h: 1100 },
-  think: { src: "/art/me/me-think.webp", w: 708, h: 1100 },
-  servers: { src: "/art/me/me-servers.webp", w: 715, h: 1100 },
-  thumbs: { src: "/art/me/me-thumbs.webp", w: 852, h: 1100 },
+  wave: { src: assetUrl("/art/me/me-wave.webp"), w: 850, h: 1100 },
+  point: { src: assetUrl("/art/me/me-point.webp"), w: 721, h: 1100 },
+  think: { src: assetUrl("/art/me/me-think.webp"), w: 708, h: 1100 },
+  servers: { src: assetUrl("/art/me/me-servers.webp"), w: 715, h: 1100 },
+  thumbs: { src: assetUrl("/art/me/me-thumbs.webp"), w: 852, h: 1100 },
 } as const;
 
 /**

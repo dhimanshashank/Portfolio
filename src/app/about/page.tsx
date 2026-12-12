@@ -4,16 +4,17 @@ import Image from "next/image";
 import { person } from "@/lib/person";
 import { educationLine } from "@/lib/experience-data";
 import { SKILL_GROUPS } from "@/lib/skills";
-import { assetUrl } from "@/lib/assets";
+import { ToolGrid } from "@/components/sections/tool-grid";
 import { CareerLine } from "@/components/sections/career-line";
 import { AwardCard } from "@/components/sections/award-card";
 import { Closing } from "@/components/sections/closing";
 import { InView } from "@/components/sections/in-view";
+import { assetUrl } from "@/lib/assets";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Shashank Dhiman: backend and AI engineer at Masters' Union, promoted in 21 months. What I work on, how I work, and what I'm looking for next.",
+    "Shashank Dhiman: backend and AI engineer at Masters' Union, promoted in 21 months. What I work on, how I work, and what I care about.",
   alternates: { canonical: "/about" },
 };
 
@@ -50,8 +51,8 @@ export default function AboutPage() {
                 failures behind a feature that has to work every time.
               </p>
               <p>
-                <strong>I&apos;m looking for a backend or AI engineering role at a product company.</strong> If that&apos;s
-                you, I&apos;d like to hear what you&apos;re building.
+                <strong>I like the hard part of backend work, especially AI features that have to work every
+                time.</strong> If you&apos;re building something like that, I&apos;d enjoy hearing about it.
               </p>
             </div>
           </div>
@@ -106,7 +107,7 @@ export default function AboutPage() {
           <h2 className="display-lg">How I work</h2>
           <div className="relative aspect-[16/9] overflow-hidden rounded-[22px] border border-line bg-paper-soft">
             <Image
-              src="/art/about-desk.webp"
+              src={assetUrl("/art/about-desk.webp")}
               alt=""
               fill
               sizes="(max-width: 768px) 100vw, 600px"
@@ -127,14 +128,7 @@ export default function AboutPage() {
 
       <section className="container-site mt-24 md:mt-28">
         <h2 className="display-lg">Tools I use</h2>
-        <dl className="mt-8 grid gap-x-10 gap-y-6 border-t border-line pt-6 sm:grid-cols-2 lg:grid-cols-3">
-          {SKILL_GROUPS.map((g) => (
-            <div key={g.label}>
-              <dt className="text-[14px] font-medium">{g.label}</dt>
-              <dd className="mt-1.5 text-[15px] leading-relaxed text-ink-3">{g.items.join(" · ")}</dd>
-            </div>
-          ))}
-        </dl>
+        <ToolGrid groups={SKILL_GROUPS} />
       </section>
 
       <Closing />

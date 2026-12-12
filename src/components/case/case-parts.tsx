@@ -2,9 +2,11 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Project, Receipt } from "@/lib/work-data";
 import { ProofTile, ProofNumber } from "@/components/receipt/receipt";
-import { StackLine, StatusTag } from "@/components/sections/bits";
+import { StatusTag } from "@/components/sections/bits";
+import { TechStack } from "@/components/sections/tech-stack";
 import { InView } from "@/components/sections/in-view";
 import { cn } from "@/lib/utils";
+import { Fold } from "./fold";
 
 /** Top of a case study: what it is in plain words, the facts, the proof. */
 export function CaseHeader({ project, kicker }: { project: Project; kicker?: string }) {
@@ -69,7 +71,7 @@ export function CaseHeader({ project, kicker }: { project: Project; kicker?: str
         </div>
       )}
 
-      <StackLine items={p.stack} className="mt-8" />
+      <TechStack items={p.stack} labels size={38} className="mt-8" />
     </header>
   );
 }
@@ -144,16 +146,9 @@ export function BeforeAfter({
 /** Folded "for engineers" detail. Closed by default so plain readers can skip it. */
 export function ForEngineers({ title = "The technical version", children }: { title?: string; children: React.ReactNode }) {
   return (
-    <details className="group mt-6 rounded-[16px] border border-line bg-card [&_summary::-webkit-details-marker]:hidden">
-      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-5 text-[15px] font-medium">
-        <span className="flex items-center gap-2">
-          <span className="font-mono text-[12px] text-accent">{"</>"}</span>
-          {title}
-        </span>
-        <span aria-hidden className="text-ink-4 transition-transform group-open:rotate-45">+</span>
-      </summary>
+    <Fold className="mt-6" title={title} icon={<span className="font-mono text-[12px] text-accent">{"</>"}</span>}>
       <div className="prose-doc border-t border-line px-5 pb-5 pt-4 text-[15px]">{children}</div>
-    </details>
+    </Fold>
   );
 }
 

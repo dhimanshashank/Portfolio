@@ -17,14 +17,12 @@ import { LiquidNav } from "./liquid-nav";
  *
  * Sticky glass bar. Laptop: name, four links (liquid pill), 3D, ⌘K, Resume.
  * Phone: name, Resume, and a menu button that opens a full-screen sheet.
- * It turns to frosted glass once the page scrolls, tucks away while you
- * scroll down to read, and comes back the moment you scroll up.
+ * Always pinned to the top; it turns to frosted glass once the page scrolls.
  */
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [lastPath, setLastPath] = useState(pathname);
   const { scrollY } = useScroll();
 
@@ -32,15 +30,9 @@ export function SiteHeader() {
   if (lastPath !== pathname) {
     setLastPath(pathname);
     setOpen(false);
-    setHidden(false);
   }
 
-  useMotionValueEvent(scrollY, "change", (y) => {
-    const prev = scrollY.getPrevious() ?? 0;
-    setScrolled(y > 8);
-    if (Math.abs(y - prev) < 6) return;
-    setHidden(y > prev && y > 220);
-  });
+  useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 8));
 
   useEffect(() => {
     if (!open) return;
@@ -55,15 +47,10 @@ export function SiteHeader() {
   }, [open]);
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
-  const tucked = hidden && !open;
 
   return (
     <>
-      <motion.header
-        initial={false}
-        animate={{ transform: tucked ? "translateY(-110%)" : "translateY(0%)" }}
-        transition={{ duration: tucked ? 0.35 : 0.45, ease: EASE_OUT }}
-        onFocusCapture={() => setHidden(false)}
+      <header
         className={cn("glass-bar sticky top-0 z-50", (scrolled || open) && "is-glass")}
       >
         <div className="container-site flex h-[var(--nav-h)] items-center justify-between gap-4">
@@ -94,14 +81,12 @@ export function SiteHeader() {
             >
               ⌘K
             </button>
-            <a
+            <Link
               href={person.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
               className="roll-host fill-rise press inline-flex h-9 items-center gap-1.5 rounded-full bg-ink px-4 text-[14px] font-medium text-paper"
             >
-              <RollText text="Resume" /> <SwapArrow />
-            </a>
+              <RollText text="Resume" /> <SwapArrow dir="right" />
+            </Link>
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
@@ -128,7 +113,7 @@ export function SiteHeader() {
           </div>
         </div>
         {/^\/work\/.+/.test(pathname) && <span aria-hidden className="scroll-progress" />}
-      </motion.header>
+      </header>
 
       {/* Phone menu: a sheet that wipes down from the bar, links rising in. */}
       <AnimatePresence>

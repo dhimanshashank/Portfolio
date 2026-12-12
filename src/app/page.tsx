@@ -93,11 +93,12 @@ export default function Home() {
               </Magnetic>
               <Magnetic className="flex sm:inline-flex" strength={0.2}>
                 <Button href={person.resumeUrl} variant="secondary" className="w-full sm:w-auto">
-                  <RollText text="Resume" /> <SwapArrow />
+                  <RollText text="Resume" /> <SwapArrow dir="right" />
                 </Button>
               </Magnetic>
               <a
                 href={WORLD_LINK}
+                data-cursor="Walk in"
                 className="roll-host group inline-flex min-h-11 items-center justify-center gap-2 px-2 text-[15px] text-ink-3 transition-colors hover:text-ink sm:justify-start"
               >
                 <CubeIcon className="cube-spin h-[18px] w-[18px]" />
@@ -124,7 +125,7 @@ export default function Home() {
             <figcaption className="mt-3 flex items-center justify-between text-[13px] text-ink-4">
               <span>{person.location}</span>
               <span className="inline-flex items-center gap-1.5">
-                Open to new roles
+                Replies within a day
               </span>
             </figcaption>
           </figure>

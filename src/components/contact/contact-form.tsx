@@ -21,7 +21,7 @@ type Status =
 
 const initialFields = { name: "", email: "", subject: "", message: "" };
 
-const REASONS = ["A role on my team", "A referral", "Freelance work", "Just saying hi"];
+const REASONS = ["Something you're building", "A question about my work", "Freelance work", "Just saying hi"];
 
 export function ContactForm() {
   const [fields, setFields] = useState(initialFields);
@@ -136,7 +136,7 @@ export function ContactForm() {
             disabled={sending}
             value={fields.message}
             onChange={(e) => set("message", e.target.value)}
-            placeholder="The role, the team, or the problem. A link to the job post is perfect."
+            placeholder="What you're building, or the problem you're stuck on. Links are welcome."
             className={cn(inputCls, "min-h-[150px] resize-y py-3")}
           />
         </Field>

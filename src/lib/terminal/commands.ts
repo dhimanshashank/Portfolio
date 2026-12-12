@@ -375,16 +375,16 @@ export const commands: Command[] = [
 
       if (file === "resume") {
         print([
-          t("resume.pdf is a real file, so cat opens it in a new tab.", "muted"),
+          t("resume.pdf has its own page, so cat opens it in a new tab.", "muted"),
           {
             kind: "link",
             label: "Shashank_Resume.pdf",
-            href: "https://assets.shashankdhiman.in/Shashank_Resume.pdf",
+            href: "/resume",
             external: true,
           },
         ]);
         return openExternal(
-          "https://assets.shashankdhiman.in/Shashank_Resume.pdf"
+          "/resume"
         );
       }
 

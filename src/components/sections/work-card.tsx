@@ -4,7 +4,8 @@ import type { Project } from "@/lib/work-data";
 import { ProofNumber } from "@/components/receipt/receipt";
 import { InView } from "./in-view";
 import { Motif } from "./motifs";
-import { StackLine, StatusTag } from "./bits";
+import { StatusTag } from "./bits";
+import { TechStack } from "./tech-stack";
 import { cn } from "@/lib/utils";
 
 /**
@@ -40,7 +41,7 @@ export function WorkCard({ project, index, className }: { project: Project; inde
           </span>
         </div>
         <h3 className="mt-3 font-display text-[26px] font-medium leading-tight tracking-[-0.02em] md:text-[30px]">
-          <Link href={href} className="after:absolute after:inset-0 after:content-['']">
+          <Link href={href} data-cursor="Read the story" className="after:absolute after:inset-0 after:content-['']">
             {p.title}
           </Link>
         </h3>
@@ -64,7 +65,7 @@ export function WorkCard({ project, index, className }: { project: Project; inde
           </p>
         )}
 
-        <StackLine items={p.stack.slice(0, 4)} className="mt-auto hidden pt-5 md:block" />
+        <TechStack items={p.stack.slice(0, 6)} className="relative z-10 mt-auto hidden pt-6 md:block" />
         <span className="mt-4 inline-flex items-center gap-2 text-[15px] font-medium text-ink">
           {p.status === "In development" ? "See the build plan" : "Read the case study"}
           <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>

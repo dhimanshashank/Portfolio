@@ -1,8 +1,7 @@
 "use client";
 
-import { animate, useInView, useReducedMotion } from "framer-motion";
+import { useInView, useReducedMotion } from "framer-motion";
 import { useLayoutEffect, useRef } from "react";
-import { EASE_OUT } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 type From = "up" | "left" | "right" | "scale";
@@ -12,15 +11,6 @@ const HIDDEN: Record<From, string> = {
   right: "translateX(56px) rotate(-3deg)",
   scale: "translateY(28px) scale(0.94)",
 };
-// The resting state written with the same functions, so the animation
-// interpolates value by value (animating to "none" ended at scale(0)).
-const SHOWN: Record<From, string> = {
-  up: "translateY(0px) rotate(0deg)",
-  left: "translateX(0px)",
-  right: "translateX(0px) rotate(0deg)",
-  scale: "translateY(0px) scale(1)",
-};
-
 /**
  * <Reveal>
  *
@@ -64,18 +54,16 @@ export function Reveal({
     armed.current = false;
     const el = scope.current;
     if (!el) return;
-    const controls = animate(
-      el,
-      { opacity: [0, 1], transform: [HIDDEN[from], SHOWN[from]] },
-      { duration: 0.9, ease: EASE_OUT, delay },
-    );
-    // Leave nothing behind once it lands: no inline opacity or transform.
-    // (Next frame: Motion writes its final values just after it resolves.)
-    controls.then(() =>
-      requestAnimationFrame(() => {
-        el.style.removeProperty("opacity");
-        el.style.removeProperty("transform");
-      }),
+    // A plain CSS transition back to the element's own styles. Removing the
+    // inline values can only ever land on the resting state, so nothing can
+    // be left stuck part-way (or at scale 0) whatever the browser does.
+    el.style.transition = `opacity 0.9s var(--ease-out-expo) ${delay}s, transform 0.9s var(--ease-out-expo) ${delay}s`;
+    void el.offsetWidth;
+    el.style.removeProperty("opacity");
+    el.style.removeProperty("transform");
+    window.setTimeout(
+      () => el.style.removeProperty("transition"),
+      (0.9 + delay) * 1000 + 150,
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [inView]);

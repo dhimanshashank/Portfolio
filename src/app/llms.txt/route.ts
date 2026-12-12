@@ -28,7 +28,7 @@ function buildLlmsTxt(): string {
 > ${person.name} is a backend engineer based in ${person.location}, with 2 years in production. ${person.headline} Currently ${currentRole.title} at ${currentRole.org} (since ${currentRole.since}), promoted in 21 months.
 
 Education: ${educationLine.degree}, ${educationLine.school} (${educationLine.years}, ${educationLine.note}).
-Looking for: backend or AI engineering roles at product companies.
+Works on: backend systems and AI features.
 
 ## Work
 
@@ -53,7 +53,7 @@ ${writing.join("\n")}
 - [Writing](${BASE_URL}/writing)
 - [About](${BASE_URL}/about)
 - [Contact](${BASE_URL}/contact)
-- [Resume (PDF)](${person.resumeUrl})
+- [Resume](${BASE_URL}${person.resumeUrl}) · [PDF](${BASE_URL}${person.resumePdf})
 
 ## Contact
 
