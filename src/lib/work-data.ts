@@ -151,8 +151,8 @@ export const R = {
 export const projects: Project[] = [
   {
     id: "proctoring",
-    art: "/art/work-proctoring.webp",
-    caseArt: "/art/case-proctoring.webp",
+    art: assetUrl("/art/work-proctoring.webp"),
+    caseArt: assetUrl("/art/case-proctoring.webp"),
     slug: "proctoring-system",
     title: "Online exam proctoring",
     oneLiner:
@@ -174,8 +174,8 @@ export const projects: Project[] = [
   },
   {
     id: "ai",
-    art: "/art/work-ai.webp",
-    caseArt: "/art/case-ai.webp",
+    art: assetUrl("/art/work-ai.webp"),
+    caseArt: assetUrl("/art/case-ai.webp"),
     slug: "ai-features",
     title: "AI features",
     oneLiner:
@@ -190,8 +190,8 @@ export const projects: Project[] = [
   },
   {
     id: "messaging",
-    art: "/art/work-messaging.webp",
-    caseArt: "/art/case-messaging.webp",
+    art: assetUrl("/art/work-messaging.webp"),
+    caseArt: assetUrl("/art/case-messaging.webp"),
     slug: "messaging-system",
     title: "Chat for a learning platform",
     oneLiner:
@@ -212,8 +212,8 @@ export const projects: Project[] = [
   },
   {
     id: "tracklane",
-    art: "/art/work-tracklane.webp",
-    caseArt: "/art/case-tracklane.webp",
+    art: assetUrl("/art/work-tracklane.webp"),
+    caseArt: assetUrl("/art/case-tracklane.webp"),
     slug: "tracklane",
     title: "Tracklane",
     oneLiner:

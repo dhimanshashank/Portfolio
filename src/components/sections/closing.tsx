@@ -10,7 +10,7 @@ import { RollText, SwapArrow } from "@/components/motion/roll-text";
 /** End of most pages: a direct ask, plus the one 3D invitation. */
 export function Closing({
   title = "Let's talk about your backend.",
-  line = "I'm looking for backend or AI engineering roles at product companies. Send the role and I'll tell you honestly if I fit.",
+  line = "Building something with a tricky backend, or an AI feature that has to hold up? Tell me about it. I like comparing notes.",
 }: {
   title?: string;
   line?: string;
@@ -33,6 +33,7 @@ export function Closing({
         <Spotlight className="rounded-[26px]" size={360}>
         <a
           href={WORLD_LINK}
+          data-cursor="Walk in"
           className="press roll-host group flex h-full flex-row items-center gap-4 rounded-[26px] border border-line bg-card/70 p-5 transition-colors hover:border-ink md:flex-col md:items-start md:justify-between md:gap-8 md:p-8"
         >
           <span className="world-orbit relative grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-paper-soft md:h-16 md:w-16">

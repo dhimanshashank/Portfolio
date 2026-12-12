@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { MotionProvider } from "@/components/motion/motion-provider";
+import { CursorHalo } from "@/components/motion/cursor-halo";
 import { Archivo, Figtree, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
@@ -111,6 +112,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <SiteHeader />
           <main id="content">{children}</main>
           <SiteFooter />
+          <CursorHalo />
         </MotionProvider>
 
         <Analytics />

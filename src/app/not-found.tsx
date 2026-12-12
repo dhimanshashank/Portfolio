@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import { assetUrl } from "@/lib/assets";
 
 export const metadata: Metadata = {
   title: "Page not found",
@@ -40,7 +41,7 @@ export default function NotFound() {
       </div>
       </div>
       <div className="relative order-first aspect-[16/9] w-full md:order-none">
-        <Image src="/art/not-found.webp" alt="" fill sizes="(max-width: 768px) 100vw, 640px" className="object-contain mix-blend-multiply" priority />
+        <Image src={assetUrl("/art/not-found.webp")} alt="" fill sizes="(max-width: 768px) 100vw, 640px" className="object-contain mix-blend-multiply" priority />
       </div>
     </section>
   );

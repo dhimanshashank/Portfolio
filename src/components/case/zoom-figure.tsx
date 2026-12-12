@@ -24,6 +24,7 @@ export function ZoomFigure({
       <button
         type="button"
         onClick={() => setOpen(0)}
+        data-cursor="Zoom"
         className="group relative block w-full overflow-hidden rounded-[18px] border border-line bg-white"
         aria-label={`Open full size: ${alt}`}
       >

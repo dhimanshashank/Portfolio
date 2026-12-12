@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { MeArt } from "@/components/sections/me-art";
 import Image from "next/image";
 import { person } from "@/lib/person";
 import { projects, R } from "@/lib/work-data";
@@ -92,11 +93,12 @@ export default function Home() {
               </Magnetic>
               <Magnetic className="flex sm:inline-flex" strength={0.2}>
                 <Button href={person.resumeUrl} variant="secondary" className="w-full sm:w-auto">
-                  <RollText text="Resume" /> <SwapArrow />
+                  <RollText text="Resume" /> <SwapArrow dir="right" />
                 </Button>
               </Magnetic>
               <a
                 href={WORLD_LINK}
+                data-cursor="Walk in"
                 className="roll-host group inline-flex min-h-11 items-center justify-center gap-2 px-2 text-[15px] text-ink-3 transition-colors hover:text-ink sm:justify-start"
               >
                 <CubeIcon className="cube-spin h-[18px] w-[18px]" />
@@ -123,7 +125,7 @@ export default function Home() {
             <figcaption className="mt-3 flex items-center justify-between text-[13px] text-ink-4">
               <span>{person.location}</span>
               <span className="inline-flex items-center gap-1.5">
-                Open to new roles
+                Replies within a day
               </span>
             </figcaption>
           </figure>
@@ -145,7 +147,11 @@ export default function Home() {
       </section>
 
       {/* ─── Work ─────────────────────────────────────────────────────── */}
-      <section className="container-site mt-14 md:mt-32" aria-labelledby="work-h">
+      <section className="container-site relative mt-14 md:mt-32" aria-labelledby="work-h">
+        {/* Laptop: me, pointing at the heading (drawing flipped to face it). */}
+        <Reveal from="right" delay={0.15} className="pointer-events-none absolute -top-14 right-[150px] hidden w-[150px] lg:block xl:right-[190px] xl:w-[165px]">
+          <MeArt pose="point" mirror sizes="165px" />
+        </Reveal>
         <SectionHead
           kicker="Selected work"
           title={<span id="work-h">Built for real people, then measured.</span>}
@@ -187,7 +193,10 @@ export default function Home() {
       </section>
 
       {/* ─── What broke ───────────────────────────────────────────────── */}
-      <section className="container-site mt-14 md:mt-32">
+      <section className="container-site relative mt-14 md:mt-32">
+        <Reveal from="up" delay={0.1} className="pointer-events-none absolute -top-10 right-8 hidden w-[150px] lg:block xl:right-16">
+          <MeArt pose="think" sizes="150px" />
+        </Reveal>
         <SectionHead
           kicker="What broke"
           title="The day it fell over at five students."

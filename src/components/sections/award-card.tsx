@@ -27,6 +27,7 @@ export function AwardCard() {
             key={a.src}
             type="button"
             onClick={() => setOpen(i)}
+            data-cursor="View"
             className={cn("award-print press group absolute", i === 0 ? "award-print--photo" : "award-print--cert")}
             aria-label={`Open ${i === 0 ? "award photo" : "certificate"} full size`}
           >

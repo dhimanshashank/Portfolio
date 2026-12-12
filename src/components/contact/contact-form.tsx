@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { MeArt } from "@/components/sections/me-art";
 import { person } from "@/lib/person";
 import { cn } from "@/lib/utils";
 
@@ -20,7 +21,7 @@ type Status =
 
 const initialFields = { name: "", email: "", subject: "", message: "" };
 
-const REASONS = ["A role on my team", "A referral", "Freelance work", "Just saying hi"];
+const REASONS = ["Something you're building", "A question about my work", "Freelance work", "Just saying hi"];
 
 export function ContactForm() {
   const [fields, setFields] = useState(initialFields);
@@ -57,7 +58,8 @@ export function ContactForm() {
 
   if (status.kind === "success") {
     return (
-      <div role="status" className="rounded-[22px] border border-line bg-card p-7 md:p-10">
+      <div role="status" className="relative overflow-hidden rounded-[22px] border border-line bg-card p-7 md:p-10">
+        <MeArt pose="thumbs" motion="pop" sizes="200px" className="mb-4 w-[150px] md:absolute md:bottom-0 md:right-6 md:mb-0 md:w-[200px]" />
         <p className="font-mono text-[12px] text-ok">SENT ✓</p>
         <p className="mt-3 font-display text-[30px] font-medium leading-tight tracking-[-0.02em]">
           Thanks, it&apos;s in my inbox.
@@ -134,7 +136,7 @@ export function ContactForm() {
             disabled={sending}
             value={fields.message}
             onChange={(e) => set("message", e.target.value)}
-            placeholder="The role, the team, or the problem. A link to the job post is perfect."
+            placeholder="What you're building, or the problem you're stuck on. Links are welcome."
             className={cn(inputCls, "min-h-[150px] resize-y py-3")}
           />
         </Field>

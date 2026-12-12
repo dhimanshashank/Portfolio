@@ -12,6 +12,7 @@ export function CopyEmail({ email, tone = "dark" }: { email: string; tone?: "dar
   return (
     <button
       type="button"
+      data-cursor={copied ? "Copied" : "Copy"}
       onClick={async () => {
         try {
           await navigator.clipboard.writeText(email);

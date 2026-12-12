@@ -44,7 +44,7 @@
   border: 0;
   background: none;
   pointer-events: auto;
-  cursor: pointer;
+  cursor: url("/cursor/pencil-hover.png") 3 3, pointer;
   transform: translateY(100%);
   transition: transform 1.4s var(--soft);
   -webkit-mask-image: linear-gradient(180deg, #000 74%, transparent 100%);
@@ -198,7 +198,7 @@
   border-radius: 50%;
   background: rgba(18, 17, 16, 0.06);
   color: var(--voice-dim);
-  cursor: pointer;
+  cursor: url("/cursor/pencil-hover.png") 3 3, pointer;
   transition: background 0.2s, color 0.2s, transform 0.2s;
 }
 .close:hover { background: rgba(18, 17, 16, 0.1); color: var(--voice-ink); }
@@ -257,7 +257,7 @@
   font-weight: 600;
   letter-spacing: -0.01em;
   text-decoration: none;
-  cursor: pointer;
+  cursor: url("/cursor/pencil-hover.png") 3 3, pointer;
   transition: transform 0.25s var(--spring), background 0.2s, color 0.2s;
 }
 .go { padding: 0 6px 0 16px; background: #121110; color: #fffdf8; border: 0; }

@@ -133,17 +133,3 @@ export function StatusTag({ status }: { status: "In production" | "In developmen
     </span>
   );
 }
-
-/** Tech names as a quiet mono line instead of a row of pills. */
-export function StackLine({ items, className }: { items: string[]; className?: string }) {
-  return (
-    <p className={cn("font-mono text-[12px] leading-relaxed text-ink-4", className)}>
-      {items.map((t, i) => (
-        <span key={t}>
-          {i > 0 && <span className="px-1.5 text-ink/20">/</span>}
-          {t}
-        </span>
-      ))}
-    </p>
-  );
-}

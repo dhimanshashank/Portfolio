@@ -16,10 +16,13 @@ export const person = {
   headline:
     "I build backend systems that hold up when hundreds of people use them at once, and AI features people actually use.",
   location: "Jalandhar, India",
-  locationDetail: "Open to remote & relocation",
+  locationDetail: "Replies within a day",
   email: "contact@shashankdhiman.in",
   phone: "+91 88476 80989",
-  resumeUrl: "https://assets.shashankdhiman.in/Shashank_Resume.pdf",
+  /** The in-site resume viewer (with a download button). Link here, not to the PDF. */
+  resumeUrl: "/resume",
+  /** The PDF itself, served by the site so the viewer can read it. */
+  resumePdf: "/Shashank_Resume.pdf",
 
   github: {
     url: "https://github.com/dhimanshashank",

@@ -1,17 +1,16 @@
 "use client";
 
-import { animate, useInView, useReducedMotion } from "framer-motion";
+import { useInView, useReducedMotion } from "framer-motion";
 import { useLayoutEffect, useRef } from "react";
-import { EASE_OUT } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
-type From = "up" | "left" | "scale";
+type From = "up" | "left" | "right" | "scale";
 const HIDDEN: Record<From, string> = {
   up: "translateY(48px) rotate(1.2deg)",
   left: "translateX(-40px)",
+  right: "translateX(56px) rotate(-3deg)",
   scale: "translateY(28px) scale(0.94)",
 };
-
 /**
  * <Reveal>
  *
@@ -53,11 +52,18 @@ export function Reveal({
   useLayoutEffect(() => {
     if (!inView || !armed.current) return;
     armed.current = false;
-    if (!scope.current) return;
-    animate(
-      scope.current,
-      { opacity: [0, 1], transform: [HIDDEN[from], "none"] },
-      { duration: 0.9, ease: EASE_OUT, delay },
+    const el = scope.current;
+    if (!el) return;
+    // A plain CSS transition back to the element's own styles. Removing the
+    // inline values can only ever land on the resting state, so nothing can
+    // be left stuck part-way (or at scale 0) whatever the browser does.
+    el.style.transition = `opacity 0.9s var(--ease-out-expo) ${delay}s, transform 0.9s var(--ease-out-expo) ${delay}s`;
+    void el.offsetWidth;
+    el.style.removeProperty("opacity");
+    el.style.removeProperty("transform");
+    window.setTimeout(
+      () => el.style.removeProperty("transition"),
+      (0.9 + delay) * 1000 + 150,
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [inView]);

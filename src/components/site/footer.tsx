@@ -1,63 +1,142 @@
 import Link from "next/link";
+import Image from "next/image";
 import { person } from "@/lib/person";
 import { WORLD_LINK } from "@/lib/world";
+import { assetUrl } from "@/lib/assets";
+import { SOCIAL_ICONS } from "@/lib/social-icons";
+import { InView } from "@/components/sections/in-view";
+import { CopyEmail } from "@/components/sections/copy-email";
 import { NAV } from "./nav-data";
+import { BackToTop, LocalTime, TerminalHint } from "./footer-bits";
 
+/** Pages are built ahead of time, so this is the date of the last deploy. */
+const BUILT = new Date();
+const UPDATED = BUILT.toLocaleDateString("en-IN", { month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
+
+const SOCIALS = [
+  { key: "linkedin", label: "LinkedIn", href: person.linkedin.url, brand: "#0A66C2" },
+  { key: "github", label: "GitHub", href: person.github.url, brand: "#181717" },
+  { key: "leetcode", label: "LeetCode", href: person.leetcode.url, brand: "#E08A00" },
+] as const;
+
+/**
+ * Footer: one compact row (where I am and when, the pages, the profiles),
+ * then my name drawn big across the page, inking in as you reach it, with
+ * the waving drawing of me peeking over it. The ask itself lives in the
+ * "Let's talk" card just above, so the footer doesn't repeat it.
+ */
 export function SiteFooter() {
   return (
-    <footer className="mt-24 border-t border-hairline md:mt-32">
-      <div className="container-site grid gap-10 py-12 md:grid-cols-[1.4fr_1fr_1fr] md:py-16">
-        <div>
-          <p className="font-display text-[26px] leading-tight tracking-[-0.02em]">
-            Hiring for backend or AI work?
-          </p>
-          <p className="mt-2 max-w-[38ch] text-[15px] text-ink-3">
-            Open to backend and AI engineering roles at product companies.
-          </p>
-          <a
-            href={`mailto:${person.email}`}
-            className="mt-5 inline-flex min-h-11 items-center text-[17px] font-medium underline decoration-line-strong underline-offset-[6px] transition-colors hover:decoration-signal-cta"
-          >
-            {person.email}
-          </a>
+    <footer className="mt-16 border-t border-hairline md:mt-28">
+      <div className="container-site grid gap-7 pt-8 md:grid-cols-[1.2fr_1fr_auto] md:gap-10 md:pt-12">
+        {/* Where and when */}
+        <div className="text-[14px] text-ink-3">
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <p className="flex items-center gap-2 text-ink-2">
+                <span aria-hidden className="foot-dot relative h-2 w-2 rounded-full bg-ok" />
+                {person.locationDetail}
+              </p>
+              <p className="mt-1.5">
+                {person.location} · <LocalTime /><span className="hidden sm:inline"> there</span>
+              </p>
+            </div>
+            <div className="flex gap-1.5 md:hidden">
+              <Socials />
+            </div>
+          </div>
+          <div className="mt-4">
+            <CopyEmail email={person.email} tone="light" />
+          </div>
         </div>
 
-        <nav aria-label="Footer" className="grid grid-cols-2 content-start gap-x-6 text-[15px] md:grid-cols-1">
-          {NAV.map((l) => (
-            <Link key={l.href} href={l.href} className="flex min-h-11 items-center text-ink-2 hover:text-ink md:min-h-9">
+        {/* Pages */}
+        <nav aria-label="Footer" className="flex flex-wrap content-start gap-x-6 gap-y-1 text-[15px] md:grid md:grid-cols-2 md:gap-x-10">
+          {[...NAV, { href: person.resumeUrl, label: "Resume" }].map((l) => (
+            <Link key={l.href} href={l.href} className="foot-link flex min-h-10 items-center text-ink-2 hover:text-ink md:min-h-9">
               {l.label}
             </Link>
           ))}
-          <a href={WORLD_LINK} className="flex min-h-11 items-center text-ink-2 hover:text-ink md:min-h-9">
+          <a href={WORLD_LINK} data-cursor="Walk in" className="foot-link flex min-h-10 items-center text-ink-2 hover:text-ink md:min-h-9">
             3D version
           </a>
         </nav>
 
-        <div className="grid grid-cols-2 content-start gap-x-6 text-[15px] md:grid-cols-1">
-          {[
-            { href: person.linkedin.url, label: "LinkedIn" },
-            { href: person.github.url, label: "GitHub" },
-            { href: person.leetcode.url, label: "LeetCode" },
-            { href: person.resumeUrl, label: "Resume (PDF)" },
-          ].map((l) => (
-            <a
-              key={l.label}
-              href={l.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex min-h-11 items-center text-ink-2 hover:text-ink md:min-h-9"
-            >
-              {l.label} <span aria-hidden className="ml-1 text-ink-4">↗</span>
-            </a>
-          ))}
+        {/* Profiles (laptop column; on phones they sit beside the email) */}
+        <div className="hidden items-start gap-2 md:flex md:justify-end">
+          <Socials />
         </div>
       </div>
-      <div className="container-site flex flex-col gap-1 border-t border-hairline py-6 text-[13px] text-ink-4 sm:flex-row sm:justify-between">
-        <span>
-          {person.name} · {person.role}
+
+      {/* The name, drawn big */}
+      <InView className="foot-name container-site relative mt-8 md:mt-14">
+        <div aria-hidden className="foot-peek pointer-events-none absolute bottom-[38%] right-[7%] hidden w-[120px] md:block lg:w-[150px]">
+          <Image src={assetUrl("/art/me/me-wave.webp")} alt="" width={850} height={1100} sizes="150px" className="h-auto w-full" />
+        </div>
+        <svg viewBox="0 0 1000 150" className="relative z-[1] block w-full" role="img" aria-label={person.name}>
+          <rect width="1000" height="150" fill="var(--paper)" y="34" />
+          <text
+            x="0"
+            y="118"
+            textLength="1000"
+            lengthAdjust="spacingAndGlyphs"
+            className="foot-name-text font-display"
+            fill="var(--ink)"
+            fontSize="132"
+          >
+            {person.name}
+          </text>
+          <path
+            className="foot-underline nodraw"
+            d="M6 138 C 220 128, 520 146, 780 134 S 960 130, 994 136"
+            fill="none"
+            stroke="var(--signal-cta)"
+            strokeWidth="5"
+            strokeLinecap="round"
+            pathLength={1}
+          />
+        </svg>
+      </InView>
+
+      {/* Bottom line. The right-hand corner stays clear for the 3D avatar. */}
+      <div className="container-site flex flex-wrap items-center gap-x-5 gap-y-2 py-5 text-[13px] text-ink-4 md:py-6">
+        <BackToTop />
+        <span className="flex items-center gap-x-3">
+          <span>© {BUILT.getFullYear()} {person.name}</span>
+          <span aria-hidden className="text-line-strong">/</span>
+          <span>
+            Updated <time dateTime={BUILT.toISOString().slice(0, 10)}>{UPDATED}</time>
+          </span>
         </span>
-        <span>{person.location}</span>
+        <span aria-hidden className="hidden text-line-strong md:inline">/</span>
+        <TerminalHint />
       </div>
     </footer>
+  );
+}
+
+function Socials() {
+  return (
+    <>
+      {SOCIALS.map((s) => {
+        const icon = SOCIAL_ICONS[s.key];
+        return (
+          <a
+            key={s.key}
+            href={s.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={s.label}
+            data-cursor={s.label}
+            className="foot-social press grid h-11 w-11 place-items-center rounded-full border border-line text-ink-2"
+            style={{ ["--brand" as string]: s.brand }}
+          >
+            <svg viewBox={icon.viewBox} aria-hidden className="h-[18px] w-[18px]">
+              <path d={icon.d} fill="currentColor" />
+            </svg>
+          </a>
+        );
+      })}
+    </>
   );
 }

@@ -1,7 +1,7 @@
 import { STRENGTHS } from "@/lib/skills";
 import { cn } from "@/lib/utils";
 import { InView } from "./in-view";
-import { StackLine } from "./bits";
+import { TechStack } from "./tech-stack";
 
 /* One line drawing per strength, drawn in when the grid is reached. */
 const S = { fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round", strokeLinejoin: "round" } as const;
@@ -68,7 +68,7 @@ export function StrengthBento() {
                 {s.title}
               </h3>
               <p className="mt-2 text-[15.5px] leading-relaxed text-ink-2">{s.line}</p>
-              <StackLine items={s.tools} className="mt-4" />
+              <TechStack items={s.tools} className="mt-5" />
             </div>
             {wide && (
               <svg

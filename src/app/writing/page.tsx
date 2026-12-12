@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { MeArt } from "@/components/sections/me-art";
 import { articles, incidents, upcoming } from "@/lib/writing";
 import { SectionHead, Chip } from "@/components/sections/bits";
 import { ForEngineers } from "@/components/case/case-parts";
@@ -14,7 +15,8 @@ export const metadata: Metadata = {
 export default function WritingPage() {
   return (
     <>
-      <section className="container-site pt-10 md:pt-16">
+      <section className="container-site relative pt-10 md:pt-16">
+        <MeArt pose="think" motion="rise" priority sizes="170px" className="pointer-events-none absolute right-8 top-6 hidden w-[170px] lg:block xl:right-16" />
         <SectionHead
           as="h1"
           kicker="Writing"
