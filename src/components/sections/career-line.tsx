@@ -187,7 +187,7 @@ function PencilDown() {
     <span className="career-pen block">
       {/* eslint-disable-next-line @next/next/no-img-element -- 32px cursor art, already sized */}
       <img
-        src="/cursor/pencil-hover@2x.png"
+        src="/cursor/pen-timeline.png"
         alt=""
         width={40}
         height={40}

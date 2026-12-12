@@ -2,9 +2,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { person } from "@/lib/person";
 import { WORLD_LINK } from "@/lib/world";
-import { assetUrl } from "@/lib/assets";
 import { SOCIAL_ICONS } from "@/lib/social-icons";
 import { InView } from "@/components/sections/in-view";
+import { ME } from "@/components/sections/me-art";
 import { CopyEmail } from "@/components/sections/copy-email";
 import { NAV } from "./nav-data";
 import { BackToTop, LocalTime, TerminalHint } from "./footer-bits";
@@ -68,34 +68,33 @@ export function SiteFooter() {
         </div>
       </div>
 
-      {/* The name, drawn big */}
-      <InView className="foot-name container-site relative mt-8 md:mt-14">
-        <div aria-hidden className="foot-peek pointer-events-none absolute bottom-[38%] right-[7%] hidden w-[120px] md:block lg:w-[150px]">
-          <Image src={assetUrl("/art/me/me-wave.webp")} alt="" width={850} height={1100} sizes="150px" className="h-auto w-full" />
+      {/* Sign-off: the name at its natural shape, underlined in pencil, with
+          the waving drawing of me standing beside it. */}
+      <InView className="foot-name container-site mt-10 flex items-end gap-4 border-b md:gap-8 border-hairline md:mt-16">
+        <div className="pb-6 md:pb-8">
+          <p className="relative inline-block">
+            <span className="foot-name-text block whitespace-nowrap font-display text-[clamp(1.75rem,7.6vw,4.5rem)] leading-[0.95] tracking-[-0.02em] text-ink">
+              {person.name}
+            </span>
+            <svg aria-hidden viewBox="0 0 300 12" preserveAspectRatio="none" className="absolute -bottom-2.5 left-0 h-[10px] w-full overflow-visible md:-bottom-3.5">
+              <path
+                className="foot-underline nodraw"
+                d="M2 7 C 70 3, 150 10, 220 6 S 285 5, 298 7"
+                fill="none"
+                stroke="var(--signal-cta)"
+                strokeWidth="3.4"
+                strokeLinecap="round"
+                pathLength={1}
+              />
+            </svg>
+          </p>
+          <p className="foot-role mt-5 text-[14px] text-ink-3 md:mt-7 md:text-[15px]">{person.role}</p>
         </div>
-        <svg viewBox="0 0 1000 150" className="relative z-[1] block w-full" role="img" aria-label={person.name}>
-          <rect width="1000" height="150" fill="var(--paper)" y="34" />
-          <text
-            x="0"
-            y="118"
-            textLength="1000"
-            lengthAdjust="spacingAndGlyphs"
-            className="foot-name-text font-display"
-            fill="var(--ink)"
-            fontSize="132"
-          >
-            {person.name}
-          </text>
-          <path
-            className="foot-underline nodraw"
-            d="M6 138 C 220 128, 520 146, 780 134 S 960 130, 994 136"
-            fill="none"
-            stroke="var(--signal-cta)"
-            strokeWidth="5"
-            strokeLinecap="round"
-            pathLength={1}
-          />
-        </svg>
+        {/* As tall as the name and role beside it: it stands on the same line
+            and its head lines up with the top of the name. */}
+        <div aria-hidden className="foot-peek pointer-events-none hidden h-[152px] shrink-0 self-end lg:block">
+          <Image src={ME.wave.src} alt="" width={ME.wave.w} height={ME.wave.h} sizes="140px" quality={90} className="h-full w-auto" />
+        </div>
       </InView>
 
       {/* Bottom line. The right-hand corner stays clear for the 3D avatar. */}

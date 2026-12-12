@@ -9,12 +9,23 @@ const nextConfig: NextConfig = {
   },
 
   images: {
+    // 90 for the pencil drawings, whose fine hatching smears at the default 75.
+    qualities: [75, 90],
     remotePatterns: [
       {
         protocol: "https",
         hostname: "assets.shashankdhiman.in",
         port: "",
         pathname: "/**",
+        search: "",
+      },
+      // Drawings and illustrations carry a version (see artUrl in src/lib/assets.ts).
+      {
+        protocol: "https",
+        hostname: "assets.shashankdhiman.in",
+        port: "",
+        pathname: "/**",
+        search: "?v=4",
       },
       {
         protocol: "https",

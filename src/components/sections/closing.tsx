@@ -1,5 +1,7 @@
 import { person } from "@/lib/person";
 import { WORLD_LINK } from "@/lib/world";
+import { MeArt } from "@/components/sections/me-art";
+import { InView } from "@/components/sections/in-view";
 import { CubeIcon } from "@/components/site/nav-data";
 import { Button } from "./bits";
 import { CopyEmail } from "./copy-email";
@@ -34,12 +36,15 @@ export function Closing({
         <a
           href={WORLD_LINK}
           data-cursor="Walk in"
-          className="press roll-host group flex h-full flex-row items-center gap-4 rounded-[26px] border border-line bg-card/70 p-5 transition-colors hover:border-ink md:flex-col md:items-start md:justify-between md:gap-8 md:p-8"
+          className="press roll-host group relative flex h-full flex-row items-center gap-4 overflow-hidden rounded-[26px] border border-line bg-card/70 p-5 transition-colors hover:border-ink md:flex-col md:items-start md:justify-between md:gap-8 md:p-8"
         >
+          <InView className="walk-in pointer-events-none absolute -bottom-3 right-5 hidden w-[74px] md:block lg:w-[88px]">
+            <MeArt pose="walk" motion="stroll" sizes="88px" />
+          </InView>
           <span className="world-orbit relative grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-paper-soft md:h-16 md:w-16">
             <CubeIcon className="cube-spin h-7 w-7 text-ink-2 md:h-9 md:w-9" />
           </span>
-          <div>
+          <div className="relative md:pr-[84px] lg:pr-[96px]">
             <p className="font-display text-[20px] font-medium leading-tight tracking-[-0.02em] md:text-[26px]">
               Prefer to explore?
             </p>

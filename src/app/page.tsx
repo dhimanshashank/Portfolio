@@ -5,7 +5,7 @@ import { person } from "@/lib/person";
 import { projects, R } from "@/lib/work-data";
 import { STRENGTHS } from "@/lib/skills";
 import { WORLD_LINK } from "@/lib/world";
-import { assetUrl } from "@/lib/assets";
+import { artUrl } from "@/lib/assets";
 import { ProofTile } from "@/components/receipt/receipt";
 import { SectionHead, Button, ArrowLink } from "@/components/sections/bits";
 import { WorkCard } from "@/components/sections/work-card";
@@ -15,6 +15,7 @@ import { AwardCard } from "@/components/sections/award-card";
 import { TracklaneBar } from "@/components/sections/tracklane-bar";
 import { Closing } from "@/components/sections/closing";
 import { TiltCard } from "@/components/sections/tilt-card";
+import { HeroPortrait } from "@/components/sections/hero-portrait";
 import { Magnetic } from "@/components/sections/magnetic";
 import { SwipeHint } from "@/components/sections/swipe-hint";
 import { StrengthBento } from "@/components/sections/strength-bento";
@@ -55,12 +56,13 @@ export default function Home() {
           <div>
             <div className="flex items-center gap-3">
               <Image
-                src={assetUrl("/hero/portrait-sketch.webp")}
+                src={artUrl("/hero/head.webp")}
                 alt=""
                 width={112}
                 height={112}
                 priority
-                className="h-14 w-14 rounded-full border border-line object-cover object-top md:hidden"
+                quality={90}
+                className="h-14 w-14 rounded-full border border-line bg-paper-soft object-cover md:hidden"
               />
               <p className="text-[15px] leading-snug text-ink-3">
                 <span className="text-ink">Hi, I&apos;m Shashank.</span>
@@ -110,16 +112,7 @@ export default function Home() {
           <figure className="hero-after relative hidden md:block" style={{ ["--i" as string]: 0.5 }}>
             <Parallax distance={70}>
             <TiltCard className="rounded-[26px]">
-            <div className="relative aspect-[3/4] overflow-hidden rounded-[26px] border border-line bg-paper-soft">
-              <Image
-                src={assetUrl("/hero/portrait-sketch.webp")}
-                alt="Pencil sketch portrait of Shashank Dhiman"
-                fill
-                priority
-                sizes="(max-width: 1024px) 300px, 360px"
-                className="object-cover"
-              />
-            </div>
+            <HeroPortrait />
             </TiltCard>
             </Parallax>
             <figcaption className="mt-3 flex items-center justify-between text-[13px] text-ink-4">
@@ -150,7 +143,9 @@ export default function Home() {
       <section className="container-site relative mt-14 md:mt-32" aria-labelledby="work-h">
         {/* Laptop: me, pointing at the heading (drawing flipped to face it). */}
         <Reveal from="right" delay={0.15} className="pointer-events-none absolute -top-14 right-[150px] hidden w-[150px] lg:block xl:right-[190px] xl:w-[165px]">
-          <MeArt pose="point" mirror sizes="165px" />
+          <Parallax through distance={36} turn={1.5}>
+            <MeArt pose="point" mirror sizes="165px" />
+          </Parallax>
         </Reveal>
         <SectionHead
           kicker="Selected work"
@@ -194,8 +189,10 @@ export default function Home() {
 
       {/* ─── What broke ───────────────────────────────────────────────── */}
       <section className="container-site relative mt-14 md:mt-32">
-        <Reveal from="up" delay={0.1} className="pointer-events-none absolute -top-10 right-8 hidden w-[150px] lg:block xl:right-16">
-          <MeArt pose="think" sizes="150px" />
+        <Reveal from="up" delay={0.1} className="pointer-events-none absolute -top-12 right-8 hidden w-[160px] lg:block xl:right-16">
+          <Parallax through distance={36} turn={-1.5}>
+            <MeArt pose="oops" motion="shrug" sizes="160px" />
+          </Parallax>
         </Reveal>
         <SectionHead
           kicker="What broke"

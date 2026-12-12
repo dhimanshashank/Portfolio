@@ -8,7 +8,7 @@
  */
 
 import { person } from "./person";
-import { assetUrl } from "./assets";
+import { artUrl, assetUrl } from "./assets";
 
 export type Receipt = {
   /** The figure as displayed: "200+", "−70%". */
@@ -151,8 +151,8 @@ export const R = {
 export const projects: Project[] = [
   {
     id: "proctoring",
-    art: assetUrl("/art/work-proctoring.webp"),
-    caseArt: assetUrl("/art/case-proctoring.webp"),
+    art: artUrl("/art/work-proctoring.webp"),
+    caseArt: artUrl("/art/case-proctoring.webp"),
     slug: "proctoring-system",
     title: "Online exam proctoring",
     oneLiner:
@@ -174,8 +174,8 @@ export const projects: Project[] = [
   },
   {
     id: "ai",
-    art: assetUrl("/art/work-ai.webp"),
-    caseArt: assetUrl("/art/case-ai.webp"),
+    art: artUrl("/art/work-ai.webp"),
+    caseArt: artUrl("/art/case-ai.webp"),
     slug: "ai-features",
     title: "AI features",
     oneLiner:
@@ -190,8 +190,8 @@ export const projects: Project[] = [
   },
   {
     id: "messaging",
-    art: assetUrl("/art/work-messaging.webp"),
-    caseArt: assetUrl("/art/case-messaging.webp"),
+    art: artUrl("/art/work-messaging.webp"),
+    caseArt: artUrl("/art/case-messaging.webp"),
     slug: "messaging-system",
     title: "Chat for a learning platform",
     oneLiner:
@@ -212,8 +212,8 @@ export const projects: Project[] = [
   },
   {
     id: "tracklane",
-    art: assetUrl("/art/work-tracklane.webp"),
-    caseArt: assetUrl("/art/case-tracklane.webp"),
+    art: artUrl("/art/work-tracklane.webp"),
+    caseArt: artUrl("/art/case-tracklane.webp"),
     slug: "tracklane",
     title: "Tracklane",
     oneLiner:

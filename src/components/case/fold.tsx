@@ -33,9 +33,11 @@ export function Fold({
         onClick={() => setOpen((v) => !v)}
         className="fold-head flex min-h-12 w-full items-center justify-between gap-3 rounded-[16px] px-5 text-left text-[15px] font-medium"
       >
+        {/* Icon and title each get their own wrapper: elements handed over from a
+            server component trip React's list-key check when they sit side by side. */}
         <span className="flex items-center gap-2">
-          {icon}
-          {title}
+          {icon ? <span className="contents">{icon}</span> : null}
+          <span>{title}</span>
         </span>
         <span aria-hidden className="fold-icon relative grid h-7 w-7 place-items-center rounded-full border border-line text-ink-3">
           <span className="absolute h-[1.5px] w-3 rounded bg-current" />

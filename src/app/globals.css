@@ -997,30 +997,71 @@ select {
   mask-image: linear-gradient(to bottom, #000 80%, transparent 99%);
 }
 .me-mirror img { transform: scaleX(-1); }
-.me-wave, .me-pop, .me-rise { transform-origin: 50% 100%; }
+.me-wave, .me-pop, .me-rise, .me-shrug, .me-stroll { transform-origin: 50% 100%; }
+/* One calm curve for every drawing: quick to start, long soft landing. */
+:root { --ease-settle: cubic-bezier(0.22, 1, 0.36, 1); --ease-sway: cubic-bezier(0.45, 0, 0.55, 1); }
 @media (prefers-reduced-motion: no-preference) {
-  /* Rises in, then a small side-to-side "hello". */
+  /* Settles in: fades up from a soft blur, no snap at the end. */
+  .me-rise { animation: me-settle 1.2s var(--ease-settle) 0.15s both; }
+  /* Settles in, then one gentle, damped hello from the hips. */
   .me-wave {
     animation:
-      me-rise 0.9s var(--ease-out-expo) 0.25s both,
-      me-hello 1.5s ease-in-out 1.05s both;
+      me-settle 1.2s var(--ease-settle) 0.2s both,
+      me-hello 2.2s var(--ease-sway) 1.15s both;
   }
-  .me-rise { animation: me-rise 0.9s var(--ease-out-expo) 0.2s both; }
-  /* Celebration: pops up with a little overshoot. */
-  .me-pop { animation: me-pop 0.7s cubic-bezier(0.34, 1.45, 0.64, 1) both; }
+  /* Celebration: rises with the softest overshoot. */
+  .me-pop { animation: me-pop 0.95s cubic-bezier(0.3, 1.25, 0.5, 1) both; }
+  /* "Oops": settles in, then a small sheepish lean and back. */
+  .me-shrug {
+    animation:
+      me-settle 1.2s var(--ease-settle) 0.15s both,
+      me-shrug 1.8s var(--ease-sway) 1.1s both;
+  }
+  /* Walks in from the left when its card comes into view, with a slight bob. */
+  .walk-in .me-stroll { opacity: 0; translate: -70px 0; }
+  .walk-in[data-inview] .me-stroll {
+    opacity: 1;
+    translate: 0 0;
+    transition: translate 1.6s var(--ease-settle) 0.2s, opacity 0.6s ease 0.2s;
+  }
+  .walk-in[data-inview] .me-stroll img { animation: me-bob 0.53s var(--ease-sway) 0.2s 3 both, me-float 7s var(--ease-sway) 2s infinite alternate both; }
+
+  /* After landing, every drawing floats very slowly, like paper in a light draught. */
+  .me-art img { animation: me-float 7s var(--ease-sway) 1.4s infinite alternate both; }
+
+  /* Pointing at the card it belongs to: lean in on hover of the card. */
+  @media (hover: hover) and (pointer: fine) {
+    .group:hover .me-stroll { translate: 6px 0; transition: translate 0.6s var(--ease-settle); }
+  }
 }
-@keyframes me-rise {
-  from { opacity: 0; translate: 0 26px; }
+@keyframes me-settle {
+  from { opacity: 0; translate: 0 22px; scale: 0.97; filter: blur(3px); }
+  60% { filter: blur(0); }
+  to { opacity: 1; translate: 0 0; scale: 1; filter: blur(0); }
 }
 @keyframes me-hello {
   0%, 100% { rotate: 0deg; }
-  18% { rotate: -3.5deg; }
-  38% { rotate: 3deg; }
-  58% { rotate: -2deg; }
-  78% { rotate: 1deg; }
+  20% { rotate: -2.6deg; }
+  42% { rotate: 2.1deg; }
+  62% { rotate: -1.2deg; }
+  82% { rotate: 0.5deg; }
+}
+@keyframes me-shrug {
+  0%, 100% { rotate: 0deg; translate: 0 0; }
+  35% { rotate: -2deg; translate: -3px 1px; }
+  65% { rotate: 1deg; translate: 1px 0; }
 }
 @keyframes me-pop {
-  from { opacity: 0; translate: 0 18px; scale: 0.9; }
+  from { opacity: 0; translate: 0 18px; scale: 0.94; filter: blur(2px); }
+  to { opacity: 1; translate: 0 0; scale: 1; filter: blur(0); }
+}
+@keyframes me-float {
+  from { translate: 0 0; rotate: 0deg; }
+  to { translate: 0 -5px; rotate: 0.6deg; }
+}
+@keyframes me-bob {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -3px; }
 }
 
 /* ── Pencil pointer (mouse only). A plain CSS cursor, so it never lags; sharp
@@ -1029,13 +1070,13 @@ select {
    come from <CursorHalo>. Typing fields keep the I-beam. */
 @media (hover: hover) and (pointer: fine) {
   html {
-    cursor: url("/cursor/pencil-idle.png") 3 3, auto;
-    cursor: image-set(url("/cursor/pencil-idle.png") 1x, url("/cursor/pencil-idle@2x.png") 2x) 3 3, auto;
+    cursor: url("/cursor/pencil-idle.png") 2 2, auto;
+    cursor: image-set(url("/cursor/pencil-idle.png") 1x, url("/cursor/pencil-idle@2x.png") 2x) 2 2, auto;
   }
   .bg-ink,
   [data-cursor-theme="dark"] {
-    cursor: url("/cursor/pencil-light.png") 3 3, auto;
-    cursor: image-set(url("/cursor/pencil-light.png") 1x, url("/cursor/pencil-light@2x.png") 2x) 3 3, auto;
+    cursor: url("/cursor/pencil-light.png") 2 2, auto;
+    cursor: image-set(url("/cursor/pencil-light.png") 1x, url("/cursor/pencil-light@2x.png") 2x) 2 2, auto;
   }
   a,
   button,
@@ -1044,8 +1085,8 @@ select {
   label,
   select,
   [data-cursor] {
-    cursor: url("/cursor/pencil-hover.png") 3 3, pointer;
-    cursor: image-set(url("/cursor/pencil-hover.png") 1x, url("/cursor/pencil-hover@2x.png") 2x) 3 3, pointer;
+    cursor: url("/cursor/pencil-hover.png") 2 2, pointer;
+    cursor: image-set(url("/cursor/pencil-hover.png") 1x, url("/cursor/pencil-hover@2x.png") 2x) 2 2, pointer;
   }
   input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]),
   textarea,
@@ -1394,34 +1435,42 @@ li:has([role="tooltip"]) > .tool-tile > * {
   0%, 100% { translate: 0 0; }
   45% { translate: 0 -2.5px; }
 }
-.foot-name-text {
-  letter-spacing: 0;
-}
 .foot-underline {
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
 }
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   .foot-name .foot-name-text {
-    clip-path: inset(100% 0 0 0);
-    transition: clip-path 1.1s var(--ease-out-expo);
+    clip-path: inset(0 0 100% 0);
+    translate: 0 0.35em;
+    transition:
+      clip-path 0.9s var(--ease-out-expo),
+      translate 0.9s var(--ease-out-expo);
   }
   .foot-name[data-inview] .foot-name-text {
-    clip-path: inset(0 0 0 0);
+    clip-path: inset(-0.1em -0.1em -0.2em -0.1em);
+    translate: 0 0;
+  }
+  .foot-name .foot-role {
+    opacity: 0;
+    transition: opacity 0.6s ease 0.45s;
+  }
+  .foot-name[data-inview] .foot-role {
+    opacity: 1;
   }
   .foot-name .foot-underline {
     stroke-dashoffset: 1;
-    transition: stroke-dashoffset 1.2s var(--ease-out-expo) 0.55s;
+    transition: stroke-dashoffset 1s var(--ease-out-expo) 0.4s;
   }
   .foot-name[data-inview] .foot-underline {
     stroke-dashoffset: 0;
   }
   .foot-name .foot-peek {
-    translate: 0 60%;
+    translate: 0 24px;
     opacity: 0;
     transition:
-      translate 0.9s cubic-bezier(0.34, 1.3, 0.64, 1) 0.9s,
-      opacity 0.3s ease 0.9s;
+      translate 1s var(--ease-settle) 0.6s,
+      opacity 0.5s ease 0.6s;
   }
   .foot-name[data-inview] .foot-peek {
     translate: 0 0;
@@ -1560,4 +1609,22 @@ li:has([role="tooltip"]) > .tool-tile > * {
   0% { opacity: 0; scale: 0.4; }
   40% { opacity: 1; scale: 1.15; }
   100% { opacity: 0; scale: 0.8; }
+}
+
+/* Hero portrait: a copy that differs only in the mouth (a wider smile)
+   fades over the still drawing, while the card leans in a touch. */
+.hero-smile {
+  opacity: 0;
+  transition: opacity 0.7s var(--ease-sway);
+}
+.hero-smile[data-on] {
+  opacity: 1;
+  transition-duration: 0.55s;
+}
+.hero-face {
+  transition: scale 0.9s var(--ease-settle);
+  transform-origin: 52% 28%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-face[data-on] { scale: 1.025; }
 }

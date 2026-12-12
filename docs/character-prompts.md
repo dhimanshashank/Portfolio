@@ -4,14 +4,14 @@ New drawings of you in the same pencil style as the hero portrait, in different
 expressions and poses. Each one has a planned place on the site. Generate the ones you
 like, send them over, and I'll clean them up and wire them in.
 
-## Where things stand (12 Dec 2026)
+## Where things stand (12 Dec 2026, updated)
 
 | Status | Drawings |
 |---|---|
-| **On the site** | wave, point, think, servers, thumbs |
+| **On the site** | wave, point, think (all redrawn 12 Dec), oops, walk, servers, thumbs |
 | **Generated, not saved yet** | coffee. It came through only as an image in chat. Save it as `public/art/me/me-coffee.png` and I'll add it. |
-| **Still to generate** | oops, laptop, award, walk, peek, and the three heads (smile, wink, focus) |
-| **New: hero set** | H1–H5 below: a sharper hero portrait, a wink and a blink for hover, a phone avatar and a share image |
+| **Still to generate** | laptop, award, peek, and the three heads (smile, wink, focus) |
+| **Hero set** | H1, H4 and H5 are on the site (portrait, phone avatar, share image). H2's wide smile is used for the hover, without the wink. H3, the blink, is optional. |
 
 ## How to generate
 

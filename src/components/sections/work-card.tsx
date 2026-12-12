@@ -25,7 +25,7 @@ export function WorkCard({ project, index, className }: { project: Project; inde
     >
       <div className={cn("draw relative flex items-center", p.art ? "aspect-[2/1]" : "aspect-[5/2]", "justify-center border-b border-line bg-paper-soft text-ink-2")}>
         {p.art ? (
-          <Image src={p.art} alt="" fill sizes="(max-width: 768px) 85vw, 600px" className="motif-drift object-cover mix-blend-multiply" />
+          <Image src={p.art} alt="" fill sizes="(max-width: 768px) 85vw, 600px" quality={90} className="motif-drift object-cover mix-blend-multiply" />
         ) : (
           <Motif id={p.id} className="motif-drift h-[78%] w-auto" />
         )}

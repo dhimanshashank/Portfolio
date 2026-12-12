@@ -31,6 +31,7 @@ export function CaseHeader({ project, kicker }: { project: Project; kicker?: str
             fill
             priority
             sizes="(max-width: 1200px) 100vw, 1200px"
+            quality={90}
             className="object-cover mix-blend-multiply"
           />
         </div>

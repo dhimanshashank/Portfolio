@@ -13,19 +13,22 @@ export function Parallax({
   children,
   distance = 90,
   turn = 2.5,
+  through = false,
   className,
 }: {
   children: React.ReactNode;
   distance?: number;
   turn?: number;
+  /** For things mid-page: drift across the whole time it is on screen, centred on the middle. */
+  through?: boolean;
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const smooth = useSpring(scrollYProgress, { stiffness: 140, damping: 26, mass: 0.4 });
-  const y = useTransform(smooth, [0, 1], [0, -distance]);
-  const r = useTransform(smooth, [0, 1], [0, turn]);
+  const { scrollYProgress } = useScroll({ target: ref, offset: through ? ["start end", "end start"] : ["start start", "end start"] });
+  const smooth = useSpring(scrollYProgress, { stiffness: 90, damping: 24, mass: 0.6 });
+  const y = useTransform(smooth, [0, 1], through ? [distance / 2, -distance / 2] : [0, -distance]);
+  const r = useTransform(smooth, [0, 1], through ? [-turn / 2, turn / 2] : [0, turn]);
   const transform = useMotionTemplate`translate3d(0, ${y}px, 0) rotate(${r}deg)`;
 
   return (

@@ -9,7 +9,7 @@ import { CareerLine } from "@/components/sections/career-line";
 import { AwardCard } from "@/components/sections/award-card";
 import { Closing } from "@/components/sections/closing";
 import { InView } from "@/components/sections/in-view";
-import { assetUrl } from "@/lib/assets";
+import { artUrl } from "@/lib/assets";
 
 export const metadata: Metadata = {
   title: "About",
@@ -107,10 +107,11 @@ export default function AboutPage() {
           <h2 className="display-lg">How I work</h2>
           <div className="relative aspect-[16/9] overflow-hidden rounded-[22px] border border-line bg-paper-soft">
             <Image
-              src={assetUrl("/art/about-desk.webp")}
+              src={artUrl("/art/about-desk.webp")}
               alt=""
               fill
               sizes="(max-width: 768px) 100vw, 600px"
+              quality={90}
               className="object-cover mix-blend-multiply"
             />
           </div>

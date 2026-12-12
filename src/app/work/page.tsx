@@ -6,7 +6,7 @@ import { WorkCard } from "@/components/sections/work-card";
 import { ProofNumber } from "@/components/receipt/receipt";
 import { Closing } from "@/components/sections/closing";
 import { InView } from "@/components/sections/in-view";
-import { assetUrl } from "@/lib/assets";
+import { artUrl } from "@/lib/assets";
 
 export const metadata: Metadata = {
   title: "Work",
@@ -27,7 +27,7 @@ export default function WorkPage() {
             lede="Each one starts with what it does for people. The technical detail is there when you want it, and every number opens its proof."
           />
           <div className="spin-slow relative mx-auto hidden aspect-square w-full max-w-[320px] md:block">
-            <Image src={assetUrl("/art/gyroscope.webp")} alt="" fill sizes="320px" className="object-contain mix-blend-multiply" priority />
+            <Image src={artUrl("/art/gyroscope.webp")} alt="" fill sizes="320px" quality={90} className="object-contain mix-blend-multiply" priority />
           </div>
         </div>
         <div className="mt-12 grid gap-5 md:grid-cols-2">
