@@ -44,7 +44,7 @@ export function worldHref(handoff = false): string {
 const THREE_CDN = "https://unpkg.com/three@0.185.1/";
 export const WORLD_PRELOAD = {
   light: [
-    assetUrl("world/models/world.json?v=11"),
+    assetUrl("world/models/world.json?v=12"),
     "assets.js",
     "../avatar/avatar.js",
     THREE_CDN + "build/three.module.js",
@@ -53,7 +53,7 @@ export const WORLD_PRELOAD = {
     THREE_CDN + "examples/jsm/utils/BufferGeometryUtils.js",
     THREE_CDN + "examples/jsm/libs/meshopt_decoder.module.js",
   ],
-  heavy: [assetUrl("world/models/world.glb?v=11")],
+  heavy: [assetUrl("world/models/world.glb?v=12")],
 };
 
 /** The island painting the dock's trip walks into (optional: a painted sky until it loads). */

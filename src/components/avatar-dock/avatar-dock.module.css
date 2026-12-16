@@ -426,6 +426,10 @@
 }
 .frame.shown { opacity: 1; pointer-events: auto; }
 :global(html.world-open) { overflow: hidden; }
+/* the world covers the whole screen: stop painting the page underneath (its animations, sticky header, cursor halo) */
+:global(html.world-open #content),
+:global(html.world-open body header),
+:global(html.world-open body footer) { visibility: hidden; }
 :global(html.world-open) [data-custom-cursor],
 :global(html.world-trip) [data-custom-cursor] { display: none !important; }
 :global(html.world-trip) { overflow: hidden; }
