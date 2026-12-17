@@ -9,7 +9,7 @@ import { ProofNumber } from "@/components/receipt/receipt";
 import { FailureStepper } from "@/components/sections/failure-stepper";
 import { ArrowLink } from "@/components/sections/bits";
 import { CaseHeader, DocSection, BeforeAfter, ForEngineers, CodeBlock, NextCase } from "@/components/case/case-parts";
-import { MoveTheWork } from "@/components/case/move-the-work";
+import { RunAnExam } from "@/components/case/run-an-exam";
 import { ZoomFigure } from "@/components/case/zoom-figure";
 
 export const metadata: Metadata = {
@@ -58,7 +58,7 @@ export default function ProctoringCase() {
           processor. The server&apos;s job shrank to passing video along without opening it, and sorting the small
           alerts the browsers send. <strong>Performance was the symptom; where the work happened was the fix.</strong>
         </p>
-        <MoveTheWork />
+        <RunAnExam />
         <ForEngineers>
           <ul>
             <li>

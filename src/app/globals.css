@@ -520,6 +520,14 @@ select {
 .ef-shake {
   animation: ef-shake 0.18s linear infinite;
 }
+/* "Run an exam" class-size slider (components/case/run-an-exam.tsx): a pencil-thin track and a hollow thumb */
+.exam-range { appearance: none; background: none; height: 24px; margin: 0; cursor: pointer; }
+.exam-range::-webkit-slider-runnable-track { height: 2px; border-radius: 2px; background: var(--line-strong); }
+.exam-range::-moz-range-track { height: 2px; background: var(--line-strong); }
+.exam-range::-webkit-slider-thumb { appearance: none; width: 16px; height: 16px; margin-top: -7px; border-radius: 50%; background: var(--card); border: 2px solid var(--ink); }
+.exam-range::-moz-range-thumb { width: 13px; height: 13px; border-radius: 50%; background: var(--card); border: 2px solid var(--ink); }
+.exam-range:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+
 @keyframes ef-shake {
   0%, 100% { transform: translate(0, 0); }
   25% { transform: translate(-1.5px, 0.5px); }
