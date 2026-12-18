@@ -22,16 +22,24 @@ export function LocalTime() {
 }
 
 /** Scrolls back to the top; the arrow nudges up on hover. */
-export function BackToTop() {
+export function BackToTop({ dark = false }: { dark?: boolean }) {
   return (
     <button
       type="button"
       onClick={() => {
         const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+        if (!reduce && window.matchMedia("(any-pointer: fine)").matches) {
+          window.dispatchEvent(new Event("lenis:top"));
+        } else {
+          window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+        }
         document.getElementById("content")?.focus({ preventScroll: true });
       }}
-      className="to-top press group inline-flex min-h-10 items-center gap-2 rounded-full border border-line px-3.5 text-[14px] text-ink-2 transition-colors hover:border-ink hover:text-ink"
+      className={
+        dark
+          ? "to-top press group inline-flex min-h-9 items-center gap-2 rounded-full border border-paper/15 bg-paper/[0.05] px-3.5 text-[13px] text-paper/80 transition-colors hover:border-paper/40 hover:bg-paper/10 hover:text-paper"
+          : "to-top press group inline-flex min-h-10 items-center gap-2 rounded-full border border-line px-3.5 text-[14px] text-ink-2 transition-colors hover:border-ink hover:text-ink"
+      }
     >
       Back to top
       <span className="relative grid h-4 w-4 place-items-center overflow-hidden" aria-hidden>
@@ -44,7 +52,7 @@ export function BackToTop() {
 }
 
 /** Opens the hidden command terminal; shows ⌘K on Mac, Ctrl K elsewhere. Laptop only. */
-export function TerminalHint() {
+export function TerminalHint({ dark = false }: { dark?: boolean }) {
   const mac = useSyncExternalStore(
     noop,
     () => /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent),
@@ -56,11 +64,15 @@ export function TerminalHint() {
       onClick={() => window.dispatchEvent(new Event("open-terminal"))}
       aria-label={`Open the terminal (${mac ? "Command" : "Control"} K)`}
       data-cursor="Open"
-      className="foot-term group hidden items-center gap-2 text-ink-4 transition-colors hover:text-ink md:inline-flex"
+      className={
+        dark
+          ? "foot-term group hidden items-center gap-2 text-paper/55 transition-colors hover:text-paper md:inline-flex"
+          : "foot-term group hidden items-center gap-2 text-ink-4 transition-colors hover:text-ink md:inline-flex"
+      }
     >
       <span className="inline-flex gap-1" aria-hidden>
-        <kbd className="foot-kbd">{mac ? "⌘" : "Ctrl"}</kbd>
-        <kbd className="foot-kbd">K</kbd>
+        <kbd className={dark ? "foot-kbd foot-kbd--dark" : "foot-kbd"}>{mac ? "⌘" : "Ctrl"}</kbd>
+        <kbd className={dark ? "foot-kbd foot-kbd--dark" : "foot-kbd"}>K</kbd>
       </span>
       opens a terminal
     </button>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { MeArt } from "@/components/sections/me-art";
 import { articles, incidents, upcoming } from "@/lib/writing";
 import { SectionHead, Chip } from "@/components/sections/bits";
@@ -21,7 +22,7 @@ export default function WritingPage() {
           as="h1"
           kicker="Writing"
           title="What broke, and what I learned."
-          lede="Long write-ups, and short notes from real incidents. Plain words first; the technical version is one tap away."
+          lede="Postmortems and build notes from real production issues, with the queries and logs attached."
         />
 
         <div className="mt-12 grid gap-4">
@@ -52,15 +53,31 @@ export default function WritingPage() {
         <h2 className="display-md">Incident notes</h2>
         <div className="mt-6 grid gap-6">
           {incidents.map((n) => (
-            <article key={n.id} id={n.id} className="scroll-mt-24 rounded-[24px] border border-line bg-card p-6 md:p-10">
-              <div className="flex flex-wrap items-center gap-3 text-[13px] text-ink-4">
-                <span className="rounded-full bg-danger/10 px-2.5 py-1 font-mono text-[11px] text-danger">INCIDENT</span>
-                <span>{n.date}</span>
+            <article key={n.id} id={n.id} className="group scroll-mt-24 rounded-[24px] border border-line bg-card p-6 md:p-10">
+              <div className="grid gap-6 md:grid-cols-[1.25fr_0.95fr] md:items-center md:gap-10">
+                <div>
+                  <div className="flex flex-wrap items-center gap-3 text-[13px] text-ink-4">
+                    <span className="rounded-full bg-danger/10 px-2.5 py-1 font-mono text-[11px] text-danger">INCIDENT</span>
+                    <span>{n.date}</span>
+                  </div>
+                  <h3 className="mt-3 font-display text-[28px] font-medium leading-tight tracking-[-0.02em] md:text-[34px]">
+                    {n.title}
+                  </h3>
+                </div>
+                {n.art && (
+                  <div className="relative aspect-[16/9] overflow-hidden rounded-[18px] border border-line bg-paper-soft">
+                    <Image
+                      src={n.art.src}
+                      alt={n.art.alt}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 440px"
+                      quality={90}
+                      className="object-cover mix-blend-multiply transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+                    />
+                  </div>
+                )}
               </div>
-              <h3 className="mt-3 font-display text-[28px] font-medium leading-tight tracking-[-0.02em] md:text-[34px]">
-                {n.title}
-              </h3>
-              <dl className="mt-6 grid gap-6 md:grid-cols-3">
+              <dl className="mt-7 grid gap-6 border-t border-line pt-6 md:grid-cols-3">
                 {[
                   ["What happened", n.what],
                   ["Why", n.why],

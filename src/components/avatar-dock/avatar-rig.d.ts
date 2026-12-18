@@ -37,6 +37,7 @@ export interface Avatar {
   headFollow: boolean;
   gazeMode: "camera" | "target" | "wander";
   gazeTarget: THREE.Vector3;
+  setLook(opts: { hood?: string; jeans?: string; shoes?: string }): void;
   setExpr(name: AvatarExpr): void;
   play(name: AvatarClip, fade?: number, timeScale?: number): THREE.AnimationAction | null;
   /** Lip-syncs the text (mouth shapes only unless `voice` is true). */

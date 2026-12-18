@@ -78,11 +78,10 @@ export default async function LensPage({ params }: PageProps<"/for/[area]">) {
 
       <section className="container-site mt-20 md:mt-24">
         <h2 className="display-md">What I&apos;d bring</h2>
-        <InView as="ol" className="mt-6 grid gap-px overflow-hidden rounded-[22px] border border-line bg-line md:grid-cols-3">
+        <InView as="ul" className="mt-6 grid gap-px overflow-hidden rounded-[22px] border border-line bg-line md:grid-cols-3">
           {l.bring.map((b, i) => (
             <li key={b.title} className="rise bg-card p-6" style={{ ["--d" as string]: i }}>
-              <span className="font-mono text-[12px] text-accent">0{i + 1}</span>
-              <p className="mt-2 font-display text-[22px] font-medium leading-tight tracking-[-0.02em]">{b.title}</p>
+              <p className="font-display text-[22px] font-medium leading-tight tracking-[-0.02em]">{b.title}</p>
               <p className="mt-2 text-[15px] leading-relaxed text-ink-2">{b.line}</p>
             </li>
           ))}

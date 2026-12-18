@@ -21,6 +21,8 @@ import { SwipeHint } from "@/components/sections/swipe-hint";
 import { StrengthBento } from "@/components/sections/strength-bento";
 import { Parallax } from "@/components/motion/parallax";
 import { Reveal } from "@/components/motion/reveal";
+import { ScrollInk } from "@/components/motion/scroll-ink";
+import { ScrollTicker } from "@/components/motion/scroll-ticker";
 import { SwipeDepth } from "@/components/motion/swipe-depth";
 import { RollText, SwapArrow } from "@/components/motion/roll-text";
 import { CubeIcon } from "@/components/site/nav-data";
@@ -142,8 +144,11 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ─── Scroll-linked drafting ticker ────────────────────────────── */}
+      <ScrollTicker className="mt-12 md:mt-20" />
+
       {/* ─── Work ─────────────────────────────────────────────────────── */}
-      <section className="container-site relative mt-14 md:mt-32" aria-labelledby="work-h">
+      <section className="container-site relative mt-14 md:mt-24" aria-labelledby="work-h">
         {/* Laptop: me, pointing at the heading (drawing flipped to face it). */}
         <Reveal from="right" delay={0.15} className="pointer-events-none absolute -top-14 right-[150px] hidden w-[150px] lg:block xl:right-[190px] xl:w-[165px]">
           <Parallax through distance={36} turn={1.5}>
@@ -190,8 +195,17 @@ export default function Home() {
         <StrengthBento />
       </section>
 
+      {/* ─── Scroll-scrubbed engineering note ─────────────────────────── */}
+      <section className="container-site mt-16 border-y border-line/80 py-10 md:mt-28 md:py-16">
+        <p className="kicker">Field note</p>
+        <ScrollInk
+          text="Most backend bottlenecks clear up once you move the heavy work to the *right* layer."
+          className="mt-4 max-w-[24ch] text-[clamp(28px,4.2vw,52px)] font-bold"
+        />
+      </section>
+
       {/* ─── What broke ───────────────────────────────────────────────── */}
-      <section className="container-site relative mt-14 md:mt-32">
+      <section className="container-site relative mt-14 md:mt-24">
         <Reveal from="up" delay={0.1} className="pointer-events-none absolute -top-12 right-8 hidden w-[160px] lg:block xl:right-16">
           <Parallax through distance={36} turn={-1.5}>
             <MeArt pose="oops" motion="shrug" sizes="160px" />
@@ -223,8 +237,8 @@ export default function Home() {
 
       {/* ─── Now building ─────────────────────────────────────────────── */}
       <section className="container-site mt-14 md:mt-32">
-        <div className="rounded-[26px] border border-line bg-card p-5 md:p-10">
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div className="group rounded-[26px] border border-line bg-card p-5 md:p-10">
+          <div className="grid gap-6 md:grid-cols-[1.25fr_0.95fr] md:items-center md:gap-10">
             <div className="max-w-[44rem]">
               <p className="kicker">
                 Now building
@@ -233,11 +247,23 @@ export default function Home() {
                 Tracklane: a work record that developers and coding agents can both use.
               </h2>
               <p className="mt-3 hidden text-[16px] leading-relaxed text-ink-2 md:block">
-                Built in public, one tested and deployed version at a time. Each version ships with one measured
-                number and a short write-up.
+                A side project built in public: tickets sync from ClickUp while branch history, trade-offs, and
+                next steps stay in one log that both humans and coding agents can read.
               </p>
+              <div className="mt-5">
+                <ArrowLink href="/work/tracklane">The build plan</ArrowLink>
+              </div>
             </div>
-            <ArrowLink href="/work/tracklane">The build plan</ArrowLink>
+            <div className="relative aspect-[16/9] overflow-hidden rounded-[18px] border border-line bg-paper-soft">
+              <Image
+                src="/art/tracklane-workbench.webp"
+                alt="Pencil sketch of an open developer logbook with a branching milestone track, drafting compass, ruler, and a burnt-orange flag pin"
+                fill
+                sizes="(max-width: 768px) 100vw, 440px"
+                quality={90}
+                className="object-cover mix-blend-multiply transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+              />
+            </div>
           </div>
           <div className="mt-6 md:mt-10">
             <TracklaneBar compact />

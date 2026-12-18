@@ -9,8 +9,8 @@ export const ME = {
   think: { src: artUrl("/art/me/me-think-v2.webp"), w: 520, h: 800 },
   oops: { src: artUrl("/art/me/me-oops.webp"), w: 619, h: 800 },
   walk: { src: artUrl("/art/me/me-walk.webp"), w: 360, h: 800 },
-  servers: { src: artUrl("/art/me/me-servers.webp"), w: 715, h: 1100 },
-  thumbs: { src: artUrl("/art/me/me-thumbs.webp"), w: 852, h: 1100 },
+  servers: { src: artUrl("/art/me/me-servers.webp"), w: 677, h: 1100 },
+  thumbs: { src: artUrl("/art/me/me-thumbs.webp"), w: 851, h: 1100 },
 } as const;
 
 /**

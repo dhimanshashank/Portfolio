@@ -373,6 +373,7 @@ export function CommandTerminal({
             <div
               ref={scrollRef}
               onMouseDown={skipTyping}
+              data-lenis-prevent
               className="min-h-0 flex-1 overflow-y-auto px-4 py-3 text-[13px] leading-[1.7]"
             >
               {entries.map((entry, i) =>

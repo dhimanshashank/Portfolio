@@ -26,7 +26,7 @@ export function Parallax({
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: through ? ["start end", "end start"] : ["start start", "end start"] });
-  const smooth = useSpring(scrollYProgress, { stiffness: 90, damping: 24, mass: 0.6 });
+  const smooth = useSpring(scrollYProgress, { stiffness: 120, damping: 28, mass: 0.42 });
   const y = useTransform(smooth, [0, 1], through ? [distance / 2, -distance / 2] : [0, -distance]);
   const r = useTransform(smooth, [0, 1], through ? [-turn / 2, turn / 2] : [0, turn]);
   const transform = useMotionTemplate`translate3d(0, ${y}px, 0) rotate(${r}deg)`;

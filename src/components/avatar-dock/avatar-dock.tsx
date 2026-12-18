@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { usePathname } from "next/navigation";
 import type * as THREE_NS from "three";
 import type { Avatar, AvatarClip, AvatarExpr } from "./avatar-rig";
 import { AVATAR_ASSETS, STAGE_CAMERA, WORLD_COVER, WORLD_PRELOAD } from "@/lib/world";
@@ -28,6 +29,85 @@ type Line = { text: string; clip?: AvatarClip; expr: AvatarExpr; hold?: number; 
 type Pt = [number, number];
 
 const ASK: Line = { text: "Want to explore my story _in 3D?_", clip: "wave", expr: "happy", ask: true };
+
+type RouteTheme = {
+  hood: string;
+  jeans: string;
+  shoes: string;
+  accessory: "Headphones" | "Glasses" | null;
+  ask: Line;
+};
+
+function getRouteTheme(pathname: string | null): RouteTheme {
+  const p = pathname ?? "/";
+  if (p.startsWith("/work/proctoring-system")) {
+    return {
+      hood: "Navy",
+      jeans: "Charcoal",
+      shoes: "Clay",
+      accessory: "Headphones",
+      ask: { text: "This one broke at *5 students* before holding 200+. Walk the furnace _in 3D?_", clip: "wave", expr: "happy", ask: true },
+    };
+  }
+  if (p.startsWith("/work/messaging-system")) {
+    return {
+      hood: "Teal",
+      jeans: "Charcoal",
+      shoes: "White",
+      accessory: "Headphones",
+      ask: { text: "Redis presence and *−70%* reply time. Visit the Post Office _in 3D?_", clip: "wave", expr: "happy", ask: true },
+    };
+  }
+  if (p.startsWith("/work/ai-features")) {
+    return {
+      hood: "Terracotta",
+      jeans: "Charcoal",
+      shoes: "White",
+      accessory: "Glasses",
+      ask: { text: "Three AI features with hard budgets. See the AI Mill _in 3D?_", clip: "wave", expr: "happy", ask: true },
+    };
+  }
+  if (p.startsWith("/work/tracklane")) {
+    return {
+      hood: "Mustard",
+      jeans: "Indigo",
+      shoes: "White",
+      accessory: "Glasses",
+      ask: { text: "Tracklane is still under scaffolding — walk the rest of my story _in 3D?_", clip: "wave", expr: "happy", ask: true },
+    };
+  }
+  if (p.startsWith("/writing")) {
+    return {
+      hood: "Sage",
+      jeans: "Charcoal",
+      shoes: "White",
+      accessory: "Glasses",
+      ask: { text: "Three real outages, zero sugar-coating. Need a scenic break _in 3D?_", clip: "wave", expr: "content", ask: true },
+    };
+  }
+  if (p.startsWith("/work") || p.startsWith("/for/") || p.startsWith("/resume")) {
+    return {
+      hood: "Navy",
+      jeans: "Indigo",
+      shoes: "White",
+      accessory: null,
+      ask: { text: "Want the walkable tour of these systems _in 3D?_", clip: "wave", expr: "happy", ask: true },
+    };
+  }
+  return {
+    hood: "Cream",
+    jeans: "Charcoal",
+    shoes: "White",
+    accessory: null,
+    ask: ASK,
+  };
+}
+
+function applyRouteTheme(av: Avatar, theme: RouteTheme) {
+  av.setLook({ hood: theme.hood, jeans: theme.jeans, shoes: theme.shoes });
+  if (av.props.Headphones) av.props.Headphones.on = theme.accessory === "Headphones";
+  if (av.props.Glasses) av.props.Glasses.on = theme.accessory === "Glasses";
+}
 const FIRST: Line[] = [
   { text: "Hi, I’m *Shashank.*", clip: "wave", expr: "happy", hold: 2.3 },
   { text: "You’re reading the short version.", expr: "content", hold: 2.5 },
@@ -121,6 +201,8 @@ function Words({ text }: { text: string }) {
 }
 
 export default function AvatarDock({ href }: { href: string }) {
+  const pathname = usePathname();
+  const routeThemeRef = useRef<RouteTheme>(getRouteTheme(pathname));
   const stageRef = useRef<HTMLButtonElement>(null);
   const measureRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLIFrameElement>(null);
@@ -131,6 +213,7 @@ export default function AvatarDock({ href }: { href: string }) {
   const gestureTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const idleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const hoverRef = useRef(false);
+  const pointerRef = useRef<{ x: number; y: number; active: boolean }>({ x: 0.5, y: 0.5, active: false });
   const lastWave = useRef(0); // a hover never waves again right after a wave
   const reducedRef = useRef(false);
   const modeRef = useRef<Mode>("hidden");
@@ -203,8 +286,13 @@ export default function AvatarDock({ href }: { href: string }) {
         return;
       }
       if (tier === "light") for (const u of Object.values(TRIP_ART)) new Image().src = u;
+      const isLocal = /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname);
       for (const u of WORLD_PRELOAD[tier]) {
-        const abs = new URL(u, base).toString();
+        const target =
+          isLocal && /^https?:\/\/assets\.shashankdhiman\.in\//i.test(u)
+            ? u.replace(/^https?:\/\/assets\.shashankdhiman\.in/i, "")
+            : u;
+        const abs = new URL(target, base).toString();
         if (prefetched.current.has(abs)) continue;
         prefetched.current.add(abs);
         const l = document.createElement("link");
@@ -252,6 +340,7 @@ export default function AvatarDock({ href }: { href: string }) {
     setMode("dismissed");
     writeStore({ ...readStore(), dismissed: Date.now() });
     setSessionHidden();
+    window.dispatchEvent(new Event("avatar-dock:dismissed"));
   }, [setAsk, setMode]);
 
   const collapse = useCallback(
@@ -324,6 +413,17 @@ export default function AvatarDock({ href }: { href: string }) {
     let raf = 0;
     let renderer: THREE_NS.WebGLRenderer | null = null;
     let ro: ResizeObserver | null = null;
+    const onPointerMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      pointerRef.current.x = e.clientX / Math.max(1, window.innerWidth);
+      pointerRef.current.y = e.clientY / Math.max(1, window.innerHeight);
+      pointerRef.current.active = true;
+    };
+    const onPointerLeaveDoc = () => {
+      pointerRef.current.active = false;
+    };
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    document.documentElement.addEventListener("pointerleave", onPointerLeaveDoc);
 
     (async () => {
       const THREE = await import("three");
@@ -355,6 +455,7 @@ export default function AvatarDock({ href }: { href: string }) {
       });
       if (disposed) return;
       av.autoProps = false;
+      applyRouteTheme(av, routeThemeRef.current);
       av.play("idle", 0);
       scene.add(av.root);
       avRef.current = av;
@@ -417,6 +518,15 @@ export default function AvatarDock({ href }: { href: string }) {
         cur.rotY += (want.rotY - cur.rotY) * k;
         av.root.rotation.y = cur.rotY;
         applyCam();
+        // Watch the visitor's cursor while peeking or idle in the corner; look at camera when traveling.
+        if (pointerRef.current.active && (m === "peek" || m === "full") && !reducedRef.current) {
+          av.gazeMode = "target";
+          const gx = (pointerRef.current.x - 0.88) * 3.2;
+          const gy = 1.45 + (0.65 - pointerRef.current.y) * 1.6;
+          av.gazeTarget.set(gx, gy, 3.6);
+        } else {
+          av.gazeMode = "camera";
+        }
         av.update(acc, cam);
         renderer!.render(scene, cam);
         acc = 0;
@@ -440,13 +550,16 @@ export default function AvatarDock({ href }: { href: string }) {
       setMode("full");
       await sleep(reducedRef.current ? 0 : 700);
       if (disposed || (modeRef.current as Mode) !== "full") return;
-      runScript(store.seen ? RETURNING : FIRST);
+      const intro = store.seen ? RETURNING.slice(0, -1) : FIRST.slice(0, -1);
+      runScript([...intro, routeThemeRef.current.ask]);
     })().catch((err) => {
       console.warn("[avatar-dock] skipped:", err);
     });
 
     return () => {
       disposed = true;
+      window.removeEventListener("pointermove", onPointerMove);
+      document.documentElement.removeEventListener("pointerleave", onPointerLeaveDoc);
       // runRef is a plain counter (not a DOM ref): bumping it cancels any script still running.
       // eslint-disable-next-line react-hooks/exhaustive-deps
       runRef.current++;
@@ -470,6 +583,15 @@ export default function AvatarDock({ href }: { href: string }) {
       }
     };
   }, [runScript, setMode]);
+
+  // Sync outfit palette & head accessories whenever the visitor navigates to another page.
+  useEffect(() => {
+    const theme = getRouteTheme(pathname);
+    routeThemeRef.current = theme;
+    const av = avRef.current;
+    if (!av || tripRef.current) return;
+    applyRouteTheme(av, theme);
+  }, [pathname]);
 
   // scrolling away from the open invitation counts as "not now"
   useEffect(() => {
@@ -503,6 +625,7 @@ export default function AvatarDock({ href }: { href: string }) {
     if (av) {
       av.autoProps = false;
       for (const k in av.props) av.props[k].on = false;
+      applyRouteTheme(av, routeThemeRef.current);
       av.play("idle", 0);
       av.setExpr("content");
       av.headFollow = true;
@@ -554,7 +677,7 @@ export default function AvatarDock({ href }: { href: string }) {
     delete st.dismissed;
     writeStore(st);
     setMode("full");
-    setTimeout(() => runScript([ASK]), 650);
+    setTimeout(() => runScript([routeThemeRef.current.ask]), 650);
   };
 
   const whenFetched = () =>
@@ -692,13 +815,14 @@ export default function AvatarDock({ href }: { href: string }) {
   };
 
   const skipToAsk = useCallback(() => {
+    const prompt = routeThemeRef.current.ask;
     runRef.current++;
     setTyping(false);
-    setLine(ASK);
+    setLine(prompt);
     setLineKey((k) => k + 1);
     setSayOn(true);
     setAsk(true);
-    gesture(ASK.clip, ASK.expr);
+    gesture(prompt.clip, prompt.expr);
     prefetch("light");
     armIdle();
   }, [armIdle, gesture, prefetch, setAsk]);

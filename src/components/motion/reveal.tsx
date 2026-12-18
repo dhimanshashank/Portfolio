@@ -6,10 +6,10 @@ import { cn } from "@/lib/utils";
 
 type From = "up" | "left" | "right" | "scale";
 const HIDDEN: Record<From, string> = {
-  up: "translateY(24px)",
-  left: "translateX(-28px)",
-  right: "translateX(36px) rotate(-2deg)",
-  scale: "translateY(18px) scale(0.97)",
+  up: "translate3d(0, 16px, 0)",
+  left: "translate3d(-20px, 0, 0)",
+  right: "translate3d(24px, 0, 0) rotate(-1.2deg)",
+  scale: "translate3d(0, 14px, 0) scale(0.98)",
 };
 /**
  * <Reveal>
@@ -58,13 +58,13 @@ export function Reveal({
     // inline values can only ever land on the resting state, so nothing can
     // be left stuck part-way (or at scale 0) whatever the browser does.
     const d = Math.min(delay, 0.08);
-    el.style.transition = `opacity 0.55s var(--ease-out-expo) ${d}s, transform 0.55s var(--ease-out-expo) ${d}s`;
+    el.style.transition = `opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1) ${d}s, transform 0.48s cubic-bezier(0.22, 1, 0.36, 1) ${d}s`;
     void el.offsetWidth;
     el.style.removeProperty("opacity");
     el.style.removeProperty("transform");
     window.setTimeout(
       () => el.style.removeProperty("transition"),
-      (0.55 + d) * 1000 + 150,
+      (0.48 + d) * 1000 + 120,
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [inView]);

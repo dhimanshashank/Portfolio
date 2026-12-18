@@ -58,7 +58,7 @@ export const currentRole = {
   org: "Masters' Union",
   orgUrl: "https://mastersunion.org",
   since: "Jan 2025",
-  location: "Phagwara, India",
+  location: "Jalandhar, India",
 };
 
 export const educationLine = {

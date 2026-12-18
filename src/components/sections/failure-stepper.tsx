@@ -15,7 +15,7 @@ const STEPS: { tab: string; title: string; body: string; state: ExamState }[] = 
   {
     tab: "Five students",
     title: "Five students joined. The server hit 100%.",
-    body: "Checking one frame took up to a seventh of a second. With five cameras there were not enough seconds in a second. Not slow: the design was wrong.",
+    body: "Checking one frame took up to a seventh of a second. With five cameras streaming at once, the server ran out of CPU before a single second could finish.",
     state: "five",
   },
   {

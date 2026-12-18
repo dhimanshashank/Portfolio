@@ -239,6 +239,116 @@ export async function loadAvatar({url, maskUrl, onProgress}){
   const eyeLocal = new THREE.Vector3(0, 1.3725, 0.20).applyMatrix4(model.matrixWorld).applyMatrix4(head.matrixWorld.clone().invert());
   const hq = head.getWorldQuaternion(new THREE.Quaternion()).invert();
   const headAxes = {f:new THREE.Vector3(0,0,1).applyQuaternion(hq), u:new THREE.Vector3(0,1,0).applyQuaternion(hq), l:new THREE.Vector3(1,0,0).applyQuaternion(hq)};
+
+  // ── procedural head accessories (measured from the live rig bounds, zero extra GLB bytes)
+  const eyeBoxL = new THREE.Box3().setFromObject(eyes.EyeL, true);
+  const eyeBoxR = new THREE.Box3().setFromObject(eyes.EyeR, true);
+  const hairBox = locks ? new THREE.Box3().setFromObject(locks, true) : b2;
+  const eyeCL = eyeBoxL.getCenter(new THREE.Vector3());
+  const eyeCR = eyeBoxR.getCenter(new THREE.Vector3());
+  const eyeMid = eyeCL.clone().add(eyeCR).multiplyScalar(0.5);
+  const eyeSpan = Math.max(0.08, Math.abs(eyeCL.x - eyeCR.x));
+  const headWorldScale = new THREE.Vector3();
+  head.getWorldScale(headWorldScale);
+  const invHS = headWorldScale.y > 1e-4 ? 1 / headWorldScale.y : 1;
+
+  // Upright world-meter coordinate frame attached directly to the head bone, origin at eye-bridge centre.
+  const headAnchor = new THREE.Group();
+  headAnchor.name = 'HeadAccessories';
+  headAnchor.position.copy(eyeMid).applyMatrix4(head.matrixWorld.clone().invert());
+  headAnchor.quaternion.copy(hq);
+  headAnchor.scale.setScalar(invHS);
+  head.add(headAnchor);
+
+  const headHalfW = Math.max(0.18, Math.max(Math.abs(hairBox.min.x - eyeMid.x), Math.abs(hairBox.max.x - eyeMid.x)));
+  const crownTopY = Math.max(0.24, Math.max(hairBox.max.y, b2.max.y) - eyeMid.y) + 0.022;
+  const faceFrontZ = Math.max(eyeBoxL.max.z, eyeBoxR.max.z) - eyeMid.z + 0.022;
+  const earZ = -0.14;
+  const earY = -0.02;
+
+  // 1) Minimalist architectural glasses (graphite wire + subtle warm-tinted glass)
+  const glasses = new THREE.Group();
+  glasses.name = 'Glasses';
+  const frameMat = new THREE.MeshStandardMaterial({color: 0x262320, roughness: 0.34, metalness: 0.65});
+  const accentMat = new THREE.MeshStandardMaterial({color: 0xce4a0d, roughness: 0.42, metalness: 0.18});
+  const lensMat = new THREE.MeshStandardMaterial({color: 0xf6f2e8, roughness: 0.08, metalness: 0.05, transparent: true, opacity: 0.18, depthWrite: false});
+  const rimR = eyeSpan * 0.34;
+  const rimT = 0.0065;
+  const rimGeo = new THREE.TorusGeometry(rimR, rimT, 12, 32);
+  const lensGeo = new THREE.CircleGeometry(rimR - rimT * 0.5, 28);
+  for (const sgn of [-1, 1]){
+    const x = sgn * (eyeSpan * 0.5);
+    const rim = new THREE.Mesh(rimGeo, frameMat);
+    rim.position.set(x, 0, faceFrontZ);
+    glasses.add(rim);
+    const lens = new THREE.Mesh(lensGeo, lensMat);
+    lens.position.set(x, 0, faceFrontZ - 0.001);
+    glasses.add(lens);
+    // Temple arm reaching cleanly back over the ear
+    const armLen = Math.max(0.16, faceFrontZ - earZ + 0.02);
+    const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.0042, 0.0042, armLen, 8), frameMat);
+    arm.rotation.x = Math.PI / 2;
+    arm.position.set(sgn * (eyeSpan * 0.5 + rimR), 0.006, faceFrontZ - armLen * 0.5);
+    glasses.add(arm);
+    // Tiny vermilion hinge accent dot
+    const hinge = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.012, 0.014), accentMat);
+    hinge.position.set(sgn * (eyeSpan * 0.5 + rimR), 0.006, faceFrontZ);
+    glasses.add(hinge);
+  }
+  const bridgeW = Math.max(0.014, eyeSpan - rimR * 2 + 0.008);
+  const bridge = new THREE.Mesh(new THREE.CylinderGeometry(0.0048, 0.0048, bridgeW, 8), frameMat);
+  bridge.rotation.z = Math.PI / 2;
+  bridge.position.set(0, 0.012, faceFrontZ + 0.004);
+  glasses.add(bridge);
+  glasses.visible = false;
+  headAnchor.add(glasses);
+  props.Glasses = {obj: glasses, on: false, k: 0};
+
+  // 2) Studio over-ear headphones (matte charcoal band + soft ear cushions + vermilion trim rings)
+  const headphones = new THREE.Group();
+  headphones.name = 'Headphones';
+  const bandMat = new THREE.MeshStandardMaterial({color: 0x22201e, roughness: 0.45, metalness: 0.25});
+  const padMat = new THREE.MeshStandardMaterial({color: 0x161413, roughness: 0.82, metalness: 0.04});
+  const cupX = headHalfW + 0.018;
+  const bandPts = [];
+  for (let i = 0; i <= 20; i++){
+    const a = Math.PI * (i / 20); // 0 -> PI across top of head
+    bandPts.push(new THREE.Vector3(
+      Math.cos(a) * (cupX + 0.006),
+      earY + Math.sin(a) * (crownTopY - earY),
+      earZ + Math.sin(a) * 0.03
+    ));
+  }
+  const bandCurve = new THREE.CatmullRomCurve3(bandPts);
+  const bandMesh = new THREE.Mesh(new THREE.TubeGeometry(bandCurve, 28, 0.017, 10, false), bandMat);
+  headphones.add(bandMesh);
+  const cupGeo = new THREE.CylinderGeometry(0.068, 0.064, 0.042, 24);
+  const padGeo = new THREE.TorusGeometry(0.064, 0.017, 12, 24);
+  const ringGeo = new THREE.TorusGeometry(0.056, 0.0055, 10, 24);
+  for (const sgn of [-1, 1]){
+    const cup = new THREE.Mesh(cupGeo, bandMat);
+    cup.rotation.z = Math.PI / 2;
+    cup.position.set(sgn * (cupX + 0.016), earY, earZ);
+    headphones.add(cup);
+    const pad = new THREE.Mesh(padGeo, padMat);
+    pad.rotation.y = Math.PI / 2;
+    pad.position.set(sgn * (cupX - 0.003), earY, earZ);
+    headphones.add(pad);
+    const ring = new THREE.Mesh(ringGeo, accentMat);
+    ring.rotation.y = Math.PI / 2;
+    ring.position.set(sgn * (cupX + 0.038), earY, earZ);
+    headphones.add(ring);
+  }
+  headphones.visible = false;
+  headAnchor.add(headphones);
+  props.Headphones = {obj: headphones, on: false, k: 0};
+
+  // Smooth outfit dye targets (lerped every frame so route transitions feel organic)
+  const lookTarget = {
+    hood: look.uHood.value.clone(),
+    jeans: look.uJeans.value.clone(),
+    shoes: look.uShoes.value.clone(),
+  };
   const mixer = new THREE.AnimationMixer(model), actions = {};
   for (const clip of g.animations){
     const a = mixer.clipAction(clip);
@@ -256,6 +366,17 @@ export async function loadAvatar({url, maskUrl, onProgress}){
     gazeMode:'camera', gazeTarget:new THREE.Vector3(), headFollow:true, autoProps:true, matchExpr:true, blink:true,
     get current(){ return current; }, get clipName(){ return current ? current.getClip().name : null; }};
 
+  av.setLook = ({hood, jeans, shoes} = {}) => {
+    const resolve = (group, val) => {
+      if (!val) return null;
+      const hex = PALETTES[group]?.items?.[val] || (val.startsWith('#') ? val : null);
+      return hex ? hex3(hex) : null;
+    };
+    const h = resolve('hood', hood), j = resolve('jeans', jeans), s = resolve('shoes', shoes);
+    if (h) lookTarget.hood.copy(h);
+    if (j) lookTarget.jeans.copy(j);
+    if (s) lookTarget.shoes.copy(s);
+  };
   av.setExpr = n => { exprName = n; Object.assign(tgt, EXPR[n].v); };
   av.play = (n, fade = 0.35, timeScale = 1) => {
     const next = actions[n]; if (!next) return null;
@@ -376,7 +497,13 @@ export async function loadAvatar({url, maskUrl, onProgress}){
       lid.rotation.x += (THREE.MathUtils.degToRad(deg) - lid.rotation.x) * (1 - Math.exp(-dt * 12));
     }
   }
+  function updateLook(dt){
+    const k = 1 - Math.exp(-dt * 4.2);
+    look.uHood.value.lerp(lookTarget.hood, k);
+    look.uJeans.value.lerp(lookTarget.jeans, k);
+    look.uShoes.value.lerp(lookTarget.shoes, k);
+  }
   // advance animation, then face/eyes/props. Move av.root yourself before calling.
-  av.update = (dt, cam) => { mixer.update(dt); root.updateMatrixWorld(true); updateGaze(dt, cam); updateFace(dt); updateProps(dt); };
+  av.update = (dt, cam) => { mixer.update(dt); root.updateMatrixWorld(true); updateGaze(dt, cam); updateFace(dt); updateProps(dt); updateLook(dt); };
   return av;
 }

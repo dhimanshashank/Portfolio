@@ -37,6 +37,8 @@ export type Incident = {
   evidence: string;
   technical: string;
   tags: string[];
+  /** Optional editorial illustration (16:9 graphite pencil sketch on white). */
+  art?: { src: string; alt: string };
 };
 
 export const incidents: Incident[] = [
@@ -44,6 +46,10 @@ export const incidents: Incident[] = [
     id: "lost-recordings",
     date: "May 2026",
     title: "A hard reload could lose an exam recording forever.",
+    art: {
+      src: "/art/incident-recordings.webp",
+      alt: "Pencil sketch of separate short filmstrip segments arcing neatly into an open archive box with a single burnt-orange splice clip",
+    },
     what: "Exam video was uploaded in pieces while the student worked. If the browser crashed or the student hard-reloaded before pressing submit, the whole recording was gone.",
     why: "The pieces only become one playable file when the upload is told it's finished, and that only happened on submit. No submit, no file: the pieces sat in storage, unusable.",
     fix: "Now the video is saved as separate 30-second files, each one complete and playable the moment it lands. Ten minutes after the exam ends, a background job joins whatever arrived. Even after a full crash, reviewers get the recording up to that moment.",
@@ -57,6 +63,10 @@ export const incidents: Incident[] = [
     id: "chat-n-plus-one-hotpath",
     date: "Nov 2025",
     title: "Opening chat fired twenty database queries for one screen.",
+    art: {
+      src: "/art/incident-chat-n1.webp",
+      alt: "Pencil sketch of fifteen tangled message arrows funneling through an orange-banded cache box into three calm lines feeding a database",
+    },
     what: "As more cohorts moved into the platform's chat, loading the conversation list, unread badges and online dots noticeably slowed down.",
     why: "Two issues stacked up on the hottest endpoints: every online-status heartbeat and unread count hit PostgreSQL directly, and loading twenty conversations triggered separate queries for each sender and attachment.",
     fix: "Moved online presence into a Redis sorted set (timestamp as score) and cached hot conversation lists in Redis, then batched sender and attachment lookups per tick with DataLoader. Server reply times dropped 70%, database load fell about 40%, and history round-trips dropped 60%.",
@@ -70,6 +80,10 @@ export const incidents: Incident[] = [
     id: "dashboard-redraw-storm",
     date: "Sep 2025",
     title: "One student's alert redrew all 200 tiles on the reviewer's screen.",
+    art: {
+      src: "/art/incident-redraw-storm.webp",
+      alt: "Pencil sketch of an isometric wall of monitor tiles where a single tile lifts forward in burnt orange while the rest stay still",
+    },
     what: "During a large live exam, the reviewer's monitoring grid lagged badly. Suspicion flags took almost a second to show up even after the backend was fast.",
     why: "All 200 live student scores lived inside one shared React state map. With scores arriving dozens of times per second, every single update re-rendered the entire 200-tile grid.",
     fix: "Moved live scores into an external store outside React state and subscribed each tile only to its own student ID via useSyncExternalStore. Redraws per update dropped from 200 tiles to 1, and flag-to-screen latency fell from 820ms to 110ms.",

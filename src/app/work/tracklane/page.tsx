@@ -20,45 +20,32 @@ export default function TracklaneCase() {
       <JsonLd data={caseStudyGraph("tracklane")} />
       <CaseHeader project={p} kicker="Build plan · updated with each version" />
 
-      <DocSection n="01" label="Why" title="The story of the work gets lost.">
+      <DocSection n="01" label="Why" title="Context disappears between tickets and commits.">
         <p>
-          Task tools know what was assigned. Git knows what changed. Nothing keeps what happened in between: what you
-          tried, why you chose one way, which branch it lives on, and what is still left.
+          ClickUp tells you what was assigned and Git shows the final diff, but neither records what you actually tried,
+          why you dropped an approach, which branch holds half-finished work, or what to pick up tomorrow.
         </p>
         <p>
-          Tracklane keeps that record. It pulls tasks from ClickUp, links them to branches and commits, and records
-          each round of work. Coding agents can read and write the same record, so the next session, human or AI,
-          picks up where the last one stopped.
+          Tracklane keeps that working log alongside your tickets and branches. Coding agents can read and append to the
+          same record over MCP, so switching between your editor and an agent doesn&apos;t start from a blank slate.
         </p>
       </DocSection>
 
-      <DocSection n="02" label="The plan" title="Six versions, each one shipped for real." wide>
+      <DocSection n="02" label="The plan" title="Six milestones, shipped incrementally." wide>
         <p className="max-w-[44rem]">
-          Every version is tested, deployed, and comes with one measured number and a short write-up. Nothing counts
-          as done until it&apos;s live.
+          I&apos;m building it in six small releases so every piece gets deployed and benchmarked before moving to the
+          next one.
         </p>
         <div className="mt-8 rounded-[22px] border border-line bg-card p-5 md:p-8">
           <TracklaneBar detail />
         </div>
       </DocSection>
 
-      <DocSection n="03" label="The rules" title="How each version ships.">
-        <ul>
-          <li>
-            <strong>Tested.</strong> Every version runs its tests in CI before it can deploy.
-          </li>
-          <li>
-            <strong>Live.</strong> Deployed where anyone can use it, not just on my laptop.
-          </li>
-          <li>
-            <strong>Measured.</strong> One number per version, taken the same way before and after.
-          </li>
-          <li>
-            <strong>Written up.</strong> A short note on what I chose, what I didn&apos;t, and what broke.
-          </li>
-        </ul>
-        <p className="text-[15px] text-ink-3">
-          Write-ups appear on the <Link href="/writing">Writing</Link> page as each version ships.
+      <DocSection n="03" label="Release bar" title="What counts as shipped.">
+        <p>
+          Each milestone stays open until its CI suite passes, the build is deployed somewhere anyone can hit, a real
+          before/after number is captured, and a short note on trade-offs goes up on the{" "}
+          <Link href="/writing">Writing</Link> page.
         </p>
       </DocSection>
 

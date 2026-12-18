@@ -66,13 +66,13 @@ export const lenses: Lens[] = [
     label: "AI products",
     title: "For teams putting AI in front of real users.",
     intro:
-      "Three AI features I built are used every day. I treat the model as an unreliable service: routed, rate-limited, retried and kept within budget, so users see answers rather than outages.",
+      "Three AI features I shipped run in production daily. I keep provider routing, fallback models, schema checks, and token budgets in one gateway so a flaky upstream model never breaks the UI.",
     proof: [R.aiFeatures, R.students, R.chatLatency],
     order: ["ai", "proctoring", "tracklane", "messaging"],
     bring: [
-      { title: "AI as plumbing", line: "One layer for providers, fallbacks, limits and retries, instead of model calls scattered through the code." },
-      { title: "Models at the edge", line: "Eye and tab checks running in the student's browser, with several signals required before a flag." },
-      { title: "Agents with access", line: "Tracklane's planned MCP server will let coding agents read and write the work record, with scoped tokens." },
+      { title: "One gateway for every model call", line: "Provider fallbacks, retries, rate limits, and spend caps configured once instead of duplicated across routes." },
+      { title: "Edge inference when servers shouldn't pay", line: "MediaPipe gaze and tab checks run inside the student's browser, requiring multiple agreeing signals before flagging." },
+      { title: "Agent-accessible backends", line: "Tracklane's planned MCP server exposes scoped read/write tools so coding agents can pick up task context safely." },
     ],
   },
 ];

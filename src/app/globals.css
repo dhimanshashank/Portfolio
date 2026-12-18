@@ -119,10 +119,12 @@ html {
   -moz-osx-font-smoothing: grayscale;
   scroll-behavior: auto;
   scroll-padding-top: calc(var(--nav-h) + 16px);
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
+  overflow-x: clip;
   color: var(--ink);
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   font-size: 16px;
@@ -1482,11 +1484,11 @@ li:has([role="tooltip"]) > .tool-tile > * {
     stroke-dashoffset: 0;
   }
   .foot-name .foot-peek {
-    translate: 0 24px;
+    translate: 0 14px;
     opacity: 0;
     transition:
-      translate 1s var(--ease-settle) 0.6s,
-      opacity 0.5s ease 0.6s;
+      translate 0.65s var(--ease-out-expo) 0.2s,
+      opacity 0.45s ease 0.2s;
   }
   .foot-name[data-inview] .foot-peek {
     translate: 0 0;
@@ -1507,6 +1509,11 @@ li:has([role="tooltip"]) > .tool-tile > * {
   font-size: 11px;
   color: var(--ink-2);
   transition: translate 0.15s ease, border-bottom-width 0.15s ease;
+}
+.foot-kbd--dark {
+  border-color: rgb(245 241 232 / 0.22);
+  background: rgb(245 241 232 / 0.08);
+  color: rgb(245 241 232 / 0.85);
 }
 @media (hover: hover) and (pointer: fine) {
   .foot-term:hover .foot-kbd {

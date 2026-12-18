@@ -1,7 +1,6 @@
+import Image from "next/image";
 import { person } from "@/lib/person";
 import { WORLD_LINK } from "@/lib/world";
-import { MeArt } from "@/components/sections/me-art";
-import { InView } from "@/components/sections/in-view";
 import { CubeIcon } from "@/components/site/nav-data";
 import { Button } from "./bits";
 import { CopyEmail } from "./copy-email";
@@ -9,7 +8,7 @@ import { Magnetic } from "./magnetic";
 import { Spotlight } from "@/components/motion/spotlight";
 import { RollText, SwapArrow } from "@/components/motion/roll-text";
 
-/** End of most pages: a direct ask, plus the one 3D invitation. */
+/** End of most pages: direct contact card + painted 3D archipelago preview card. */
 export function Closing({
   title = "Let's talk about your backend.",
   line = "Building something with a tricky backend, or an AI feature that has to hold up? Tell me about it. I like comparing notes.",
@@ -18,12 +17,24 @@ export function Closing({
   line?: string;
 }) {
   return (
-    <section className="container-site mt-14 md:mt-32">
-      <div className="grid gap-4 md:grid-cols-[1.6fr_1fr]">
-        <Spotlight className="rounded-[26px] bg-ink p-6 text-paper md:p-12" color="rgb(206 74 13 / 0.32)" size={520}>
-          <h2 className="display-lg max-w-[16ch]">{title}</h2>
-          <p className="mt-4 max-w-[46ch] text-[17px] leading-relaxed text-paper/75">{line}</p>
-          <div className="mt-6 flex flex-col gap-3 md:mt-8 sm:flex-row sm:flex-wrap sm:items-center">
+    <section className="container-site mt-16 md:mt-28">
+      <div className="grid gap-4 md:grid-cols-[1.35fr_1fr]">
+        {/* Contact card */}
+        <Spotlight
+          className="flex flex-col justify-between rounded-[24px] bg-ink p-6 text-paper sm:p-8 md:rounded-[28px] md:p-11"
+          color="rgb(245 241 232 / 0.08)"
+          size={480}
+        >
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-paper/45">
+              Start a conversation
+            </p>
+            <h2 className="display-lg mt-3 max-w-[15ch]">{title}</h2>
+            <p className="mt-4 max-w-[44ch] text-[16px] leading-relaxed text-paper/75 md:text-[17px]">
+              {line}
+            </p>
+          </div>
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center md:mt-9">
             <Magnetic className="flex sm:inline-flex">
               <Button href="/contact" className="w-full sm:w-auto">
                 <RollText text="Write to me" /> <SwapArrow dir="right" />
@@ -32,31 +43,42 @@ export function Closing({
             <CopyEmail email={person.email} />
           </div>
         </Spotlight>
-        <Spotlight className="rounded-[26px]" size={360}>
+
+        {/* 3D Archipelago preview card — shows the real painted diorama */}
         <a
           href={WORLD_LINK}
           data-cursor="Walk in"
-          className="press roll-host group relative flex h-full flex-row items-center gap-4 overflow-hidden rounded-[26px] border border-line bg-card/70 p-5 transition-colors hover:border-ink md:flex-col md:items-start md:justify-between md:gap-8 md:p-8"
+          className="press roll-host group relative flex flex-col overflow-hidden rounded-[24px] border border-line bg-card transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-ink/60 hover:shadow-[0_24px_48px_-32px_rgba(18,17,16,0.35)] md:rounded-[28px]"
         >
-          <InView className="walk-in pointer-events-none absolute -bottom-3 right-5 hidden w-[74px] md:block lg:w-[88px]">
-            <MeArt pose="walk" motion="stroll" sizes="88px" />
-          </InView>
-          <span className="world-orbit relative grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-paper-soft md:h-16 md:w-16">
-            <CubeIcon className="cube-spin h-7 w-7 text-ink-2 md:h-9 md:w-9" />
-          </span>
-          <div className="relative md:pr-[84px] lg:pr-[96px]">
-            <p className="font-display text-[20px] font-medium leading-tight tracking-[-0.02em] md:text-[26px]">
-              Prefer to explore?
-            </p>
-            <p className="mt-2 hidden text-[15px] leading-relaxed text-ink-3 md:block">
-              The same work as a small 3D town you can walk around. Best on a laptop or Wi-Fi.
-            </p>
-            <span className="mt-1 inline-flex items-center gap-2 text-[15px] font-medium md:mt-5">
-              <RollText text="Walk the 3D version" /> <SwapArrow dir="right" />
+          <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-line bg-paper-soft md:aspect-[16/10]">
+            <Image
+              src="/world/cover.webp"
+              alt="Painted miniature diorama of Shashank's two-island 3D portfolio"
+              fill
+              sizes="(max-width: 768px) 100vw, 480px"
+              quality={85}
+              className="object-cover object-[72%_55%] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]"
+            />
+            <span className="absolute left-3.5 top-3.5 inline-flex items-center gap-1.5 rounded-full border border-ink/12 bg-paper/92 px-3 py-1 font-mono text-[10.5px] font-medium uppercase tracking-[0.08em] text-ink shadow-[0_6px_16px_-8px_rgba(18,17,16,0.35)] backdrop-blur-sm">
+              <CubeIcon className="h-4 w-4 text-ink" />
+              Interactive 3D
+            </span>
+          </div>
+
+          <div className="flex flex-1 flex-col justify-between p-5 sm:p-6 md:p-7">
+            <div>
+              <p className="font-display text-[22px] font-medium leading-tight tracking-[-0.02em] text-ink md:text-[25px]">
+                Walk the 3D islands
+              </p>
+              <p className="mt-2 text-[14.5px] leading-relaxed text-ink-2 md:text-[15px]">
+                Two islands, sixteen stops — from college in Ludhiana to the proctoring furnace and AI mill.
+              </p>
+            </div>
+            <span className="mt-5 inline-flex items-center gap-2 text-[14.5px] font-medium text-ink">
+              <RollText text="Enter 3D world" /> <SwapArrow dir="right" />
             </span>
           </div>
         </a>
-        </Spotlight>
       </div>
     </section>
   );

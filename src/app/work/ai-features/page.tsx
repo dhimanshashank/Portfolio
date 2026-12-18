@@ -5,7 +5,6 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { CaseHeader, DocSection, ForEngineers, CodeBlock, NextCase } from "@/components/case/case-parts";
 import { ModelCallDemo } from "@/components/case/model-call-demo";
 import { InView } from "@/components/sections/in-view";
-import { Motif } from "@/components/sections/motifs";
 
 export const metadata: Metadata = {
   title: "AI features in production",
@@ -52,14 +51,10 @@ export default function AiCase() {
         <InView className="mt-2 grid gap-4 md:grid-cols-3">
           {FEATURES.map((f, i) => (
             <div key={f.n} className="rise flex flex-col rounded-[20px] border border-line bg-card p-5" style={{ ["--d" as string]: i }}>
-              <div className="flex items-baseline justify-between">
-                <span className="font-mono text-[12px] text-accent">{f.n}</span>
-                <span className="text-[13px] text-ink-4">{f.who}</span>
-              </div>
-              <h3 className="mt-3 font-display text-[24px] font-medium leading-tight tracking-[-0.02em]">{f.title}</h3>
+              <span className="font-mono text-[11.5px] uppercase tracking-[0.06em] text-ink-4">{f.who}</span>
+              <h3 className="mt-2.5 font-display text-[23px] font-medium leading-tight tracking-[-0.02em]">{f.title}</h3>
               <p className="mt-2 text-[15.5px] leading-relaxed text-ink-2">{f.plain}</p>
               <p className="mt-auto border-t border-line pt-3 text-[13.5px] leading-relaxed text-ink-3">
-                <span className="font-mono text-[11px] text-ink-4">HOW · </span>
                 {f.tech}
               </p>
             </div>
@@ -74,7 +69,7 @@ export default function AiCase() {
           {[
             [
               "Exam summaries",
-              "Structured flag timeline from PostgreSQL (timestamps, types, counts) — never raw video",
+              "Structured flag timeline from PostgreSQL (timestamps, types, counts), never raw video",
               "Small fixed token window; reviewer can jump straight to the underlying S3 clip",
             ],
             [
@@ -85,7 +80,7 @@ export default function AiCase() {
             [
               "Chat-based creation",
               "Staff prompt parsed into typed fields for assignments, class sessions, and job posts",
-              "Validated against platform schema before write — malformed output never hits the DB",
+              "Validated against platform schema before write so malformed output never hits the DB",
             ],
           ].map(([feat, input, guard]) => (
             <div key={feat} className="grid gap-2 border-b border-line px-4 py-3.5 text-[14px] leading-snug last:border-b-0 md:grid-cols-[1.1fr_1.2fr_1.2fr] md:gap-3 md:px-6">
@@ -97,13 +92,13 @@ export default function AiCase() {
         </div>
       </DocSection>
 
-      <DocSection n="02" label="The approach" title="Treat the model like any unreliable service.">
+      <DocSection n="02" label="The approach" title="One gateway for every model call.">
         <p>
-          A model is a network call to someone else&apos;s computer. It can be slow, busy, down, or simply wrong. So
-          every call goes through one place that routes it, keeps it within rate limits, retries it, and keeps the cost
-          within budget, instead of being scattered across the codebase.
+          Upstream LLM providers slow down, hit rate limits, or go down mid-day. Instead of wiring separate SDK calls
+          inside each feature, every request passes through one shared gateway that picks the fallback model, retries
+          transient errors, and caps token spend per feature.
         </p>
-        <p>Pick a scenario to see what happens to one request:</p>
+        <p>Pick a scenario to trace how a single request behaves:</p>
         <ModelCallDemo />
         <ForEngineers>
           <ul>
@@ -121,8 +116,7 @@ export default function AiCase() {
           </ul>
           <CodeBlock
             filename="llm-gateway.ts"
-            code={`// One shared gateway for all 3 AI features: routing, retries, and budget caps
-export async function completeWithFallback({ feature, messages, maxTokens }: CallOpts) {
+            code={`export async function completeWithFallback({ feature, messages, maxTokens }: CallOpts) {
   await assertBudgetAndRateLimit(feature);
   return openrouter.chat.completions.create({
     models: [MODELS.primary[feature], MODELS.fallback[feature]],
@@ -131,15 +125,12 @@ export async function completeWithFallback({ feature, messages, maxTokens }: Cal
     messages,
   });
 }`}
-            note="Features ask for a capability (summary, notes, create-work); model swaps, backoff, and spend guards stay centralized."
+            note="Callers request a capability (summary, notes, create-work). Model swaps, backoff, and spend caps stay centralized."
           />
         </ForEngineers>
       </DocSection>
 
       <DocSection n="03" label="Also AI, at the edge" title="The checking that runs in the browser.">
-        <div className="draw text-ink-2" data-inview>
-          <Motif id="ai" className="mb-4 h-24 w-auto" />
-        </div>
         <p>
           The proctoring system&apos;s eye and tab checks are machine-learning models too. They run inside each
           student&apos;s browser, and several signals have to agree before anything is raised, so one glance away

@@ -18,11 +18,23 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about" },
 };
 
-const PRINCIPLES = [
-  ["Measure before and after.", "If I can't show the number moved, I don't claim it did. Every figure on this site has a receipt."],
-  ["Assume the other side will fail.", "Networks drop, providers go down, browsers crash mid-upload. I design for that first."],
-  ["Fix where the work happens.", "The biggest wins I've had came from moving work to a better place, not from making it faster where it was."],
-  ["Write it down.", "A short note on what I chose and why saves the next person, often me, a day."],
+const HABITS = [
+  [
+    "Don't trust a browser's final request.",
+    "Tabs reload and laptops sleep mid-session. Save durable chunks as work happens instead of waiting for a submit button.",
+  ],
+  [
+    "Check where the CPU burns before tuning code.",
+    "Micro-optimizing on the wrong tier buys you 20%. Moving video inference from Node.js into the browser took one server from 5 students to 200+.",
+  ],
+  [
+    "Keep hot presence reads off PostgreSQL.",
+    "Online dots and unread counters hit the database every few seconds. Moving them to a Redis sorted set and batching lookups cut reply times by 70%.",
+  ],
+  [
+    "Keep the before/after trace.",
+    "Whenever a fix changes latency or spend, I keep the query plan or log line around so the next person can verify why it exists.",
+  ],
 ];
 
 export default function AboutPage() {
@@ -41,18 +53,18 @@ export default function AboutPage() {
                 the learning platform, and was promoted to Executive Software Developer in October 2026.
               </p>
               <p>
-                The first time a server I built hit 100% with five people on it, I learned that a design can be wrong,
-                not just slow. The rebuild that followed took that system to 200+ students, and it changed how I work:
-                find where the work really happens, move it somewhere better, and measure the result.
+                The first time a server I built hit 100% CPU with five people on it, optimizing loops wasn&apos;t going
+                to save it. Moving frame analysis into each student&apos;s browser took that same box past 200 students,
+                and shaped how I debug systems since: look at where the work runs before tuning how fast it runs.
               </p>
               <p>
-                Since then: a chat system for the whole platform, an analytics pipeline, and three AI features people
-                use every day. What interests me most now is AI as plumbing, not the chat window: the queues, limits and
-                failures behind a feature that has to work every time.
+                Since then I&apos;ve built the platform&apos;s chat backend, an event pipeline into ClickHouse, and
+                three AI features students and staff rely on daily. The part I enjoy most is the engineering behind the
+                prompt box: queues, fallback routing, schema validation, and keeping latency predictable under load.
               </p>
               <p>
-                <strong>I like the hard part of backend work, especially AI features that have to work every
-                time.</strong> If you&apos;re building something like that, I&apos;d enjoy hearing about it.
+                <strong>If you&apos;re hiring for backend or production AI roles, or scoping a tricky system,</strong>{" "}
+                I&apos;d be glad to chat.
               </p>
             </div>
           </div>
@@ -102,9 +114,9 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="container-site mt-24 md:mt-28">
+      <section className="container-site mt-20 md:mt-28">
         <div className="grid items-end gap-6 md:grid-cols-[1fr_1.1fr] md:gap-10">
-          <h2 className="display-lg">How I work</h2>
+          <h2 className="display-lg">Habits from production</h2>
           <div className="relative aspect-[16/9] overflow-hidden rounded-[22px] border border-line bg-paper-soft">
             <Image
               src={artUrl("/art/about-desk.webp")}
@@ -116,12 +128,11 @@ export default function AboutPage() {
             />
           </div>
         </div>
-        <InView as="ol" className="mt-8 grid gap-px overflow-hidden rounded-[22px] border border-line bg-line md:grid-cols-2">
-          {PRINCIPLES.map(([t, b], i) => (
+        <InView as="ul" className="mt-8 grid gap-px overflow-hidden rounded-[22px] border border-line bg-line md:grid-cols-2">
+          {HABITS.map(([t, b], i) => (
             <li key={t} className="rise bg-card p-6 md:p-8" style={{ ["--d" as string]: i }}>
-              <span className="font-mono text-[12px] text-accent">0{i + 1}</span>
-              <p className="mt-2 font-display text-[24px] font-medium leading-tight tracking-[-0.02em]">{t}</p>
-              <p className="mt-2 text-[15.5px] leading-relaxed text-ink-2">{b}</p>
+              <p className="font-display text-[22px] font-medium leading-tight tracking-[-0.02em] md:text-[24px]">{t}</p>
+              <p className="mt-2.5 text-[15.5px] leading-relaxed text-ink-2">{b}</p>
             </li>
           ))}
         </InView>

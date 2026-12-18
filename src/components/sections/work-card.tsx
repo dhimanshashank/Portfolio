@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
  * One project, as a card. The whole card opens the case study (stretched
  * title link), except the proof numbers, which open their receipts.
  */
-export function WorkCard({ project, index, className }: { project: Project; index: number; className?: string }) {
+export function WorkCard({ project, className }: { project: Project; index?: number; className?: string }) {
   const p = project;
   const href = `/work/${p.slug}`;
   return (
@@ -29,9 +29,6 @@ export function WorkCard({ project, index, className }: { project: Project; inde
         ) : (
           <Motif id={p.id} className="motif-drift h-[78%] w-auto" />
         )}
-        <span className="absolute left-4 top-3 z-10 font-mono text-[12px] text-ink-4">
-          {String(index + 1).padStart(2, "0")}
-        </span>
       </div>
       <div className="flex flex-1 flex-col p-5 md:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">

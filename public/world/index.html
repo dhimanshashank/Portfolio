@@ -853,11 +853,11 @@ const setLoad = (k, txt) => { k = Math.max(loadShown, k); loadShown = k;
   $('cover').style.setProperty('--p', k.toFixed(3)); rtInk.style.setProperty('--off', (1 - k).toFixed(3)); moveHead(k);
   $('begin').style.setProperty('--p', k.toFixed(3)); rtDots.forEach(d => d.c.classList.toggle('on', d.f <= k + 0.001));
   $('loadtxt').textContent = txt || `Loading the islands · ${Math.round(k * 100)}%`; };
-// Optional cover paintings: enable once world/cover.webp & world/cover-m.webp exist.
-const COVER_ART = null;
+// Painted archipelago covers served directly alongside world/index.html.
+const COVER_ART = { wide: './cover.webp?v=1', narrow: './cover-m.webp?v=1' };
 if (COVER_ART){ const art = new Image(); art.onload = () => { $('cover').style.setProperty('--art', `url(${art.src})`); $('cover').classList.add('has-art'); };
-  art.src = A(COVER_ART.wide);
-  const artM = new Image(); artM.onload = () => $('cover').style.setProperty('--art-m', `url(${artM.src})`); artM.src = A(COVER_ART.narrow); }
+  art.src = COVER_ART.wide;
+  const artM = new Image(); artM.onload = () => $('cover').style.setProperty('--art-m', `url(${artM.src})`); artM.src = COVER_ART.narrow; }
 await Promise.all(['800 120px Archivo', '700 120px Archivo', '900 120px Archivo', '600 80px Figtree', '500 40px Figtree', '700 40px Figtree'].map(f => document.fonts.load(f))).catch(() => {});
 const ASSETS = ['tree_green', 'tree_orange', 'tree_yellow', 'bush', 'rocks', 'lamp_post', 'notice_board', 'bench', 'owl_scribe', 'desk_eye', 'vault', 'lecture_block', 'crate', 'signpost'];
 const URLS = {info:A(`world/models/world.json?v=${V}`), world:A(`world/models/world.glb?v=${V}`), props:ASSETS.map(n => A(`world/models/props/${n}.glb?v=${V}`))};

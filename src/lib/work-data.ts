@@ -104,7 +104,7 @@ export const R = {
       ["2", "session-notes assistant"],
       ["3", "create work by chatting"],
     ],
-    how: "Built on OpenRouter, with model calls treated like any other unreliable dependency: routed, rate-limited and retried.",
+    how: "Built through OpenRouter with automatic model fallback, per-feature token caps, and request retries.",
     source: { label: "AI features", href: "/work/ai-features" },
   },
   chatLatency: {
@@ -183,7 +183,7 @@ export const projects: Project[] = [
     oneLiner:
       "Three AI features students and staff use every day: exam summaries, a notes assistant that remembers context, and creating work by chatting.",
     summary:
-      "Each one treats the model as an unreliable network call: routed, rate-limited, retried and kept within budget.",
+      "All three run through a single OpenRouter layer that handles model fallbacks, retries, schema checks, and spend caps.",
     org: "Masters' Union",
     period: "2025 – now",
     status: "In production",
@@ -221,7 +221,7 @@ export const projects: Project[] = [
     oneLiner:
       "A work record for developers: what you did on each task, why, on which branch, and what is left. Built so coding agents can read and write it too.",
     summary:
-      "My own product, built in public, one tested and deployed version at a time. Tasks come from ClickUp; Tracklane keeps the history of the work.",
+      "Side project I'm building in public. Tasks sync from ClickUp while Tracklane tracks branch work, decisions, and handoff state.",
     org: "Personal project",
     period: "2026 – now",
     status: "In development",

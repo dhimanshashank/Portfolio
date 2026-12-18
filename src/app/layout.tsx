@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { MotionProvider } from "@/components/motion/motion-provider";
+import { ScrollProgress } from "@/components/motion/scroll-progress";
 import { CursorHalo } from "@/components/motion/cursor-halo";
 import { Archivo, Figtree, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
@@ -119,6 +120,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           Skip to content
         </a>
         <MotionProvider>
+          <ScrollProgress />
           <SiteHeader />
           <main id="content">{children}</main>
           <SiteFooter />

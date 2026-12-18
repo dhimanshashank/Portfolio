@@ -27,7 +27,10 @@ export default function MessagingCase() {
           A student asking a private question. A small group working through a problem together. A whole class
           discussing a topic with their teacher. Someone announcing something to everyone at once.
         </p>
-        <p>Four screens and four audiences. The easy path was four separate modules. We didn&apos;t take it.</p>
+        <p>
+          Those are four separate UI surfaces, so the obvious move was shipping four small modules. Keeping them on one
+          shared engine took a bit more upfront schema work and saved months of duplicate maintenance.
+        </p>
       </DocSection>
 
       <DocSection n="02" label="The decision" title="One delivery path for all four.">
@@ -36,8 +39,8 @@ export default function MessagingCase() {
           who receives it changes.
         </p>
         <p>
-          That one call made every later feature cheaper. Read receipts, mentions, replies and attachments were
-          written once and worked everywhere. <strong>Four products on the outside, one engine on the inside.</strong>
+          That choice made every later feature straightforward: read receipts, mentions, replies, and attachments were
+          written once and automatically worked across DMs, study groups, classes, and announcements.
         </p>
       </DocSection>
 
@@ -69,13 +72,18 @@ export default function MessagingCase() {
           </p>
           <CodeBlock
             filename="presence.redis.ts"
-            code={`// Heartbeat writes one timestamped score per active user
-await redis.zadd("presence:online", Date.now(), userId);
+            code={`const PRESENCE_KEY = "presence:online";
+const ACTIVE_WINDOW_MS = 45_000;
 
-// Active users in the last 45s — O(log N + M), zero PostgreSQL queries
-const cutoff = Date.now() - 45_000;
-const onlineIds = await redis.zrangebyscore("presence:online", cutoff, "+inf");`}
-            note="Stale members drop out with periodic ZREMRANGEBYSCORE — no per-user TTL keys to scan."
+export async function recordHeartbeat(userId: string) {
+  await redis.zadd(PRESENCE_KEY, Date.now(), userId);
+}
+
+export async function getOnlineUserIds() {
+  const cutoff = Date.now() - ACTIVE_WINDOW_MS;
+  return redis.zrangebyscore(PRESENCE_KEY, cutoff, "+inf");
+}`}
+            note="Stale members are swept periodically with ZREMRANGEBYSCORE instead of managing per-user TTL keys."
           />
         </ForEngineers>
       </DocSection>
@@ -107,7 +115,7 @@ WHERE conversation_id = $1
   AND (created_at, id) < ($2, $3)
 ORDER BY created_at DESC, id DESC
 LIMIT 50;`}
-            note="Constant index seek regardless of scroll depth — and immune to row drift when new messages arrive."
+            note="Constant index seek at any scroll depth, and rows don't shift when new messages arrive."
           />
         </ForEngineers>
       </DocSection>

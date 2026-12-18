@@ -54,9 +54,9 @@ export default function ProctoringCase() {
           the server did work that grew with every student: it opened and checked every frame of every camera.
         </p>
         <p>
-          So the checking moved into each student&apos;s browser, which already has the video and a perfectly good
-          processor. The server&apos;s job shrank to passing video along without opening it, and sorting the small
-          alerts the browsers send. <strong>Performance was the symptom; where the work happened was the fix.</strong>
+          So the checking moved into each student&apos;s browser, which already has the raw webcam feed and plenty of
+          spare CPU. The server now forwards encoded video without opening it and processes small alert payloads instead.
+          Buying a bigger box would only have delayed the wall; moving inference off the server removed it.
         </p>
         <RunAnExam />
         <ForEngineers>
@@ -129,31 +129,28 @@ export default function ProctoringCase() {
         )}
       </DocSection>
 
-      <DocSection n="07" label="What I learned" title="Three things I now check first.">
-        <ol className="grid gap-5">
+      <DocSection n="07" label="What I learned" title="Three things I check early now.">
+        <ul className="divide-y divide-line border-y border-line">
           {[
             [
               "Shared machines hide problems until real load arrives.",
-              "Running the video checking and the video routing on the same server was fine in testing. It only failed when it mattered.",
+              "Running video checking and video routing on the same box passed every dev test and only fell over during a real exam.",
             ],
             [
-              "Moving work to the browser changes who you trust.",
-              "Once the student's machine does the checking, everything downstream (evidence, validation, scoring) has to be rethought, not just sped up.",
+              "Moving work to the browser changes your trust boundary.",
+              "Once detection runs on the student's machine, evidence capture, validation, and deduplication all have to be designed assuming the client can misbehave.",
             ],
             [
-              "Screens built for clicks struggle with constant updates.",
-              "A dashboard fed many updates a second needs its data kept outside the normal page state, or it drowns.",
+              "High-frequency streams don't belong in top-level React state.",
+              "When dozens of socket updates land every second, each tile needs its own isolated subscription or the whole screen grinds to a halt.",
             ],
-          ].map(([t, b], i) => (
-            <li key={t} className="grid grid-cols-[32px_1fr] gap-2">
-              <span className="font-mono text-[13px] text-accent">0{i + 1}</span>
-              <div>
-                <p className="font-medium text-ink">{t}</p>
-                <p className="mt-1">{b}</p>
-              </div>
+          ].map(([t, b]) => (
+            <li key={t} className="py-4 first:pt-2 last:pb-2">
+              <p className="font-medium text-ink">{t}</p>
+              <p className="mt-1">{b}</p>
             </li>
           ))}
-        </ol>
+        </ul>
         <div className="mt-8 flex flex-wrap gap-x-6">
           <ArrowLink href={person.blog.proctoringSystem}>Read the full 24-minute write-up</ArrowLink>
           {p.live && <ArrowLink href={p.live}>Try the live demo</ArrowLink>}

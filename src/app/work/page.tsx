@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { projects, moreWork } from "@/lib/work-data";
 import { person } from "@/lib/person";
@@ -9,7 +8,6 @@ import { WorkCard } from "@/components/sections/work-card";
 import { ProofNumber } from "@/components/receipt/receipt";
 import { Closing } from "@/components/sections/closing";
 import { InView } from "@/components/sections/in-view";
-import { artUrl } from "@/lib/assets";
 import { JsonLd } from "@/components/seo/json-ld";
 import { workGraph } from "@/lib/seo";
 
@@ -25,17 +23,12 @@ export default function WorkPage() {
     <>
       <JsonLd data={workGraph()} />
       <section className="container-site pt-10 md:pt-16">
-        <div className="grid items-center gap-6 md:grid-cols-[1fr_260px] lg:grid-cols-[1fr_320px]">
-          <SectionHead
-            as="h1"
-            kicker="Work"
-            title="Systems people use every day."
-            lede="Each one starts with what it does for people. The technical detail is there when you want it, and every number opens its proof."
-          />
-          <div className="spin-slow relative mx-auto hidden aspect-square w-full max-w-[320px] md:block">
-            <Image src={artUrl("/art/gyroscope.webp")} alt="" fill sizes="320px" quality={90} className="object-contain mix-blend-multiply" priority />
-          </div>
-        </div>
+        <SectionHead
+          as="h1"
+          kicker="Work"
+          title="Systems people use every day."
+          lede="Production systems from Masters' Union and side builds I ship in public. Click any underlined figure for before/after proof."
+        />
         <div className="mt-8 flex flex-wrap items-center gap-2 border-y border-line py-4">
           <span className="mr-1 font-mono text-[11.5px] uppercase tracking-[0.08em] text-ink-4">
             View by team

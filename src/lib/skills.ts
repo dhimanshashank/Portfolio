@@ -15,23 +15,23 @@ export type Strength = {
 
 export const STRENGTHS: Strength[] = [
   {
-    title: "APIs and databases that stay fast",
-    line: "Indexes, caching and batching chosen from how the data is actually used, then measured before and after.",
+    title: "Fast APIs and database queries",
+    line: "Composite indexes, keyset pagination, Redis hot caches, and DataLoader batching, backed by before/after latency traces.",
     tools: ["Node.js", "PostgreSQL", "Redis", "ClickHouse", "REST API design"],
   },
   {
-    title: "Chat and live features",
-    line: "Video, chat and live updates for hundreds of people at once, built so one slow user can't slow down everyone else.",
+    title: "Realtime video and messaging",
+    line: "Mediasoup SFU rooms, Socket.IO presence, and isolated UI subscriptions built so 200 concurrent users stay smooth.",
     tools: ["WebRTC", "Socket.IO", "Redis Pub/Sub", "Event-driven design"],
   },
   {
-    title: "AI features with guardrails",
-    line: "Model calls treated like any unreliable dependency: routed, rate-limited, retried and kept within budget.",
+    title: "Production AI plumbing",
+    line: "Centralized OpenRouter gateways with fallback models, token budgets, strict output validation, and browser-side MediaPipe inference.",
     tools: ["OpenRouter", "LLM APIs", "Prompt design", "MediaPipe"],
   },
   {
-    title: "Cloud plumbing",
-    line: "Queues, functions and storage on AWS, wired so a crash loses as little as possible.",
+    title: "Crash-safe cloud workflows",
+    line: "Chunked S3 uploads, SQS/BullMQ workers, and AWS Lambda pipelines designed so browser reloads or dropped sockets don't lose data.",
     tools: ["AWS Lambda", "SQS", "S3", "DynamoDB", "Docker", "CI/CD"],
   },
 ];

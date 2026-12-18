@@ -23,7 +23,7 @@ export function CopyEmail({ email, tone = "dark" }: { email: string; tone?: "dar
         }
       }}
       className={cn(
-        "press relative inline-flex min-h-12 items-center justify-center overflow-hidden rounded-full border px-6 text-[16px] transition-colors",
+        "press relative inline-flex min-h-12 items-center justify-center overflow-hidden whitespace-nowrap rounded-full border px-4 text-[14px] transition-colors sm:px-6 sm:text-[15.5px]",
         tone === "dark" ? "border-paper/25 text-paper hover:border-paper" : "border-line-strong text-ink hover:border-ink",
         copied && (tone === "dark" ? "border-ok text-paper" : "border-ok"),
       )}
