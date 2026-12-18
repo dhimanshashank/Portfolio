@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { emitAvatarReaction } from "@/lib/avatar-events";
 import { ExamFlow, type ExamState } from "@/components/diagrams/exam-flow";
 
 const STEPS: { tab: string; title: string; body: string; state: ExamState }[] = [
@@ -37,7 +38,14 @@ export function FailureStepper({ showLink = true }: { showLink?: boolean }) {
   const [i, setI] = useState(0);
   const touch = useRef<number | null>(null);
   const s = STEPS[i];
-  const go = (n: number) => setI(Math.max(0, Math.min(STEPS.length - 1, n)));
+  const go = (n: number) => {
+    const next = Math.max(0, Math.min(STEPS.length - 1, n));
+    if (next !== i) {
+      if (STEPS[next].state === "five") emitAvatarReaction({ kind: "crash" });
+      else if (STEPS[next].state === "fix") emitAvatarReaction({ kind: "fixed" });
+    }
+    setI(next);
+  };
 
   return (
     <div className="overflow-hidden rounded-[22px] border border-line bg-card">
@@ -58,7 +66,7 @@ export function FailureStepper({ showLink = true }: { showLink?: boolean }) {
             aria-selected={n === i}
             aria-controls="failure-panel"
             tabIndex={n === i ? 0 : -1}
-            onClick={() => setI(n)}
+            onClick={() => go(n)}
             className={cn(
               "flex min-h-14 flex-col items-start justify-center px-3 text-left transition-colors md:px-6",
               n === i ? "text-ink" : "text-ink-4 hover:text-ink-2",
@@ -106,7 +114,7 @@ export function FailureStepper({ showLink = true }: { showLink?: boolean }) {
             ) : (
               <button
                 type="button"
-                onClick={() => setI(0)}
+                onClick={() => go(0)}
                 className="group inline-flex min-h-11 items-center gap-2 rounded-full border border-line-strong px-5 text-[15px] text-ink-2 transition-[border-color,transform] hover:border-ink active:scale-[0.97]"
               >
                 <span aria-hidden className="transition-transform duration-500 group-hover:-rotate-180">↺</span> Start again

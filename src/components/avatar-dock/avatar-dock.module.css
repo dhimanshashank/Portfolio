@@ -65,7 +65,55 @@
 
 .dock[data-mode="peek"] .stage { transform: translateY(calc(var(--h) - var(--peek))); -webkit-mask-image: none; mask-image: none; }
 .dock[data-mode="peek"] .stage:hover { transform: translateY(calc(var(--h) - var(--peek) - 22px)); transition-duration: 0.7s; }
-.dock[data-mode="full"] .stage { transform: none; transition-duration: 1.1s; }
+.dock[data-mode="full"] .stage { transform: none; transition-duration: 1.1s; cursor: grab; touch-action: pan-y; }
+.dock[data-mode="full"] .stage[data-dragging="true"] { cursor: grabbing; }
+.dock[data-mode="full"][data-activity="code"] .stage { -webkit-mask-image: linear-gradient(180deg, #000 84%, transparent 100%); mask-image: linear-gradient(180deg, #000 84%, transparent 100%); }
+
+/* ── compact playful toolbar beside him in full mode ───────────────── */
+.tools {
+  position: absolute;
+  right: calc(var(--w) - 18px);
+  bottom: 18px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 999px;
+  background: var(--voice-bg);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: var(--voice-edge), 0 10px 24px -10px rgba(14, 14, 14, 0.3);
+  opacity: 0;
+  transform: translateX(8px) scale(0.94);
+  pointer-events: none;
+  transition: opacity 0.25s var(--soft), transform 0.35s var(--spring);
+}
+.dock[data-mode="full"]:hover .tools,
+.dock[data-mode="full"]:focus-within .tools,
+.dock[data-mode="full"][data-activity="code"] .tools {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.tool {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--voice-dim);
+  cursor: url("/cursor/pencil-hover.png") 2 2, pointer;
+  transition: background 0.18s, color 0.18s, transform 0.2s var(--spring);
+}
+.tool:hover { background: rgba(18, 17, 16, 0.08); color: var(--voice-ink); transform: scale(1.08); }
+.tool:active { transform: scale(0.94); }
+.tool:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+.toolOn { background: #121110; color: #fffdf8; }
+.toolOn:hover { background: #2a2724; color: #fffdf8; }
 
 /* the trip: the stage leaves the dock and glides to centre stage
    (FLIP: geometry and starting transform are set inline from stageRect()) */
@@ -145,6 +193,11 @@
   right: calc(var(--w) * 0.8);
   bottom: calc(var(--h) * 0.86);
   pointer-events: none;
+  transition: bottom 0.55s var(--soft), right 0.55s var(--soft);
+}
+.dock[data-mode="peek"] .say {
+  right: calc(var(--w) * 0.72);
+  bottom: calc(var(--peek) + 12px);
 }
 .say.on { pointer-events: auto; }
 

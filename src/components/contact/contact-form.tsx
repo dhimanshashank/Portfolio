@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { MeArt } from "@/components/sections/me-art";
+import { emitAvatarReaction } from "@/lib/avatar-events";
 import { person } from "@/lib/person";
 import { cn } from "@/lib/utils";
 
@@ -49,6 +50,7 @@ export function ContactForm() {
       }
       setFields(initialFields);
       setStatus({ kind: "success" });
+      emitAvatarReaction({ kind: "sent" });
     } catch {
       setStatus({ kind: "error", message: "Network issue. Check your connection and try again." });
     }

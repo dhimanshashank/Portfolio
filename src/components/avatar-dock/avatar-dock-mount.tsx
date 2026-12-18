@@ -56,10 +56,18 @@ export function AvatarDockMount() {
 
     let idleId = 0;
     let done = false;
+    let scrollAttached = false;
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (max <= 0 || window.scrollY > 120 || window.scrollY / max > 0.08) show();
+    };
     const show = () => {
       if (done) return;
       done = true;
-      window.removeEventListener("scroll", onScroll);
+      if (scrollAttached) {
+        window.removeEventListener("scroll", onScroll);
+        scrollAttached = false;
+      }
       try {
         sessionStorage.setItem(AWAKE_KEY, "1");
       } catch {}
@@ -80,16 +88,13 @@ export function AvatarDockMount() {
       }
     } catch {}
 
-    const onScroll = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      if (max <= 0 || window.scrollY > 120 || window.scrollY / max > 0.08) show();
-    };
     const t = setTimeout(show, 2200);
     window.addEventListener("scroll", onScroll, { passive: true });
+    scrollAttached = true;
 
     return () => {
       done = true;
-      window.removeEventListener("scroll", onScroll);
+      if (scrollAttached) window.removeEventListener("scroll", onScroll);
       clearTimeout(t);
       if (idleId && "cancelIdleCallback" in window) window.cancelIdleCallback(idleId);
       window.removeEventListener("avatar-dock:dismissed", onDismiss);
@@ -100,6 +105,12 @@ export function AvatarDockMount() {
     try {
       sessionStorage.removeItem(HIDDEN_KEY);
       sessionStorage.setItem(AWAKE_KEY, "1");
+      const raw = localStorage.getItem("avatar-dock:v1");
+      if (raw) {
+        const parsed = JSON.parse(raw) as Record<string, unknown>;
+        delete parsed.dismissed;
+        localStorage.setItem("avatar-dock:v1", JSON.stringify(parsed));
+      }
     } catch {}
     setDismissed(false);
     const url = worldHref();

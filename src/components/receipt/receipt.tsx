@@ -5,6 +5,7 @@ import { CountUp } from "@/components/motion/count-up";
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import type { Receipt } from "@/lib/work-data";
+import { emitAvatarReaction } from "@/lib/avatar-events";
 import { cn } from "@/lib/utils";
 
 /* ─── Which shape: inline slip (laptop) or bottom sheet (phone) ─────────── */
@@ -50,7 +51,10 @@ export function ProofNumber({
       <button
         ref={btnRef}
         type="button"
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => {
+          if (!open) emitAvatarReaction({ kind: "receipt", label: receipt.value });
+          setOpen((v) => !v);
+        }}
         aria-expanded={open}
         aria-controls={open ? id : undefined}
         aria-label={`${receipt.value} ${receipt.label}. Show the proof`}
@@ -133,7 +137,7 @@ function ReceiptLayer({
         role="dialog"
         aria-label={`Proof for ${receipt.value} ${receipt.label}`}
         style={{ top: pos.top, left: pos.left, width: 340 }}
-        className="absolute z-[70] origin-top motion-safe:animate-[receipt-in_0.28s_cubic-bezier(0.16,1,0.3,1)_both]"
+        className="absolute z-[85] origin-top motion-safe:animate-[receipt-in_0.28s_cubic-bezier(0.16,1,0.3,1)_both]"
       >
         {slip}
       </div>,
@@ -142,7 +146,7 @@ function ReceiptLayer({
   }
 
   return createPortal(
-    <div className="fixed inset-0 z-[70]" role="presentation">
+    <div className="fixed inset-0 z-[85]" role="presentation">
       <div
         className="absolute inset-0 bg-ink/35 motion-safe:animate-[fade-in_0.2s_both]"
         onClick={onClose}
@@ -155,6 +159,7 @@ function ReceiptLayer({
         aria-modal="true"
         aria-label={`Proof for ${receipt.value} ${receipt.label}`}
         tabIndex={-1}
+        data-lenis-prevent
         className="absolute inset-x-0 bottom-0 max-h-[85vh] overflow-y-auto rounded-t-[22px] bg-paper px-4 pb-[max(20px,env(safe-area-inset-bottom))] pt-3 outline-none motion-safe:animate-[sheet-in_0.34s_cubic-bezier(0.16,1,0.3,1)_both]"
       >
         <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-ink/20" aria-hidden />

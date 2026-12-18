@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { emitAvatarReaction } from "@/lib/avatar-events";
 import { cn } from "@/lib/utils";
 
 /**
@@ -17,6 +18,7 @@ export function CopyEmail({ email, tone = "dark" }: { email: string; tone?: "dar
         try {
           await navigator.clipboard.writeText(email);
           setCopied(true);
+          emitAvatarReaction({ kind: "copied" });
           setTimeout(() => setCopied(false), 1800);
         } catch {
           window.location.href = `mailto:${email}`;

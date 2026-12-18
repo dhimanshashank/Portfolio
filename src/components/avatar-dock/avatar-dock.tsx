@@ -4,6 +4,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProp
 import { usePathname } from "next/navigation";
 import type * as THREE_NS from "three";
 import type { Avatar, AvatarClip, AvatarExpr } from "./avatar-rig";
+import { AVATAR_REACT_EVENT, type AvatarReactionDetail } from "@/lib/avatar-events";
 import { AVATAR_ASSETS, STAGE_CAMERA, WORLD_COVER, WORLD_PRELOAD } from "@/lib/world";
 import s from "./avatar-dock.module.css";
 
@@ -24,9 +25,18 @@ import s from "./avatar-dock.module.css";
  */
 
 type Mode = "hidden" | "dismissed" | "peek" | "full" | "travel" | "away";
+type Activity = "stand" | "code";
 /** `*bold*` and `_accent_` are the only markup. */
 type Line = { text: string; clip?: AvatarClip; expr: AvatarExpr; hold?: number; ask?: boolean };
 type Pt = [number, number];
+
+const HOOD_PALETTE = ["Cream", "Navy", "Teal", "Terracotta", "Mustard", "Sage"] as const;
+const CHEER_QUIPS = [
+  "Build green, *ship it.*",
+  "Zero N+1 queries *today.*",
+  "200+ students, *zero sweat.*",
+  "Drag me to spin *360°* — or hit 3D.",
+] as const;
 
 const ASK: Line = { text: "Want to explore my story _in 3D?_", clip: "wave", expr: "happy", ask: true };
 
@@ -144,10 +154,12 @@ const plain = (t: string) => t.replace(/[*_]/g, "");
 
 /** Camera framings. `full` is shared with the world's cover stage. */
 type Frame = { fov: number; pos: readonly number[]; look: readonly number[]; rotY: number };
-const FRAMES: Record<"full" | "peek" | "travel", Frame> = {
+const FRAMES: Record<"full" | "peek" | "sit" | "travel", Frame> = {
   full: STAGE_CAMERA,
   // head and collar, filling the strip that shows above the screen edge
   peek: { fov: 22, pos: [0.04, 0.874, 4.83], look: [0.02, 0.844, 0], rotY: -0.14 }, // head to mid-chest in the top --peek px
+  // seated on his crate with coffee mug or laptop framed cleanly inside the stage
+  sit: { fov: 29, pos: [0.12, 0.82, 4.35], look: [0, 0.68, 0], rotY: -0.26 },
   // walking away from us into the painting, three-quarter back
   travel: { ...STAGE_CAMERA, rotY: 2.7 },
 };
@@ -212,8 +224,25 @@ export default function AvatarDock({ href }: { href: string }) {
   const busyRef = useRef(false);
   const gestureTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const idleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const seatTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const reactTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const hoverRef = useRef(false);
   const pointerRef = useRef<{ x: number; y: number; active: boolean }>({ x: 0.5, y: 0.5, active: false });
+  const dragSpinRef = useRef<{ active: boolean; pointerId: number | null; startX: number; lastX: number; moved: number; angle: number }>({
+    active: false,
+    pointerId: null,
+    startX: 0,
+    lastX: 0,
+    moved: 0,
+    angle: 0,
+  });
+  const suppressClickRef = useRef(false);
+  const scrollTiltRef = useRef(0);
+  const lastActivityRef = useRef(0);
+  const sleepyRef = useRef(false);
+  const activityRef = useRef<Activity>("stand");
+  const hoodIdxRef = useRef(0);
+  const quipIdxRef = useRef(0);
   const lastWave = useRef(0); // a hover never waves again right after a wave
   const reducedRef = useRef(false);
   const modeRef = useRef<Mode>("hidden");
@@ -227,6 +256,9 @@ export default function AvatarDock({ href }: { href: string }) {
   const fetchedWait = useRef<(() => void) | null>(null);
 
   const [mode, setModeState] = useState<Mode>("hidden");
+  const [activity, setActivityState] = useState<Activity>("stand");
+  const [dragging, setDragging] = useState(false);
+  const [hoodName, setHoodName] = useState<string>(() => getRouteTheme(pathname).hood);
   const [sayOn, setSayOn] = useState(false);
   const [ask, setAskState] = useState(false);
   const [line, setLine] = useState<Line | null>(null);
@@ -275,6 +307,24 @@ export default function AvatarDock({ href }: { href: string }) {
     askRef.current = v;
     setAskState(v);
   }, []);
+  const setActivity = useCallback((a: Activity) => {
+    activityRef.current = a;
+    setActivityState(a);
+  }, []);
+
+  const clearSeatImmediate = useCallback(() => {
+    if (seatTimer.current) clearTimeout(seatTimer.current);
+    seatTimer.current = null;
+    if (activityRef.current === "stand") return;
+    setActivity("stand");
+    const av = avRef.current;
+    if (av) {
+      if (av.props.Crate) av.props.Crate.on = false;
+      if (av.props.Laptop) av.props.Laptop.on = false;
+      if (av.props.Mug) av.props.Mug.on = false;
+      av.play("idle", 0.25);
+    }
+  }, [setActivity]);
 
   // ── warm the world's files in the HTTP cache (the frame reuses them)
   const prefetch = useCallback(
@@ -332,33 +382,191 @@ export default function AvatarDock({ href }: { href: string }) {
     idleTimer.current = null;
   };
 
+  const showReaction = useCallback(
+    (text: string, expr: AvatarExpr, opts?: { clip?: AvatarClip; durationMs?: number; wake?: boolean; keepAsk?: boolean }) => {
+      if (tripRef.current) return;
+      const m = modeRef.current;
+      if (m === "dismissed" || m === "hidden" || m === "away") return;
+      if (reactTimer.current) clearTimeout(reactTimer.current);
+      const wasPeek = m === "peek";
+      if (opts?.wake && wasPeek) {
+        clearSeatImmediate();
+        setMode("full");
+      }
+      runRef.current++;
+      setTyping(false);
+      setAsk(Boolean(opts?.keepAsk));
+      setLine({ text, expr, clip: opts?.clip });
+      setLineKey((k) => k + 1);
+      setSayOn(true);
+      const av = avRef.current;
+      if (av) {
+        if (activityRef.current === "stand" && opts?.clip) {
+          gesture(opts.clip, expr);
+        } else {
+          av.matchExpr = false;
+          av.setExpr(expr);
+        }
+        if (!reducedRef.current) av.say(plain(text));
+      }
+      const dur = opts?.durationMs ?? 4000;
+      reactTimer.current = setTimeout(() => {
+        reactTimer.current = null;
+        if (tripRef.current) return;
+        if (!hoverRef.current && !askRef.current) {
+          setSayOn(false);
+          if (opts?.wake && wasPeek && activityRef.current === "stand") {
+            setMode("peek");
+            avRef.current?.setExpr("content");
+          }
+        }
+      }, dur);
+    },
+    [clearSeatImmediate, gesture, setAsk, setMode]
+  );
+
+  const standUp = useCallback(
+    (after?: () => void) => {
+      if (seatTimer.current) clearTimeout(seatTimer.current);
+      seatTimer.current = null;
+      const av = avRef.current;
+      if (!av || activityRef.current === "stand") {
+        setActivity("stand");
+        after?.();
+        return;
+      }
+      if (av.props.Laptop) av.props.Laptop.on = false;
+      if (av.props.Mug) av.props.Mug.on = false;
+      if (reducedRef.current) {
+        if (av.props.Crate) av.props.Crate.on = false;
+        av.play("idle", 0);
+        av.setExpr("content");
+        setActivity("stand");
+        after?.();
+        return;
+      }
+      av.play("sit-to-stand", 0.25);
+      const dur = (av.actions["sit-to-stand"]?.getClip().duration ?? 0.9) * 1000;
+      seatTimer.current = setTimeout(() => {
+        seatTimer.current = null;
+        if (avRef.current?.props.Crate) avRef.current.props.Crate.on = false;
+        setActivity("stand");
+        if (!tripRef.current) {
+          avRef.current?.play("idle", 0.3);
+          avRef.current?.setExpr("happy");
+        }
+        after?.();
+      }, Math.max(400, dur - 120));
+    },
+    [setActivity]
+  );
+
+  const toggleCode = useCallback(() => {
+    const av = avRef.current;
+    if (!av || tripRef.current) return;
+    clearIdle();
+    lastActivityRef.current = performance.now();
+    sleepyRef.current = false;
+    if (activityRef.current === "code") {
+      standUp();
+      return;
+    }
+    if (seatTimer.current) clearTimeout(seatTimer.current);
+    seatTimer.current = null;
+    if (gestureTimer.current) clearTimeout(gestureTimer.current);
+    busyRef.current = false;
+    setActivity("code");
+    const enterPose = () => {
+      const curAv = avRef.current;
+      if (!curAv || tripRef.current) return;
+      if (curAv.props.Crate) curAv.props.Crate.on = true;
+      if (curAv.props.Mug) curAv.props.Mug.on = false;
+      if (curAv.props.Laptop) curAv.props.Laptop.on = true;
+      if (reducedRef.current) {
+        curAv.play("type", 0);
+        curAv.setExpr("focused");
+        return;
+      }
+      curAv.play("sit-to-type", 0.25);
+      curAv.setExpr("focused");
+      const dur = (curAv.actions["sit-to-type"]?.getClip().duration ?? 0.9) * 1000;
+      seatTimer.current = setTimeout(() => {
+        seatTimer.current = null;
+        if (!tripRef.current && activityRef.current === "code") {
+          avRef.current?.play("type", 0.25);
+        }
+      }, Math.max(350, dur - 100));
+    };
+
+    if (reducedRef.current) {
+      enterPose();
+    } else {
+      if (av.props.Crate) av.props.Crate.on = true;
+      av.play("stand-to-sit", 0.25);
+      av.setExpr("neutral");
+      const dur = (av.actions["stand-to-sit"]?.getClip().duration ?? 0.9) * 1000;
+      seatTimer.current = setTimeout(enterPose, Math.max(400, dur - 120));
+    }
+  }, [setActivity, standUp]);
+
+  const cycleOutfit = useCallback(() => {
+    const av = avRef.current;
+    if (!av || tripRef.current) return;
+    clearIdle();
+    lastActivityRef.current = performance.now();
+    const curIdx = HOOD_PALETTE.indexOf(hoodName as (typeof HOOD_PALETTE)[number]);
+    const nextIdx = (curIdx >= 0 ? curIdx + 1 : hoodIdxRef.current + 1) % HOOD_PALETTE.length;
+    hoodIdxRef.current = nextIdx;
+    const nextHood = HOOD_PALETTE[nextIdx];
+    setHoodName(nextHood);
+    av.setLook({ hood: nextHood });
+    showReaction(`Switched to the *${nextHood}* hoodie.`, "wink", { durationMs: 2600, keepAsk: askRef.current });
+  }, [hoodName, showReaction]);
+
+  const playCheer = useCallback(() => {
+    if (tripRef.current) return;
+    clearIdle();
+    lastActivityRef.current = performance.now();
+    const quip = CHEER_QUIPS[quipIdxRef.current % CHEER_QUIPS.length];
+    quipIdxRef.current++;
+    if (activityRef.current !== "stand") {
+      standUp(() => showReaction(quip, "laugh", { clip: "cheer", durationMs: 3200, keepAsk: askRef.current }));
+    } else {
+      showReaction(quip, "laugh", { clip: "cheer", durationMs: 3200, keepAsk: askRef.current });
+    }
+  }, [showReaction, standUp]);
+
   const dismiss = useCallback(() => {
     runRef.current++;
     if (idleTimer.current) clearTimeout(idleTimer.current);
+    if (reactTimer.current) clearTimeout(reactTimer.current);
+    clearSeatImmediate();
     setSayOn(false);
     setAsk(false);
     setMode("dismissed");
     writeStore({ ...readStore(), dismissed: Date.now() });
     setSessionHidden();
     window.dispatchEvent(new Event("avatar-dock:dismissed"));
-  }, [setAsk, setMode]);
+  }, [clearSeatImmediate, setAsk, setMode]);
 
   const collapse = useCallback(
     (remember: boolean) => {
       runRef.current++;
       if (idleTimer.current) clearTimeout(idleTimer.current);
+      if (reactTimer.current) clearTimeout(reactTimer.current);
+      clearSeatImmediate();
       setSayOn(false);
       setAsk(false);
       setMode("peek");
       avRef.current?.setExpr("content");
       if (remember) writeStore({ ...readStore(), dismissed: Date.now() });
     },
-    [setAsk, setMode]
+    [clearSeatImmediate, setAsk, setMode]
   );
 
   const armIdle = useCallback(() => {
     if (idleTimer.current) clearTimeout(idleTimer.current);
-    if (modeRef.current !== "full" || !askRef.current || hoverRef.current) return;
+    if (modeRef.current !== "full" || !askRef.current || hoverRef.current || activityRef.current !== "stand") return;
     idleTimer.current = setTimeout(() => collapse(false), IDLE_MS);
   }, [collapse]);
 
@@ -413,7 +621,20 @@ export default function AvatarDock({ href }: { href: string }) {
     let raf = 0;
     let renderer: THREE_NS.WebGLRenderer | null = null;
     let ro: ResizeObserver | null = null;
+    let lastScrollY = window.scrollY;
+    let lastScrollT = performance.now();
+    lastActivityRef.current = performance.now();
+    const wakeIfSleepy = () => {
+      lastActivityRef.current = performance.now();
+      if (sleepyRef.current) {
+        sleepyRef.current = false;
+        if (avRef.current && !tripRef.current) {
+          avRef.current.setExpr(modeRef.current === "full" ? "happy" : "content");
+        }
+      }
+    };
     const onPointerMove = (e: PointerEvent) => {
+      wakeIfSleepy();
       if (e.pointerType !== "mouse") return;
       pointerRef.current.x = e.clientX / Math.max(1, window.innerWidth);
       pointerRef.current.y = e.clientY / Math.max(1, window.innerHeight);
@@ -422,7 +643,22 @@ export default function AvatarDock({ href }: { href: string }) {
     const onPointerLeaveDoc = () => {
       pointerRef.current.active = false;
     };
+    const onScrollTilt = () => {
+      wakeIfSleepy();
+      if (reducedRef.current) return;
+      const now = performance.now();
+      const dtMs = Math.max(16, now - lastScrollT);
+      const dy = window.scrollY - lastScrollY;
+      lastScrollY = window.scrollY;
+      lastScrollT = now;
+      const vel = dy / dtMs; // px per ms
+      const target = Math.max(-0.1, Math.min(0.1, -vel * 0.045));
+      scrollTiltRef.current += (target - scrollTiltRef.current) * 0.45;
+    };
+    const onKeyWake = () => wakeIfSleepy();
     window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("scroll", onScrollTilt, { passive: true });
+    window.addEventListener("keydown", onKeyWake, { passive: true });
     document.documentElement.addEventListener("pointerleave", onPointerLeaveDoc);
 
     (async () => {
@@ -508,7 +744,15 @@ export default function AvatarDock({ href }: { href: string }) {
         acc += dt;
         if (acc < 1 / fpsRef.current) return;
         const m = modeRef.current;
-        const want = FRAMES[m === "peek" || m === "hidden" ? "peek" : m === "travel" && awayRef.current ? "travel" : "full"];
+        const frameKey =
+          m === "peek" || m === "hidden"
+            ? "peek"
+            : m === "travel" && awayRef.current
+              ? "travel"
+              : activityRef.current !== "stand" && m === "full"
+                ? "sit"
+                : "full";
+        const want = FRAMES[frameKey];
         const k = 1 - Math.exp(-acc * 4.5);
         cur.fov += (want.fov - cur.fov) * k;
         for (let i = 0; i < 3; i++) {
@@ -516,7 +760,31 @@ export default function AvatarDock({ href }: { href: string }) {
           cur.look[i] += (want.look[i] - cur.look[i]) * k;
         }
         cur.rotY += (want.rotY - cur.rotY) * k;
-        av.root.rotation.y = cur.rotY;
+        // Spring drag-spin smoothly back to 0 along the shortest arc once released
+        if (!dragSpinRef.current.active && Math.abs(dragSpinRef.current.angle) > 0.0005) {
+          let a = ((dragSpinRef.current.angle + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI;
+          a *= Math.exp(-acc * 6.5);
+          dragSpinRef.current.angle = Math.abs(a) < 0.0005 ? 0 : a;
+        }
+        av.root.rotation.y = cur.rotY + (m === "travel" ? 0 : dragSpinRef.current.angle);
+        // Subtle scroll-velocity lean while standing (damps smoothly to 0 at rest)
+        scrollTiltRef.current *= Math.exp(-acc * 7.5);
+        if (Math.abs(scrollTiltRef.current) < 0.0004) scrollTiltRef.current = 0;
+        av.root.rotation.z =
+          (m === "peek" || m === "full") && activityRef.current === "stand" && !reducedRef.current
+            ? scrollTiltRef.current
+            : 0;
+        // Autonomous idle life: nod off in peek after 22s idle
+        if (
+          m === "peek" &&
+          !sleepyRef.current &&
+          !reducedRef.current &&
+          !tripRef.current &&
+          now - lastActivityRef.current > 22000
+        ) {
+          sleepyRef.current = true;
+          av.setExpr("sleepy");
+        }
         applyCam();
         // Watch the visitor's cursor while peeking or idle in the corner; look at camera when traveling.
         if (pointerRef.current.active && (m === "peek" || m === "full") && !reducedRef.current) {
@@ -559,6 +827,8 @@ export default function AvatarDock({ href }: { href: string }) {
     return () => {
       disposed = true;
       window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("scroll", onScrollTilt);
+      window.removeEventListener("keydown", onKeyWake);
       document.documentElement.removeEventListener("pointerleave", onPointerLeaveDoc);
       // runRef is a plain counter (not a DOM ref): bumping it cancels any script still running.
       // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -568,6 +838,8 @@ export default function AvatarDock({ href }: { href: string }) {
       document.documentElement.classList.remove("world-trip", "world-open");
       if (gestureTimer.current) clearTimeout(gestureTimer.current);
       if (idleTimer.current) clearTimeout(idleTimer.current);
+      if (seatTimer.current) clearTimeout(seatTimer.current);
+      if (reactTimer.current) clearTimeout(reactTimer.current);
       const av = avRef.current;
       av?.root.traverse((o) => {
         const m = o as THREE_NS.Mesh;
@@ -588,17 +860,51 @@ export default function AvatarDock({ href }: { href: string }) {
   useEffect(() => {
     const theme = getRouteTheme(pathname);
     routeThemeRef.current = theme;
+    const rafId = requestAnimationFrame(() => setHoodName(theme.hood));
     const av = avRef.current;
-    if (!av || tripRef.current) return;
-    applyRouteTheme(av, theme);
+    if (av && !tripRef.current) applyRouteTheme(av, theme);
+    return () => cancelAnimationFrame(rafId);
   }, [pathname]);
+
+  // React live to classic-site visitor events (email copy, form send, failure stepper, proof receipts).
+  useEffect(() => {
+    const onReact = (e: Event) => {
+      const detail = (e as CustomEvent<AvatarReactionDetail>).detail;
+      if (!detail) return;
+      lastActivityRef.current = performance.now();
+      sleepyRef.current = false;
+      switch (detail.kind) {
+        case "copied":
+          showReaction("Copied! I usually reply *within a day.*", "laugh", { clip: "cheer", wake: true, durationMs: 4600 });
+          break;
+        case "sent":
+          showReaction("Got it! Checking my inbox *right now.*", "laugh", { clip: "cheer", wake: true, durationMs: 4800 });
+          break;
+        case "crash":
+          showReaction("Five webcams and CPU hit *100%.* Rough afternoon.", "surprised", { durationMs: 3800 });
+          break;
+        case "fixed":
+          showReaction("Moved detection into the browser — *200+ students*, zero sweat.", "wink", { clip: "wave", durationMs: 4200 });
+          break;
+        case "receipt":
+          showReaction(
+            detail.label ? `Opening the receipt for *${detail.label}* — measured in prod.` : "Every figure here has a receipt.",
+            "content",
+            { durationMs: 3600 }
+          );
+          break;
+      }
+    };
+    window.addEventListener(AVATAR_REACT_EVENT, onReact);
+    return () => window.removeEventListener(AVATAR_REACT_EVENT, onReact);
+  }, [showReaction]);
 
   // scrolling away from the open invitation counts as "not now"
   useEffect(() => {
     if (mode !== "full" || !ask) return;
     const y0 = window.scrollY;
     const onScroll = () => {
-      if (!hoverRef.current && Math.abs(window.scrollY - y0) > 160) collapse(false);
+      if (!hoverRef.current && activityRef.current === "stand" && Math.abs(window.scrollY - y0) > 160) collapse(false);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -702,6 +1008,9 @@ export default function AvatarDock({ href }: { href: string }) {
     const av = avRef.current;
     runRef.current++;
     clearIdle();
+    if (reactTimer.current) clearTimeout(reactTimer.current);
+    clearSeatImmediate();
+    dragSpinRef.current.angle = 0;
 
     // the world starts loading right now, underneath everything
     const src = new URL(href);
@@ -828,10 +1137,57 @@ export default function AvatarDock({ href }: { href: string }) {
   }, [armIdle, gesture, prefetch, setAsk]);
 
   const onStage = () => {
+    if (suppressClickRef.current) {
+      suppressClickRef.current = false;
+      return;
+    }
     if (tripRef.current) return;
     if (modeRef.current === "peek") expand();
+    else if (activityRef.current !== "stand") standUp();
     else if (askRef.current) enter();
     else skipToAsk();
+  };
+
+  const onStagePointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
+    if (tripRef.current || e.button !== 0 || modeRef.current === "travel") return;
+    suppressClickRef.current = false;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    dragSpinRef.current.active = true;
+    dragSpinRef.current.pointerId = e.pointerId;
+    dragSpinRef.current.startX = e.clientX;
+    dragSpinRef.current.lastX = e.clientX;
+    dragSpinRef.current.moved = 0;
+  };
+
+  const onStagePointerMove = (e: React.PointerEvent<HTMLButtonElement>) => {
+    const d = dragSpinRef.current;
+    if (!d.active || d.pointerId !== e.pointerId) return;
+    const dx = e.clientX - d.lastX;
+    d.lastX = e.clientX;
+    d.moved += Math.abs(dx);
+    if (d.moved > 6) {
+      suppressClickRef.current = true;
+      if (!dragging) setDragging(true);
+      d.angle += dx * 0.018;
+      clearIdle();
+      lastActivityRef.current = performance.now();
+    }
+  };
+
+  const onStagePointerUp = (e: React.PointerEvent<HTMLButtonElement>) => {
+    const d = dragSpinRef.current;
+    if (!d.active || d.pointerId !== e.pointerId) return;
+    d.active = false;
+    d.pointerId = null;
+    if (dragging) setDragging(false);
+    if (suppressClickRef.current) {
+      setTimeout(() => {
+        suppressClickRef.current = false;
+      }, 80);
+    }
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
   };
 
   const hover = (on: boolean) => {
@@ -884,6 +1240,7 @@ export default function AvatarDock({ href }: { href: string }) {
       <div
         className={s.dock}
         data-mode={mode}
+        data-activity={activity}
         onPointerEnter={() => hover(true)}
         onPointerLeave={() => hover(false)}
       >
@@ -958,17 +1315,64 @@ export default function AvatarDock({ href }: { href: string }) {
           </button>
         )}
 
+        {mode === "full" && (
+          <div className={s.tools} role="toolbar" aria-label="Avatar interactions">
+            <button
+              type="button"
+              className={`${s.tool} ${activity === "code" ? s.toolOn : ""}`}
+              onClick={toggleCode}
+              aria-pressed={activity === "code"}
+              aria-label={activity === "code" ? "Close laptop and stand up" : "Open laptop and code"}
+              title={activity === "code" ? "Close laptop" : "Code on laptop"}
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="m8 9-3 3 3 3M16 9l3 3-3 3M13 7l-2 10" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              className={s.tool}
+              onClick={playCheer}
+              aria-label="Cheer"
+              title="Cheer"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="M12 3 14.5 9.5 21 12 14.5 14.5 12 21 9.5 14.5 3 12 9.5 9.5Z" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              className={s.tool}
+              onClick={cycleOutfit}
+              aria-label={`Change hoodie color (current: ${hoodName})`}
+              title={`Hoodie: ${hoodName} (click to swap)`}
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="M12 2a10 10 0 1 0 10 10 2.5 2.5 0 0 1-2.5 2.5h-1.8a2.2 2.2 0 0 0-1.6 3.7A2.4 2.4 0 0 1 14.3 22H12" />
+                <circle cx="7.5" cy="10.5" r="1" fill="currentColor" stroke="none" />
+                <circle cx="11.5" cy="7.5" r="1" fill="currentColor" stroke="none" />
+                <circle cx="15.5" cy="9.5" r="1" fill="currentColor" stroke="none" />
+              </svg>
+            </button>
+          </div>
+        )}
+
         <button
           ref={stageRef}
           type="button"
           className={s.stage}
+          data-dragging={dragging ? "true" : undefined}
           style={stageStyle}
           onClick={onStage}
+          onPointerDown={onStagePointerDown}
+          onPointerMove={onStagePointerMove}
+          onPointerUp={onStagePointerUp}
+          onPointerCancel={onStagePointerUp}
           onPointerEnter={() => {
-            if (modeRef.current === "full" && !busyRef.current && performance.now() - lastWave.current > 3000)
+            if (modeRef.current === "full" && activityRef.current === "stand" && !busyRef.current && performance.now() - lastWave.current > 3000)
               gesture("wave", "happy");
           }}
-          aria-label={mode === "peek" ? "Open the 3D portfolio invitation" : "Shashank's avatar: explore the 3D portfolio"}
+          aria-label={mode === "peek" ? "Open the 3D portfolio invitation" : "Shashank's avatar: drag to spin or click to explore the 3D portfolio"}
         />
         <span className={s.tag} aria-hidden>
           Walk my story <i>in 3D</i>
