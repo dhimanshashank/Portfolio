@@ -124,16 +124,16 @@ export function SiteHeader() {
             initial={{ clipPath: "inset(0 0 100% 0)" }}
             animate={{ clipPath: "inset(0 0 0% 0)" }}
             exit={{ clipPath: "inset(0 0 100% 0)" }}
-            transition={{ duration: 0.45, ease: [0.32, 0.72, 0, 1] }}
+            transition={{ duration: 0.32, ease: [0.32, 0.72, 0, 1] }}
             className="glass-sheet fixed inset-x-0 bottom-0 top-[var(--nav-h)] z-40 overflow-y-auto md:hidden"
           >
             <nav aria-label="Main" className="container-site flex flex-col pt-4">
               {[{ href: "/", label: "Home" }, ...NAV].map((l, i) => (
                 <motion.div
                   key={l.href}
-                  initial={{ opacity: 0, transform: "translateY(28px)" }}
+                  initial={{ opacity: 0, transform: "translateY(14px)" }}
                   animate={{ opacity: 1, transform: "translateY(0px)" }}
-                  transition={{ duration: 0.55, ease: EASE_OUT, delay: 0.08 + i * 0.05 }}
+                  transition={{ duration: 0.35, ease: EASE_OUT, delay: 0.04 + i * 0.035 }}
                 >
                   <Link
                     href={l.href}
@@ -151,9 +151,9 @@ export function SiteHeader() {
             </nav>
             <motion.div
               className="container-site mt-8 grid gap-3 pb-10"
-              initial={{ opacity: 0, transform: "translateY(20px)" }}
+              initial={{ opacity: 0, transform: "translateY(12px)" }}
               animate={{ opacity: 1, transform: "translateY(0px)" }}
-              transition={{ duration: 0.55, ease: EASE_OUT, delay: 0.35 }}
+              transition={{ duration: 0.35, ease: EASE_OUT, delay: 0.18 }}
             >
               <a
                 href={WORLD_LINK}

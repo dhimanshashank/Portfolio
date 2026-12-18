@@ -8,7 +8,7 @@
  */
 
 import { person } from "./person";
-import { artUrl, assetUrl } from "./assets";
+import { artUrl } from "./assets";
 
 export type Receipt = {
   /** The figure as displayed: "200+", "−70%". */
@@ -42,6 +42,7 @@ export type Project = {
   /** Tech names, shown small, after the plain words. */
   stack: string[];
   live?: string;
+  repo?: string;
   diagram?: { src: string; alt: string; width: number; height: number };
   /**
    * Optional card illustration (2:1, e.g. /art/work-proctoring.webp in
@@ -163,10 +164,11 @@ export const projects: Project[] = [
     period: "2025 – now",
     status: "In production",
     proof: [R.students, R.alertDelay, R.throughput],
-    stack: ["Node.js", "WebRTC (Mediasoup)", "MediaPipe", "PostgreSQL", "Redis", "DynamoDB", "S3", "OpenRouter"],
+    stack: ["Node.js", "WebRTC (Mediasoup)", "MediaPipe", "PostgreSQL", "Redis", "DynamoDB", "S3", "n8n", "OpenRouter"],
     live: "https://proctoring.shashankdhiman.in",
+    repo: "https://github.com/dhimanshashank/Portfolio/tree/main/apps/proctoring",
     diagram: {
-      src: assetUrl("/work/proctoring/architecture-1.png"),
+      src: "/work/proctoring/architecture-1.webp",
       alt: "Proctoring system architecture in production",
       width: 1536,
       height: 1024,
@@ -204,7 +206,7 @@ export const projects: Project[] = [
     proof: [R.chatLatency, R.roundTrips, R.delivery],
     stack: ["Node.js", "Socket.IO", "Redis", "PostgreSQL", "DataLoader"],
     diagram: {
-      src: assetUrl("/work/chat/chatSystemArchitecture.png"),
+      src: "/work/chat/chatSystemArchitecture.webp",
       alt: "Chat system architecture in production",
       width: 2528,
       height: 1684,

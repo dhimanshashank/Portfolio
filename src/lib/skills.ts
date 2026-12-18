@@ -42,7 +42,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   { label: "Backend", items: ["Node.js", "Express.js", "Socket.IO", "REST API Design", "Microservices", "Serverless (AWS Lambda)"] },
   { label: "Databases", items: ["PostgreSQL", "Redis", "ClickHouse", "MongoDB", "DynamoDB"] },
   { label: "Live systems", items: ["WebRTC", "Mediasoup SFU", "Redis Pub/Sub", "MediaPipe", "Event-Driven Architecture"] },
-  { label: "AI and cloud", items: ["OpenRouter API", "LLM API Integration", "AWS (Lambda, SQS, S3, DynamoDB)", "Docker", "CI/CD", "Git"] },
+  { label: "AI and cloud", items: ["OpenRouter API", "LLM API Integration", "Prompt design", "Multi-turn context", "MCP", "AWS (Lambda, SQS, S3, DynamoDB)", "n8n", "Docker", "CI/CD", "Git"] },
   { label: "Languages", items: ["TypeScript", "JavaScript (ES6+)", "Java", "Python", "SQL"] },
-  { label: "Frontend", items: ["React.js", "Next.js", "Redux Toolkit", "Tailwind CSS"] },
+  { label: "Frontend", items: ["React.js", "Next.js", "TanStack Query", "Redux Toolkit", "Tailwind CSS"] },
 ];

@@ -212,10 +212,14 @@ function buildVisemes(text){
 }
 
 // Where the heavy 3D files come from: this site's own public/ folder, or the assets domain once
-// NEXT_PUBLIC_ASSET_URL is set (the site builds /world/assets.js from it). ?assets=local forces this site's copies.
+// NEXT_PUBLIC_ASSET_URL is set (the site builds /world/assets.js from it).
+// Localhost defaults to local public/ files (the assets CDN's CORS policy only allows the production origin);
+// pass ?assets=remote to test against the CDN, or ?assets=local anywhere to force local files.
 let root = new URL('../', HERE).href;
 try {
-  if (new URLSearchParams(location.search).get('assets') !== 'local'){
+  const assetMode = new URLSearchParams(location.search).get('assets');
+  const isLocal = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  if (assetMode !== 'local' && (!isLocal || assetMode === 'remote')){
     const {ASSET_BASE} = await import(new URL('../world/assets.js', HERE).href);
     if (ASSET_BASE) root = ASSET_BASE;
   }

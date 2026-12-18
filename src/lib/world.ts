@@ -56,8 +56,8 @@ export const WORLD_PRELOAD = {
   heavy: [assetUrl("world/models/world.glb?v=12")],
 };
 
-/** The island painting the dock's trip walks into (optional: a painted sky until it loads). */
-export const WORLD_COVER = { wide: assetUrl("world/cover.webp?v=1"), narrow: assetUrl("world/cover-m.webp?v=1") };
+/** Optional island painting for the dock's trip (empty = CSS sky-and-sea fallback, avoiding 404s). */
+export const WORLD_COVER = { wide: "", narrow: "" };
 
 /**
  * Where the avatar sits for the hand-off. The world's cover uses the exact

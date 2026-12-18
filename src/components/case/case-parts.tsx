@@ -52,13 +52,18 @@ export function CaseHeader({ project, kicker }: { project: Project; kicker?: str
         </div>
         <div>
           <dt className="text-[13px] text-ink-4">{p.live ? "Try it" : "Status"}</dt>
-          <dd className="mt-0.5">
+          <dd className="mt-0.5 flex flex-wrap items-center gap-x-4 gap-y-1">
             {p.live ? (
               <a href={p.live} target="_blank" rel="noopener noreferrer" className="font-medium text-accent underline underline-offset-4">
                 Live demo ↗
               </a>
             ) : (
               p.status
+            )}
+            {p.repo && (
+              <a href={p.repo} target="_blank" rel="noopener noreferrer" className="text-ink-2 underline decoration-line-strong underline-offset-4 hover:text-ink hover:decoration-ink">
+                Demo code ↗
+              </a>
             )}
           </dd>
         </div>

@@ -155,9 +155,9 @@ export function ResumeViewer({ src, title }: { src: string; title: string }) {
             Array.from({ length: Math.max(pages, 1) }, (_, i) => (
               <motion.div
                 key={i}
-                initial={reduce ? false : { opacity: 0, transform: "translateY(28px) rotate(-1.2deg)" }}
-                animate={state === "ready" ? { opacity: 1, transform: "translateY(0px) rotate(0deg)" } : undefined}
-                transition={{ duration: 0.8, ease: EASE_OUT, delay: 0.05 + i * 0.1 }}
+                initial={reduce ? false : { opacity: 0.85, transform: "translateY(12px)" }}
+                animate={{ opacity: 1, transform: "translateY(0px)" }}
+                transition={{ duration: 0.45, ease: EASE_OUT, delay: i * 0.06 }}
                 className="mx-auto mb-6"
                 style={{ width: zoom > 1 ? "max-content" : undefined }}
               >
@@ -165,6 +165,16 @@ export function ResumeViewer({ src, title }: { src: string; title: string }) {
                   data-page={i + 1}
                   className={cn("resume-sheet relative mx-auto aspect-[210/297] w-full overflow-hidden rounded-[6px] bg-white", state === "loading" && "resume-skeleton")}
                 >
+                  {state === "loading" && (
+                    <div
+                      role="status"
+                      className="pointer-events-none absolute inset-0 z-10 grid place-items-center"
+                    >
+                      <span className="rounded-full border border-line bg-paper/95 px-4 py-2 font-mono text-[12px] text-ink-3 shadow-sm">
+                        Rendering resume…
+                      </span>
+                    </div>
+                  )}
                   <canvas className="block" aria-label={`${title}, page ${i + 1}`} role="img" />
                   <div data-text className="textLayer" />
                 </div>

@@ -40,9 +40,10 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# AI asset-generation masters (heavy .mp4/.png sources; shipped assets
-# live in /public — these are archives only, ~100MB)
+# AI asset-generation masters & local 3D/avatar prototypes (heavy .mp4/.png/.glb/.fbx sources;
+# shipped assets live in /public — these are local archives only)
 /design/avatar
+/prototypes
 
 # local agent logs
 .codex-dev.log

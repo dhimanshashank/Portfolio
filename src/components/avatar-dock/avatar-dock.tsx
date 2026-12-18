@@ -22,7 +22,7 @@ import s from "./avatar-dock.module.css";
  * him standing at the gate. Back (or the world's "Classic site") closes it.
  */
 
-type Mode = "hidden" | "peek" | "full" | "travel" | "away";
+type Mode = "hidden" | "dismissed" | "peek" | "full" | "travel" | "away";
 /** `*bold*` and `_accent_` are the only markup. */
 type Line = { text: string; clip?: AvatarClip; expr: AvatarExpr; hold?: number; ask?: boolean };
 type Pt = [number, number];
@@ -32,7 +32,7 @@ const FIRST: Line[] = [
   { text: "Hi, I’m *Shashank.*", clip: "wave", expr: "happy", hold: 2.3 },
   { text: "You’re reading the short version.", expr: "content", hold: 2.5 },
   {
-    text: "The long one is a tiny world you can walk: two islands, fourteen stops and one very hot furnace.",
+    text: "The long one is a tiny world you can walk: two islands, sixteen stops and one very hot furnace.",
     expr: "thinking",
     hold: 4.6,
   },
@@ -72,11 +72,25 @@ const FRAMES: Record<"full" | "peek" | "travel", Frame> = {
   travel: { ...STAGE_CAMERA, rotY: 2.7 },
 };
 
+const SESSION_HIDDEN_KEY = "avatar-dock:hidden";
+const isSessionHidden = () => {
+  try {
+    return sessionStorage.getItem(SESSION_HIDDEN_KEY) === "1";
+  } catch {
+    return false;
+  }
+};
+const setSessionHidden = () => {
+  try {
+    sessionStorage.setItem(SESSION_HIDDEN_KEY, "1");
+  } catch {}
+};
+
 const TRIP_ART = {
-  wash: "/avatar/trip/wash.png?v=1",
-  bank: "/avatar/trip/cloud-bank.png?v=1",
-  puff: "/avatar/trip/cloud-puff.png?v=1",
-  wisp: "/avatar/trip/cloud-wisp.png?v=1",
+  wash: "/avatar/trip/wash.webp?v=2",
+  bank: "/avatar/trip/cloud-bank.webp?v=2",
+  puff: "/avatar/trip/cloud-puff.webp?v=2",
+  wisp: "/avatar/trip/cloud-wisp.webp?v=2",
 };
 
 /** Where he starts walking from: front and centre, feet near the bottom. */
@@ -153,6 +167,7 @@ export default function AvatarDock({ href }: { href: string }) {
     let live = true;
     if (!href) return;
     for (const [url, prop] of [[WORLD_COVER.wide, "--art"], [WORLD_COVER.narrow, "--art-m"]] as const) {
+      if (!url) continue;
       const img = new Image();
       img.onload = () => live && setArt((a) => ({ ...a, [prop]: `url(${url})` }));
       img.src = url;
@@ -228,6 +243,16 @@ export default function AvatarDock({ href }: { href: string }) {
     if (idleTimer.current) clearTimeout(idleTimer.current);
     idleTimer.current = null;
   };
+
+  const dismiss = useCallback(() => {
+    runRef.current++;
+    if (idleTimer.current) clearTimeout(idleTimer.current);
+    setSayOn(false);
+    setAsk(false);
+    setMode("dismissed");
+    writeStore({ ...readStore(), dismissed: Date.now() });
+    setSessionHidden();
+  }, [setAsk, setMode]);
 
   const collapse = useCallback(
     (remember: boolean) => {
@@ -323,7 +348,11 @@ export default function AvatarDock({ href }: { href: string }) {
       rim.position.set(-2, 2.2, -1.5);
       scene.add(rim);
 
-      const av = await loadAvatar({ url: AVATAR_ASSETS.model, maskUrl: AVATAR_ASSETS.mask });
+      const isLocal = /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname);
+      const av = await loadAvatar({
+        url: isLocal ? "/avatar/avatar.glb?v=1" : AVATAR_ASSETS.model,
+        maskUrl: isLocal ? "/avatar/clothmask.png?v=1" : AVATAR_ASSETS.mask,
+      });
       if (disposed) return;
       av.autoProps = false;
       av.play("idle", 0);
@@ -369,7 +398,7 @@ export default function AvatarDock({ href }: { href: string }) {
       let acc = 0;
       const loop = (now: number) => {
         raf = requestAnimationFrame(loop);
-        if (document.hidden || modeRef.current === "away") {
+        if (document.hidden || modeRef.current === "away" || modeRef.current === "dismissed") {
           last = now;
           return;
         }
@@ -395,6 +424,10 @@ export default function AvatarDock({ href }: { href: string }) {
       raf = requestAnimationFrame(loop);
 
       // ── entrance: he peeks up first, takes a look, then rises ──
+      if (isSessionHidden()) {
+        setMode("dismissed");
+        return;
+      }
       const store = readStore();
       writeStore({ ...store, seen: (store.seen ?? 0) + 1 });
       await sleep(reducedRef.current ? 0 : 500);
@@ -658,11 +691,23 @@ export default function AvatarDock({ href }: { href: string }) {
     if (alive()) setClouds("off");
   };
 
+  const skipToAsk = useCallback(() => {
+    runRef.current++;
+    setTyping(false);
+    setLine(ASK);
+    setLineKey((k) => k + 1);
+    setSayOn(true);
+    setAsk(true);
+    gesture(ASK.clip, ASK.expr);
+    prefetch("light");
+    armIdle();
+  }, [armIdle, gesture, prefetch, setAsk]);
+
   const onStage = () => {
     if (tripRef.current) return;
     if (modeRef.current === "peek") expand();
     else if (askRef.current) enter();
-    else if (!busyRef.current) gesture("wave", "happy");
+    else skipToAsk();
   };
 
   const hover = (on: boolean) => {
@@ -764,15 +809,30 @@ export default function AvatarDock({ href }: { href: string }) {
                 </>
               )}
             </div>
-            {!typing && (
-              <button type="button" className={s.close} onClick={() => collapse(true)} aria-label="Hide">
-                <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden>
-                  <path d="M2 2l6 6M8 2l-6 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-                </svg>
-              </button>
-            )}
+            <button type="button" className={s.close} onClick={dismiss} aria-label="Hide 3D avatar">
+              <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden>
+                <path d="M2 2l6 6M8 2l-6 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+              </svg>
+            </button>
           </div>
         </div>
+
+        {mode === "peek" && (
+          <button
+            type="button"
+            className={s.peekClose}
+            onClick={(e) => {
+              e.stopPropagation();
+              dismiss();
+            }}
+            aria-label="Dismiss 3D avatar"
+            title="Hide avatar"
+          >
+            <svg width="9" height="9" viewBox="0 0 10 10" aria-hidden>
+              <path d="M2 2l6 6M8 2l-6 6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+            </svg>
+          </button>
+        )}
 
         <button
           ref={stageRef}

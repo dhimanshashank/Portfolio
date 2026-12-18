@@ -13,9 +13,9 @@
   /* a smooth, barely-overshooting spring, Apple-style */
   --spring: linear(0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017 20.7%, 1.043 24.3%, 1.035 28.8%, 1.007 36.5%, 0.996 45.4%, 1.001 66.7%, 1);
   --soft: cubic-bezier(0.22, 1, 0.36, 1);
-  --w: 260px;
-  --h: 325px;
-  --peek: 190px; /* how much of him shows when peeking: head to mid-chest */
+  --w: 204px;
+  --h: 255px;
+  --peek: 118px; /* compact head-and-collar peek so it stays clear of diagrams and footer */
   /* his voice: frosted paper with ink text and the site's orange, so it
      belongs to the page but floats above it */
   --voice-bg: rgba(255, 253, 248, 0.86);
@@ -80,7 +80,33 @@
   transition: transform 1.15s var(--soft);
 }
 .dock[data-mode="hidden"] .stage { transition: none; }
+.dock[data-mode="dismissed"] { display: none; }
 .dock[data-mode="away"] { visibility: hidden; }
+
+.peekClose {
+  position: absolute;
+  right: 14px;
+  bottom: calc(var(--peek) - 10px);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--voice-bg);
+  box-shadow: var(--voice-edge), 0 4px 12px -4px rgba(14, 14, 14, 0.3);
+  color: var(--voice-dim);
+  opacity: 0;
+  pointer-events: auto;
+  cursor: url("/cursor/pencil-hover.png") 2 2, pointer;
+  transition: opacity 0.2s, background 0.2s, color 0.2s, transform 0.2s;
+}
+.dock[data-mode="peek"]:hover .peekClose,
+.dock[data-mode="peek"]:focus-within .peekClose { opacity: 1; }
+.peekClose:hover { background: #fffdf8; color: var(--voice-ink); transform: scale(1.06); }
+.peekClose:focus-visible { opacity: 1; outline: 2px solid var(--signal); outline-offset: 2px; }
 
 /* ── peek label: a frosted capsule that slides out on hover ────────── */
 .tag {
@@ -94,7 +120,7 @@
   border-radius: 999px;
   background: var(--voice-bg);
   box-shadow: var(--voice-edge), 0 8px 24px -8px rgba(14, 14, 14, 0.35);
-  font-family: var(--font-inter), system-ui, sans-serif;
+  font-family: var(--font-figtree), system-ui, sans-serif;
   font-size: 12.5px;
   font-weight: 600;
   letter-spacing: -0.005em;
@@ -177,7 +203,7 @@
   align-items: center;
   gap: 6px;
   margin: 0 22px 4px 0;
-  font-family: var(--font-inter), system-ui, sans-serif;
+  font-family: var(--font-figtree), system-ui, sans-serif;
   font-size: 12px;
   letter-spacing: -0.005em;
   color: var(--voice-dim);
@@ -206,7 +232,7 @@
 
 .msg {
   margin: 0;
-  font-family: var(--font-inter), system-ui, sans-serif;
+  font-family: var(--font-figtree), system-ui, sans-serif;
   font-size: 17px;
   font-weight: 500;
   line-height: 1.38;
@@ -252,7 +278,7 @@
   gap: 10px;
   height: 38px;
   border-radius: 999px;
-  font-family: var(--font-inter), system-ui, sans-serif;
+  font-family: var(--font-figtree), system-ui, sans-serif;
   font-size: 14px;
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -354,7 +380,7 @@
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
   font-size: 11px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -443,7 +469,7 @@
   justify-items: center;
   gap: 12px;
   transform: translate(-50%, 8px);
-  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
   font-size: 11px;
   letter-spacing: 0.22em;
   text-transform: uppercase;

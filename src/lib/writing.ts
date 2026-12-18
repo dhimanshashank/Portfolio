@@ -53,6 +53,32 @@ export const incidents: Incident[] = [
       "One S3 multipart upload per session, completed by CompleteMultipartUpload on submit. Until then the parts produce a 404 on GET, with no server-side recovery hook. Replaced with independent 30-second PutObject segments and a BullMQ job that merges them 10 minutes after quiz end.",
     tags: ["AWS S3", "MediaRecorder", "BullMQ", "Node.js"],
   },
+  {
+    id: "chat-n-plus-one-hotpath",
+    date: "Nov 2025",
+    title: "Opening chat fired twenty database queries for one screen.",
+    what: "As more cohorts moved into the platform's chat, loading the conversation list, unread badges and online dots noticeably slowed down.",
+    why: "Two issues stacked up on the hottest endpoints: every online-status heartbeat and unread count hit PostgreSQL directly, and loading twenty conversations triggered separate queries for each sender and attachment.",
+    fix: "Moved online presence into a Redis sorted set (timestamp as score) and cached hot conversation lists in Redis, then batched sender and attachment lookups per tick with DataLoader. Server reply times dropped 70%, database load fell about 40%, and history round-trips dropped 60%.",
+    evidence:
+      "GET /api/chat/conversations (20 threads)\n  before : 21 SQL queries · presence + unread from PostgreSQL\n  after  : 3 batched queries via DataLoader · presence via Redis ZRANGEBYSCORE\n  impact : −70% API latency · ~−40% DB load · −60% round-trips",
+    technical:
+      "Heartbeats write ZADD presence:online <ts> <userId>; online lookups run a single ZRANGEBYSCORE without touching Postgres. Per-request DataLoader instances coalesce N+1 sender/attachment fetches, paired with keyset pagination on (conversation_id, created_at DESC, id DESC).",
+    tags: ["Redis", "PostgreSQL", "DataLoader", "Socket.IO", "Node.js"],
+  },
+  {
+    id: "dashboard-redraw-storm",
+    date: "Sep 2025",
+    title: "One student's alert redrew all 200 tiles on the reviewer's screen.",
+    what: "During a large live exam, the reviewer's monitoring grid lagged badly. Suspicion flags took almost a second to show up even after the backend was fast.",
+    why: "All 200 live student scores lived inside one shared React state map. With scores arriving dozens of times per second, every single update re-rendered the entire 200-tile grid.",
+    fix: "Moved live scores into an external store outside React state and subscribed each tile only to its own student ID via useSyncExternalStore. Redraws per update dropped from 200 tiles to 1, and flag-to-screen latency fell from 820ms to 110ms.",
+    evidence:
+      "Reviewer grid under 200 concurrent students (~80 score events/sec)\n  before : 200 tile redraws / event · 820ms flag-to-screen\n  after  : 1 tile redraw / event    · 110ms flag-to-screen",
+    technical:
+      "Replaced top-level React state updates with a plain Map-backed external store emitting per-studentId listeners consumed through useSyncExternalStore. Grid parent never re-renders on high-frequency Socket.IO ticks.",
+    tags: ["React", "useSyncExternalStore", "Socket.IO", "Performance"],
+  },
 ];
 
 /** Write-ups that are planned, shown honestly as "coming". */

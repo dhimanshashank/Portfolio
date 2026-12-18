@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { projects, moreWork } from "@/lib/work-data";
+import { person } from "@/lib/person";
+import { lenses } from "@/lib/lenses";
 import { SectionHead, Chip } from "@/components/sections/bits";
 import { WorkCard } from "@/components/sections/work-card";
 import { ProofNumber } from "@/components/receipt/receipt";
@@ -33,7 +36,33 @@ export default function WorkPage() {
             <Image src={artUrl("/art/gyroscope.webp")} alt="" fill sizes="320px" quality={90} className="object-contain mix-blend-multiply" priority />
           </div>
         </div>
-        <div className="mt-12 grid gap-5 md:grid-cols-2">
+        <div className="mt-8 flex flex-wrap items-center gap-2 border-y border-line py-4">
+          <span className="mr-1 font-mono text-[11.5px] uppercase tracking-[0.08em] text-ink-4">
+            View by team
+          </span>
+          <span className="inline-flex min-h-9 items-center rounded-full bg-ink px-3.5 text-[13.5px] font-medium text-paper">
+            All work
+          </span>
+          {lenses.map((l) => (
+            <Link
+              key={l.area}
+              href={`/for/${l.area}`}
+              className="inline-flex min-h-9 items-center rounded-full border border-line-strong bg-card/60 px-3.5 text-[13.5px] text-ink-2 transition-colors hover:border-ink hover:text-ink"
+            >
+              {l.label}
+            </Link>
+          ))}
+          <a
+            href={person.github.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ml-auto inline-flex min-h-9 items-center gap-1.5 text-[13.5px] font-medium text-ink-2 underline decoration-line-strong underline-offset-4 transition-colors hover:text-ink hover:decoration-ink"
+          >
+            GitHub ({person.github.handle}) ↗
+          </a>
+        </div>
+
+        <div className="mt-10 grid gap-5 md:grid-cols-2">
           {projects.map((p, i) => (
             <WorkCard key={p.id} project={p} index={i} />
           ))}

@@ -92,6 +92,7 @@ const NAMES: Record<string, Key> = {
   "mediasoup sfu": "g:hub",
   "multi-turn context": "g:chat",
   dataloader: "g:layers",
+  n8n: "g:loop",
 };
 
 const AWS_GLYPHS = new Set(["lambda", "queue", "bucket", "table", "cloud"]);

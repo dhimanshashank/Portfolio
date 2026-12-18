@@ -26,6 +26,9 @@ export function AvatarDockMount() {
   useEffect(() => {
     const url = worldHref();
     if (!url) return;
+    try {
+      if (sessionStorage.getItem("avatar-dock:hidden") === "1") return;
+    } catch {}
     const net = (navigator as Navigator & { connection?: NetInfo }).connection;
     if (net?.saveData || /(^|-)2g$/.test(net?.effectiveType ?? "")) return;
 

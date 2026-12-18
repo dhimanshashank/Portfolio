@@ -6,10 +6,10 @@ import { cn } from "@/lib/utils";
 
 type From = "up" | "left" | "right" | "scale";
 const HIDDEN: Record<From, string> = {
-  up: "translateY(48px) rotate(1.2deg)",
-  left: "translateX(-40px)",
-  right: "translateX(56px) rotate(-3deg)",
-  scale: "translateY(28px) scale(0.94)",
+  up: "translateY(24px)",
+  left: "translateX(-28px)",
+  right: "translateX(36px) rotate(-2deg)",
+  scale: "translateY(18px) scale(0.97)",
 };
 /**
  * <Reveal>
@@ -34,7 +34,7 @@ export function Reveal({
 }) {
   const scope = useRef<HTMLDivElement>(null);
   const armed = useRef(false);
-  const inView = useInView(scope, { once: true, margin: "0px 0px -12% 0px" });
+  const inView = useInView(scope, { once: true, margin: "0px 0px 60px 0px" });
   const reduce = useReducedMotion();
 
   useLayoutEffect(() => {
@@ -42,7 +42,7 @@ export function Reveal({
     if (!el || reduce) return;
     if (laptopOnly && window.matchMedia("(max-width: 767px)").matches) return;
     const r = el.getBoundingClientRect();
-    if (r.top < window.innerHeight * 0.92) return; // already visible
+    if (r.bottom < 0 || r.top < window.innerHeight * 0.98) return; // already visible or passed
     el.style.opacity = "0";
     el.style.transform = HIDDEN[from];
     armed.current = true;
@@ -57,13 +57,14 @@ export function Reveal({
     // A plain CSS transition back to the element's own styles. Removing the
     // inline values can only ever land on the resting state, so nothing can
     // be left stuck part-way (or at scale 0) whatever the browser does.
-    el.style.transition = `opacity 0.9s var(--ease-out-expo) ${delay}s, transform 0.9s var(--ease-out-expo) ${delay}s`;
+    const d = Math.min(delay, 0.08);
+    el.style.transition = `opacity 0.55s var(--ease-out-expo) ${d}s, transform 0.55s var(--ease-out-expo) ${d}s`;
     void el.offsetWidth;
     el.style.removeProperty("opacity");
     el.style.removeProperty("transform");
     window.setTimeout(
       () => el.style.removeProperty("transition"),
-      (0.9 + delay) * 1000 + 150,
+      (0.55 + d) * 1000 + 150,
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [inView]);

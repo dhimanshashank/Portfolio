@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { projectById } from "@/lib/work-data";
 import { caseStudyGraph } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
-import { CaseHeader, DocSection, ForEngineers, NextCase } from "@/components/case/case-parts";
+import { CaseHeader, DocSection, ForEngineers, CodeBlock, NextCase } from "@/components/case/case-parts";
 import { ModelCallDemo } from "@/components/case/model-call-demo";
 import { InView } from "@/components/sections/in-view";
 import { Motif } from "@/components/sections/motifs";
@@ -65,6 +65,36 @@ export default function AiCase() {
             </div>
           ))}
         </InView>
+        <div className="mt-6 overflow-hidden rounded-[18px] border border-line bg-card">
+          <div className="grid grid-cols-[1.1fr_1.2fr_1.2fr] gap-3 border-b border-line bg-paper-soft px-4 py-2.5 text-[12.5px] text-ink-4 md:px-6">
+            <span>Feature</span>
+            <span>What the model receives</span>
+            <span>Guardrail</span>
+          </div>
+          {[
+            [
+              "Exam summaries",
+              "Structured flag timeline from PostgreSQL (timestamps, types, counts) — never raw video",
+              "Small fixed token window; reviewer can jump straight to the underlying S3 clip",
+            ],
+            [
+              "Session-notes assistant",
+              "Rolling multi-turn conversation history across stateless HTTP requests",
+              "Context trimmed to budget; retries and fallback model handled in the shared gateway",
+            ],
+            [
+              "Chat-based creation",
+              "Staff prompt parsed into typed fields for assignments, class sessions, and job posts",
+              "Validated against platform schema before write — malformed output never hits the DB",
+            ],
+          ].map(([feat, input, guard]) => (
+            <div key={feat} className="grid gap-2 border-b border-line px-4 py-3.5 text-[14px] leading-snug last:border-b-0 md:grid-cols-[1.1fr_1.2fr_1.2fr] md:gap-3 md:px-6">
+              <span className="font-medium text-ink">{feat}</span>
+              <span className="text-ink-2">{input}</span>
+              <span className="text-ink-3">{guard}</span>
+            </div>
+          ))}
+        </div>
       </DocSection>
 
       <DocSection n="02" label="The approach" title="Treat the model like any unreliable service.">
@@ -89,6 +119,20 @@ export default function AiCase() {
               which keeps prompts short, cheap and easier to check.
             </li>
           </ul>
+          <CodeBlock
+            filename="llm-gateway.ts"
+            code={`// One shared gateway for all 3 AI features: routing, retries, and budget caps
+export async function completeWithFallback({ feature, messages, maxTokens }: CallOpts) {
+  await assertBudgetAndRateLimit(feature);
+  return openrouter.chat.completions.create({
+    models: [MODELS.primary[feature], MODELS.fallback[feature]],
+    route: "fallback",
+    max_tokens: maxTokens,
+    messages,
+  });
+}`}
+            note="Features ask for a capability (summary, notes, create-work); model swaps, backoff, and spend guards stay centralized."
+          />
         </ForEngineers>
       </DocSection>
 

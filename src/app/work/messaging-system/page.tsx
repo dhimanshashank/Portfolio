@@ -3,8 +3,9 @@ import { projectById, R } from "@/lib/work-data";
 import { caseStudyGraph } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ProofNumber } from "@/components/receipt/receipt";
-import { CaseHeader, DocSection, BeforeAfter, ForEngineers, NextCase } from "@/components/case/case-parts";
+import { CaseHeader, DocSection, BeforeAfter, ForEngineers, CodeBlock, NextCase } from "@/components/case/case-parts";
 import { RoomsDemo } from "@/components/case/rooms-demo";
+import { PaginationDemo } from "@/components/case/pagination-demo";
 import { ZoomFigure } from "@/components/case/zoom-figure";
 
 export const metadata: Metadata = {
@@ -66,6 +67,16 @@ export default function MessagingCase() {
             &ldquo;who&apos;s online&rdquo; is one range query and stale entries age out by score with no cleanup job.
             Presence reads never touch PostgreSQL.
           </p>
+          <CodeBlock
+            filename="presence.redis.ts"
+            code={`// Heartbeat writes one timestamped score per active user
+await redis.zadd("presence:online", Date.now(), userId);
+
+// Active users in the last 45s — O(log N + M), zero PostgreSQL queries
+const cutoff = Date.now() - 45_000;
+const onlineIds = await redis.zrangebyscore("presence:online", cutoff, "+inf");`}
+            note="Stale members drop out with periodic ZREMRANGEBYSCORE — no per-user TTL keys to scan."
+          />
         </ForEngineers>
       </DocSection>
 
@@ -80,12 +91,24 @@ export default function MessagingCase() {
           attachments. Those are now batched into one trip per kind of data:{" "}
           <ProofNumber receipt={R.roundTrips}>60% fewer round-trips</ProofNumber>.
         </p>
+        <PaginationDemo />
         <ForEngineers>
           <p>
             Keyset pagination instead of <code>OFFSET</code>: remember the last message id, query for what came before
             it, and let the index do the work. DataLoader collapses the N+1 lookups for senders and attachments into one
             batched query per entity type within a tick.
           </p>
+          <CodeBlock
+            filename="messages.repo.sql"
+            code={`-- Index: (conversation_id, created_at DESC, id DESC)
+SELECT id, sender_id, body, created_at
+FROM messages
+WHERE conversation_id = $1
+  AND (created_at, id) < ($2, $3)
+ORDER BY created_at DESC, id DESC
+LIMIT 50;`}
+            note="Constant index seek regardless of scroll depth — and immune to row drift when new messages arrive."
+          />
         </ForEngineers>
       </DocSection>
 

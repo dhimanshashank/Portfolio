@@ -843,6 +843,7 @@ select {
 
 /* Rolling letters on call-to-action labels. */
 .roll {
+  position: relative;
   display: inline-flex;
   overflow: hidden;
   line-height: 1.25;
@@ -951,7 +952,7 @@ select {
    controls. Warm paper tint, strong blur, a light top edge, a soft shadow. */
 :root {
   --glass-tint: rgb(250 247 240 / 0.62);
-  --glass-tint-strong: rgb(248 244 236 / 0.92);
+  --glass-tint-strong: rgb(248 244 236 / 0.97);
   --glass-edge: inset 0 1px 0 rgb(255 255 255 / 0.75), inset 0 0 0 1px rgb(255 255 255 / 0.28);
   --glass-shadow: 0 10px 30px -18px rgb(18 17 16 / 0.35);
   --glass-blur: blur(22px) saturate(1.7);
@@ -982,8 +983,8 @@ select {
 }
 .glass-sheet {
   background: var(--glass-tint-strong);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: blur(28px) saturate(1.4);
+  backdrop-filter: blur(28px) saturate(1.4);
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass, .glass-bar.is-glass, .glass-sheet { background: var(--paper); }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { lenses, lensByArea } from "@/lib/lenses";
 import { projectById } from "@/lib/work-data";
@@ -34,6 +35,28 @@ export default async function LensPage({ params }: PageProps<"/for/[area]">) {
   return (
     <>
       <section className="container-site pt-10 md:pt-16">
+        <div className="mb-8 flex flex-wrap items-center gap-2 border-b border-line pb-4">
+          <Link
+            href="/work"
+            className="inline-flex min-h-9 items-center rounded-full border border-line-strong bg-card/60 px-3.5 text-[13.5px] text-ink-2 transition-colors hover:border-ink hover:text-ink"
+          >
+            ← All work
+          </Link>
+          {lenses.map((item) => (
+            <Link
+              key={item.area}
+              href={`/for/${item.area}`}
+              aria-current={item.area === l.area ? "page" : undefined}
+              className={
+                item.area === l.area
+                  ? "inline-flex min-h-9 items-center rounded-full bg-ink px-3.5 text-[13.5px] font-medium text-paper"
+                  : "inline-flex min-h-9 items-center rounded-full border border-line-strong bg-card/60 px-3.5 text-[13.5px] text-ink-2 transition-colors hover:border-ink hover:text-ink"
+              }
+            >
+              {item.label}
+            </Link>
+          ))}
+        </div>
         <p className="kicker">
           For {l.label.toLowerCase()} teams
         </p>

@@ -23,24 +23,32 @@ export default function ContactPage() {
             <MeArt pose="wave" motion="wave" priority sizes="(max-width: 768px) 112px, 170px" className="-mb-3 w-[112px] shrink-0 md:w-[150px] lg:w-[170px]" />
           </div>
           <p className="mt-5 max-w-[44ch] text-[18px] leading-relaxed text-ink-2">
-            A backend problem, an AI feature you want to talk through, or a team doing interesting work?
-            Write to me and I&apos;ll reply within a day.
+            Hiring for a backend or AI engineering team, scoping a freelance/advisory build, or want to compare notes on a
+            tricky system? Write to me and I&apos;ll reply within a day.
           </p>
 
           <div className="mt-8 grid gap-3">
             <CopyEmail email={person.email} tone="light" />
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-3 gap-2.5">
               <a
                 href={person.linkedin.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-line-strong text-[15px] hover:border-ink"
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-line-strong text-[14.5px] hover:border-ink"
               >
                 LinkedIn ↗
               </a>
               <a
+                href={person.github.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-line-strong text-[14.5px] hover:border-ink"
+              >
+                GitHub ↗
+              </a>
+              <a
                 href={person.resumeUrl}
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-line-strong text-[15px] hover:border-ink"
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-line-strong text-[14.5px] hover:border-ink"
               >
                 Resume ↗
               </a>
@@ -53,8 +61,8 @@ export default function ContactPage() {
               <dd className="mt-1">{person.location}</dd>
             </div>
             <div>
-              <dt className="text-[13px] text-ink-4">Works on</dt>
-              <dd className="mt-1">Backend systems and AI features</dd>
+              <dt className="text-[13px] text-ink-4">Open to</dt>
+              <dd className="mt-1">Backend &amp; AI roles, select freelance &amp; architecture chats</dd>
             </div>
           </dl>
         </div>
