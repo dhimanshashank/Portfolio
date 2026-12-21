@@ -54,7 +54,8 @@ function personNode() {
     email: `mailto:${person.email}`,
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Jalandhar",
+      addressLocality: "Gurugram",
+      addressRegion: "Haryana",
       addressCountry: "IN",
     },
     worksFor: {

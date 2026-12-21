@@ -15,7 +15,7 @@ export const person = {
   company: "Masters' Union",
   headline:
     "I build backend systems that hold up when hundreds of people use them at once, and AI features people actually use.",
-  location: "Jalandhar, India",
+  location: "Gurugram, India",
   locationDetail: "Replies within a day",
   email: "contact@shashankdhiman.in",
   phone: "+91 88476 80989",
