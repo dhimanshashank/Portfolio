@@ -127,14 +127,6 @@ html.handoff #cover .box,html.handoff #cover .plate{opacity:0;animation:fadeIn 1
 #leave .lv-b{display:flex;gap:10px;flex-wrap:wrap}
 #leave .pill{cursor:pointer}
 /* world tags pinned to places in the Exam Hall */
-#wtags{position:fixed;inset:0;pointer-events:none;z-index:3}
-.wtag{position:absolute;left:0;top:0;opacity:0;transition:opacity .4s;padding:6px 12px 7px;border-radius:10px;background:rgba(248,241,227,.9);border:1px solid rgba(90,62,34,.22);box-shadow:0 6px 18px rgba(50,35,20,.18);text-align:center;white-space:nowrap}
-.wtag b{display:block;font:700 12px/1.15 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:#1f6f6a}
-.wtag i{display:block;font:600 10px/1.2 var(--ui);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:#8a6a2a;margin-bottom:2px}
-.wtag.lbl{padding:5px 10px;font:700 12px/1.2 var(--ui);color:#3a2e22;white-space:nowrap}
-.wtag b.hot{color:#b3361c}.wtag b.dim{color:#8a7d6b}
-.wtag span{display:block;font:500 13px/1.3 var(--ui);color:#6a5b48;font-variant-numeric:lining-nums}
-.wtag:after{content:"";position:absolute;left:50%;bottom:-5px;width:8px;height:8px;margin-left:-4px;background:inherit;border-right:1px solid rgba(90,62,34,.22);border-bottom:1px solid rgba(90,62,34,.22);transform:rotate(45deg)}
 /* HUD */
 #plate{position:fixed;left:18px;top:16px;padding:10px 16px 11px 10px;z-index:5;opacity:0;transition:opacity .8s,box-shadow .3s,transform .3s;display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}
 #plate .bk{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:#2b2219;color:#f8f1e3;transition:transform .3s cubic-bezier(.3,.7,.2,1),background .3s}
@@ -331,23 +323,13 @@ body.map #mapbar{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
 #chapter .t{font:800 expanded clamp(38px,5.6vw,68px)/1 var(--hero);margin:6px 0 8px;letter-spacing:-.035em}
 #chapter .d{font:500 15px var(--ui);opacity:.88}
 /* tour bar */
-#follow{position:fixed;left:50%;bottom:18px;width:min(560px,calc(100vw - 24px));transform:translate(-50%,16px);padding:14px 18px 16px;border-radius:16px;background:rgba(248,241,227,.97);border:1px solid rgba(90,62,34,.22);box-shadow:0 14px 40px rgba(40,28,16,.28);z-index:7;opacity:0;pointer-events:none;transition:opacity .35s,transform .35s;overflow:hidden}
-body.follow #follow{opacity:1;transform:translate(-50%,0);pointer-events:auto}
-#follow .fo-top{display:flex;justify-content:space-between;font:700 10.5px var(--ui);letter-spacing:.16em;text-transform:uppercase;color:#a0452c}
-#follow .fo-top span{color:#8a7d6b;letter-spacing:.1em}
-#follow h4{margin:6px 0 4px;font:800 21px/1.2 var(--display);color:#241c15}
-#follow p{margin:0;font:500 15px/1.5 var(--ui);color:#3a2e22}
-#follow .fo-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}
-#foTech{font:500 11px var(--mono);letter-spacing:.06em;color:#1f6f6a;background:rgba(31,111,106,.1);border-radius:999px;padding:5px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#follow .fo-btns{display:flex;gap:6px;flex-shrink:0}
-#follow button{border:0;border-radius:999px;padding:7px 13px;background:#2b2219;color:#f8f1e3;font:600 12.5px var(--ui);cursor:pointer}
-#follow button#foBack,#follow button#foExit{background:rgba(43,34,25,.1);color:#2b2219}
-#follow a.pill{margin-right:6px}
-#foBar{position:absolute;left:0;bottom:0;height:3px;width:0;background:#c9a456}
-body.follow :is(#quest,#emotes,#wp,#prompt,#hint,#bubble,#mood,#joy,#jumpBtn,#chapter,#tourbar,#isles,#top){opacity:0!important;pointer-events:none!important}
-body.follow canvas{pointer-events:none}
-@media (max-width:520px){#follow .fo-foot{flex-wrap:wrap}#follow .fo-btns{margin-left:auto}#follow h4{font-size:18px}#follow p{font-size:14px}}
-.pill.follow{cursor:pointer;margin:0 0 14px}.pill.follow small{font-weight:500;opacity:.7}
+#job{position:fixed;left:50%;bottom:22px;width:min(480px,calc(100vw - 24px));transform:translate(-50%,16px);padding:18px 20px;border-radius:16px;background:rgba(248,241,227,.97);border:1px solid rgba(90,62,34,.22);box-shadow:0 14px 40px rgba(40,28,16,.28);z-index:7;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
+#job.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#job h4{margin:0 0 5px;font:800 21px/1.2 var(--display);color:#241c15}#job p{margin:0;font:500 15px/1.5 var(--ui);color:#3a2e22;text-wrap:pretty}
+#job dl{margin:12px 0 0}#job dl:empty{display:none}#job dl div{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-top:1px solid rgba(90,62,34,.16);font:500 14px var(--ui);color:#5b4c3b}#job dd{margin:0;font-weight:700;color:#241c15;font-variant-numeric:tabular-nums}
+#job .jb{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}#job .jb .pill{cursor:pointer;padding:10px 16px}
+#quest .qh em{font-style:normal}#quest .qh{gap:10px}@media (max-width:560px){body.jobend #quest{opacity:0!important;pointer-events:none}}#qJ{display:none}body.job #qP,body.job #quest .go{display:none}body.job #qJ{display:flex}body.job #emotes,body.job #isles{opacity:0!important;pointer-events:none}
+@media (max-width:560px){#job .jb .pill{flex:1 1 100%;justify-content:center}}
 #tourbar{position:fixed;left:50%;bottom:16px;transform:translate(-50%,20px);display:flex;align-items:center;gap:8px;padding:6px 6px 6px 16px;border-radius:999px;background:rgba(43,34,25,.88);color:#f8f1e3;font:600 13px var(--ui);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:6}
 #tourbar.on{transform:translate(-50%,0);pointer-events:auto}
 #tourbar button{border:0;border-radius:999px;padding:7px 13px;background:rgba(255,255,255,.14);color:#f8f1e3;font:600 12.5px var(--ui)}
@@ -442,7 +424,7 @@ body.follow canvas{pointer-events:none}
       <div class="small">Prefer reading? <a href="https://shashankdhiman.in">Classic site</a> · <a data-cv href="/Shashank_Resume.pdf" target="_blank" rel="noopener">CV</a> · <a href="mailto:contact@shashankdhiman.in">Email</a></div>
     </div>
   </div>
-  <div class="plate"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="20" cy="20" r="15" opacity=".6"/><path d="M20 4l3.5 16L20 36l-3.5-16z" fill="currentColor" fill-opacity=".25"/><path d="M4 20h32" opacity=".5"/><text x="17.4" y="3.6" font-size="5" fill="currentColor" stroke="none" font-family="sans-serif">N</text></svg>The archipelago · 16 places</div>
+  <div class="plate"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="20" cy="20" r="15" opacity=".6"/><path d="M20 4l3.5 16L20 36l-3.5-16z" fill="currentColor" fill-opacity=".25"/><path d="M4 20h32" opacity=".5"/><text x="17.4" y="3.6" font-size="5" fill="currentColor" stroke="none" font-family="sans-serif">N</text></svg>The archipelago · 9 places</div>
 </div>
 
 <div id="stage" aria-hidden="true"><canvas id="stageGl"></canvas></div>
@@ -455,7 +437,7 @@ body.follow canvas{pointer-events:none}
 </div></div>
 <a id="plate" class="paper" href="https://shashankdhiman.in" title="Back to the classic site"><i class="bk"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8H3M7 4L3 8l4 4"/></svg></i><span class="tx"><b>Shashank Dhiman</b><span>Software engineer · backend &amp; AI</span></span><span class="go">Classic site</span></a>
 <div id="top">
-  <button class="pill dark" id="btnTour" aria-label="Take the tour" data-tip="Take the tour" data-sub="Sit back. I walk you through all 16 stops, in order." data-key="T">▶ <span class="lbl">Take the tour</span> <span class="k">T</span></button>
+  <button class="pill dark" id="btnTour" aria-label="Take the tour" data-tip="Take the tour" data-sub="Sit back. I walk you through all 9 stops, in order." data-key="T">▶ <span class="lbl">Take the tour</span> <span class="k">T</span></button>
   <button class="pill" id="btnJournal" aria-label="Open the journal" data-tip="The journal" data-sub="Every island on one page, the unfinished ones too." data-key="J">✎ <span class="lbl">Journal</span> <span class="k">J</span></button>
   <button class="pill" id="btnMap" aria-label="Open the map" data-tip="The map" data-sub="Rise above the islands and see all of them at once. Click one to go there." data-key="M">◎ <span class="lbl">Map</span> <span class="k">M</span></button>
   <a class="pill" href="https://shashankdhiman.in" id="btnHome" aria-label="Back to the classic site" data-tip="Back to the classic site" data-sub="Same story, written down. The islands will wait." data-key="H"><span class="ar">←</span> <span class="lbl">Classic site</span> <span class="k">H</span></a>
@@ -466,15 +448,15 @@ body.follow canvas{pointer-events:none}
 <div id="bubble"><div class="bw"><div class="t" id="bubbleTxt"></div></div><i class="d1"></i><i class="d2"></i></div>
 <div id="mood"><i class="d1"></i><i class="d2"></i><i class="d3"></i><div class="cl" id="moodCl"></div></div>
 <div id="emotes" aria-label="Emotes"></div>
-<button id="quest" class="paper" data-tip="Walk me there" data-sub="Click and I walk to the next stop myself."><div class="qh">Next stop<span id="qN"></span></div><div class="qt"><span class="qa"><svg viewBox="0 0 16 16"><path d="M8 1.5 L13.5 13 L8 10.2 L2.5 13 Z" fill="#fbf3e4"/></svg></span><div><b id="qT"></b><small id="qD"></small></div></div><div class="pips" id="qP"></div><span class="go">Follow the glowing trail, or click to walk there</span></button>
+<button id="quest" class="paper" data-tip="Walk me there" data-sub="Click and I walk to the next stop myself."><div class="qh"><em id="qH">Next stop</em><span id="qN"></span></div><div class="qt"><span class="qa"><svg viewBox="0 0 16 16"><path d="M8 1.5 L13.5 13 L8 10.2 L2.5 13 Z" fill="#fbf3e4"/></svg></span><div><b id="qT"></b><small id="qD"></small></div></div><div class="pips" id="qJ"></div><div class="pips" id="qP"></div><span class="go">Follow the glowing trail, or click to walk there</span></button>
 <div id="tip" role="tooltip" aria-hidden="true"><b></b><small></small><kbd></kbd></div>
 <div id="isles" aria-hidden="true"></div>
 <div id="mapbar"><b>The archipelago</b><span>Click an island to go there</span><button id="mapClose" type="button">Back to walking <span style="opacity:.6">· M</span></button></div>
 <div id="wp"><div class="ar"><svg viewBox="0 0 16 16"><path d="M8 1.5 L13.5 13 L8 10.2 L2.5 13 Z" fill="#fff"/></svg></div><div class="c" id="wpT"></div></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="skWob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></svg>
 <aside id="card"><div class="frame"><button class="x" id="cardX" aria-label="Close">×</button><div id="cardBody"></div></div></aside>
-<div id="follow" aria-live="polite"><div class="fo-top"><b>Follow one exam</b><span id="foStep"></span></div><h4 id="foH"></h4><p id="foP"></p>
-  <div class="fo-foot"><span id="foTech"></span><span class="fo-btns"><button id="foBack" aria-label="Previous step">‹</button><button id="foNext">Next ›</button><button id="foExit">Exit</button></span></div><i id="foBar"></i></div>
+
+<div id="job" role="dialog" aria-live="polite"><h4 id="jobH"></h4><p id="jobP"></p><dl id="jobN"></dl><div class="jb" id="jobB"></div></div>
 <div id="tourbar"><span id="tourTxt">Tour</span><button id="tourNext">Next ›</button><button id="tourExit">Exit</button></div>
 <div id="fade"></div>
 <div id="bars"></div>
@@ -495,7 +477,7 @@ import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
 import {loadAvatar, AVATAR_FILES, ASSET_ROOT} from '../avatar/avatar.js';
 const A = p => ASSET_ROOT + p;   // heavy files: this site's public/ or the assets domain (see avatar.js)
 
-const V = 12;   // bump after rebuilding the kit (then run scripts/optimize-world.mjs)
+const V = 14;   // bump after rebuilding the kit (then run scripts/optimize-world.mjs)
 const $ = id => document.getElementById(id);
 const COARSE = matchMedia('(pointer:coarse)').matches;
 const canvas = $('gl');
@@ -828,7 +810,6 @@ function bakeSigns(quatOf){
   for (const n of Object.keys(info.text)) if (/^Sign_.*_[fb]$/.test(n)){ const r = signRight(n, quatOf(n)); if (r !== null) bakeRoadSign(n, r); }
   const PT = {t:'EXAM HALL', font:'800 168px Archivo', sp:'26px', max:0.62};
   textPlane('Pavilion_Sign', {w:1792, h:308, bg:creamBg('#efe1c3'), finish:'ink', lines:[{...PT, y:0.56}, {flank:PT, y:0.56, len:0.07}]});
-  textPlane('Sign_Proctors', {w:1024, h:246, bg:creamBg('#efe1c3'), finish:'ink', lines:[{t:'PROCTORS', font:'800 120px Archivo', y:0.56, sp:'14px', max:0.8}]});
   textPlane('Sign_Future', {w:1024, h:320, bg:creamBg('#e8d9bb'), finish:'ink', lines:[{t:'More districts', font:'800 104px Archivo', y:0.37, sp:'5px', max:0.84}, {t:'are being built', font:'700 80px Figtree', y:0.72, max:0.8}]});
   textPlane('Award_Plaque', {w:1024, h:1152, bg:brassBg, finish:'enamel', inner:'#b8913f', wear:0.02, metal:0.8, rough:0.34, lines:[
     {border:12, inset:30}, {border:4, inset:56},
@@ -837,8 +818,18 @@ function bakeSigns(quatOf){
     {t:'Certificate of Appreciation', font:'700 62px Figtree', y:0.53, max:0.8},
     {t:"MASTERS' UNION", font:'700 70px Archivo', y:0.66, sp:'6px', max:0.74}, {t:'& TETR', font:'700 64px Archivo', y:0.74, sp:'6px', max:0.5},
     {t:'AUGUST 2026', font:'800 84px Archivo', y:0.87, sp:'8px', max:0.66}]});
-  for (const [n, t] of [['Lever_PlateA', 'OLD'], ['Lever_PlateB', 'NEW']])
-    textPlane(n, {w:384, h:172, bg:brassBg, finish:'enamel', metal:0.8, rough:0.36, lines:[{border:6, inset:12}, {t, font:'800 96px Archivo', y:0.56, sp:'10px', max:0.7}]}, {flipU:true});
+  textPlane('Post_Sign', {w:2048, h:272, finish:'gilt', wear:0.06, glow:0.22, lines:[{t:'CHAT POST OFFICE', font:'800 150px Archivo', y:0.56, sp:'18px', max:0.86}]});
+  textPlane('Archive_Sign', {w:1536, h:304, finish:'gilt', wear:0.06, glow:0.22, lines:[{t:'DATABASE', font:'800 180px Archivo', y:0.56, sp:'24px', max:0.8}]});
+  textPlane('Server_Sign', {w:1536, h:328, finish:'gilt', wear:0.06, glow:0.24, lines:[{t:'SERVER', font:'800 210px Archivo', y:0.56, sp:'34px', max:0.84}]});
+  textPlane('Ai_Sign', {w:2048, h:332, finish:'gilt', wear:0.06, glow:0.22, lines:[{t:'THE AI DESK', font:'800 200px Archivo', y:0.56, sp:'22px', max:0.88}]});
+  textPlane('Ai_Title1', {w:1536, h:174, finish:'gilt', wear:0.06, glow:0.22, lines:[{t:'EXAM SUMMARY', font:'800 112px Archivo', y:0.56, sp:'14px', max:0.88}]});
+  textPlane('Ai_Title2', {w:1536, h:174, finish:'gilt', wear:0.06, glow:0.22, lines:[{t:'CLASS NOTES', font:'800 112px Archivo', y:0.56, sp:'14px', max:0.88}]});
+  textPlane('Ai_Title3', {w:1536, h:174, finish:'gilt', wear:0.06, glow:0.22, lines:[{t:'MAKE AN ASSIGNMENT', font:'800 112px Archivo', y:0.56, sp:'10px', max:0.88}]});
+  textPlane('Main_Sign', {w:1024, h:152, finish:'gilt', wear:0.06, glow:0.22, lines:[{t:'MAIN MODEL', font:'800 104px Archivo', y:0.56, sp:'10px', max:0.88}]});
+  textPlane('Backup_Sign', {w:1024, h:152, finish:'gilt', wear:0.06, glow:0.22, lines:[{t:'BACKUP MODEL', font:'800 104px Archivo', y:0.56, sp:'8px', max:0.88}]});
+  textPlane('Gateway_Sign', {w:512, h:98, finish:'gilt', wear:0.06, glow:0.22, lines:[{t:'GATEWAY', font:'800 74px Archivo', y:0.56, sp:'8px', max:0.88}]});
+  textPlane('Wall_Sign', {w:2048, h:222, finish:'gilt', wear:0.06, glow:0.22, lines:[{t:'PROCTOR’S SCREEN', font:'800 128px Archivo', y:0.56, sp:'20px', max:0.86}]});
+  textPlane('Checker_Sign', {w:1024, h:218, bg:creamBg('#efe1c3'), finish:'ink', lines:[{t:'CHECKER', font:'800 150px Archivo', y:0.57, sp:'18px', max:0.88}]});
 }
 // ------------------------------------------------------------ load
 const RT_FR = [0.03, 0.09, 0.15, 0.21, 0.335, 0.47, 0.53, 0.59, 0.65, 0.71, 0.77, 0.83, 0.89, 0.97];
@@ -859,16 +850,21 @@ if (COVER_ART){ const art = new Image(); art.onload = () => { $('cover').style.s
   art.src = COVER_ART.wide;
   const artM = new Image(); artM.onload = () => $('cover').style.setProperty('--art-m', `url(${artM.src})`); artM.src = COVER_ART.narrow; }
 await Promise.all(['800 120px Archivo', '700 120px Archivo', '900 120px Archivo', '600 80px Figtree', '500 40px Figtree', '700 40px Figtree'].map(f => document.fonts.load(f))).catch(() => {});
-const ASSETS = ['tree_green', 'tree_orange', 'tree_yellow', 'bush', 'rocks', 'lamp_post', 'notice_board', 'bench', 'owl_scribe', 'desk_eye', 'vault', 'lecture_block', 'crate', 'signpost'];
-const URLS = {info:A(`world/models/world.json?v=${V}`), world:A(`world/models/world.glb?v=${V}`), props:ASSETS.map(n => A(`world/models/props/${n}.glb?v=${V}`))};
+const ASSETS = ['tree_green', 'tree_orange', 'tree_yellow', 'bush', 'rocks', 'lamp_post', 'notice_board', 'bench', 'lecture_block', 'crate', 'signpost'];
+const URLS = {info:A(`world/models/world.json?v=${V}`), world:A(`world/models/world.glb?v=${V}`), props:ASSETS.map(n => A(`world/models/props/${n}.glb?v=${V}`)),
+  places:Object.fromEntries(['post', 'hall', 'ai'].map(n => [n, [A(`world/models/${n}.json?v=${V}`), A(`world/models/${n}.glb?v=${V}`)]]))};   // Masters' Union: the post office, the exam room, the AI Desk
+// a file missing from the assets domain (not uploaded yet) comes from this site's own public/ copy instead
+const getFile = async u => { let res = null; try { res = await fetch(u); } catch {} if (res && res.ok) return res;
+  const own = '../' + u.slice(ASSET_ROOT.length); if (new URL('../', location.href).href !== ASSET_ROOT && u.startsWith(ASSET_ROOT)){ console.warn('not on the assets domain, using this site\'s copy:', own); res = await fetch(own); }
+  if (!res || !res.ok) throw new Error(`${u}: ${res ? res.status : 'unreachable'}`); return res; };
 const PRE = new Map();   // embedded: bytes downloaded ahead of the build
 if (EMBED){
-  const all = [URLS.info, URLS.world, ...URLS.props, AVATAR_FILES.model, AVATAR_FILES.mask];
+  const all = [URLS.info, URLS.world, ...Object.values(URLS.places).flat(), ...URLS.props, AVATAR_FILES.model, AVATAR_FILES.mask];
   const got = new Map(), size = new Map();
   const tick = () => { let L = 0, T = 0; for (const u of all){ const t = size.get(u); if (t){ L += got.get(u) || 0; T += t; } }
     if (size.size === all.length && T) setLoad(0.95 * L / T); };
   await Promise.all(all.map(async u => {
-    const res = await fetch(u); if (!res.ok) throw new Error(`${u}: ${res.status}`);
+    const res = await getFile(u);
     size.set(u, +res.headers.get('content-length') || 1); const rd = res.body.getReader(), parts = []; let n = 0;
     for (;;){ const {done, value} = await rd.read(); if (done) break; parts.push(value); n += value.length; got.set(u, n); tick(); }
     const buf = new Uint8Array(n); let o = 0; for (const p of parts){ buf.set(p, o); o += p.length; }
@@ -885,7 +881,13 @@ if (EMBED){
 const ISL_UNI = {uIsl:{value:info.islands.map(I => new THREE.Vector4(I.cen[0], I.cen[1], I.a, I.b))}, uSeed:{value:info.islands.map(I => I.seed)}};
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);   // the kit is meshopt-packed (scripts/optimize-world.mjs)
 const glb = (u, base, onP) => PRE.has(u) ? loader.parseAsync(PRE.get(u), base) : loader.loadAsync(u, onP);
-const prog = {world:0, props:0, av:0}; const upd = () => setLoad(prog.world * 0.45 + prog.props * 0.35 + prog.av * 0.2);
+const prog = {world:0, props:0, places:0, av:0}; const upd = () => setLoad(prog.world * 0.35 + prog.props * 0.25 + prog.places * 0.2 + prog.av * 0.2);
+const loadPlace = async n => { const [ju, gu] = URLS.places[n];
+  if (PRE.has(gu)){ await STEP('place ' + n); return [JSON.parse(new TextDecoder().decode(PRE.get(ju))), await glb(gu, A('world/models/'))]; }
+  const out = await Promise.all([getFile(ju).then(x => x.json()), getFile(gu).then(x => x.arrayBuffer()).then(b => loader.parseAsync(b, A('world/models/')))]);
+  prog.places += 1 / 3; upd(); return out; };
+const PLACES = PRE.size ? null : Promise.all(Object.keys(URLS.places).map(async n => [n, await loadPlace(n)])).then(Object.fromEntries);   // direct visit: alongside everything else
+const getPlace = async n => PLACES ? (await PLACES)[n] : loadPlace(n);
 const [gltf, propG] = PRE.size ? [await glb(URLS.world, A('world/models/')), await (async () => { const out = [];
     for (let i = 0; i < ASSETS.length; i++){ await STEP('prop ' + ASSETS[i]); out.push([ASSETS[i], await glb(URLS.props[i], A('world/models/props/'))]); }
     return out; })()] : await Promise.all([
@@ -893,6 +895,47 @@ const [gltf, propG] = PRE.size ? [await glb(URLS.world, A('world/models/')), awa
   Promise.all(ASSETS.map((n, i) => glb(URLS.props[i], A('world/models/props/')).then(g => { prog.props += 1 / ASSETS.length; upd(); return [n, g]; })))]);
 const world = gltf.scene; scene.add(world);
 const N = n => world.getObjectByName(n);
+// ------------------------------------------------------------ the Chat Post Office, the Database and the ropeway (world-next/kit/build_post.py)
+const [PI, PI_GLB] = await getPlace('post');
+{ world.add(PI_GLB.scene);
+  const gone = [[41.411, -8.546], [43.414, -11.853], [45.254, 11.032], [42.512, 11.996], [43.58, 13.037], [45, 6.4], [44, -6.4], [44.4, 8.8]];
+  const clear = (x, z) => gone.some(q => Math.hypot(q[0] - x, q[1] - z) < 0.05);
+  info.props = info.props.filter(q => !clear(q.x, q.z)); info.obstacles = info.obstacles.filter(o => !o.c || !clear(o.c[0], o.c[1])).concat(PI.obstacles);
+  for (const [x, z] of [[38.2, 7.4], [39.9, -6.9]]){ info.props.push({asset:'lamp_post', x, z, yaw:0, h:3}); info.obstacles.push({c:[x, z, 0.25]}); }
+}
+// ------------------------------------------------------------ the exam room (world-next/kit/build_hall.py) replaces the old furnace, switchyard, tower, vault, owl and lever
+const [XI, XI_GLB] = await getPlace('hall');
+{ world.add(XI_GLB.scene);
+  const old = []; world.traverse(o => { if (/^(Furnace|Pipes_|Switchyard|Signal_|Booth|Sign_Proctors|Tower|Evidence|Ledger_|N8N_|Owl_|Lever_|Board)/.test(o.name)) old.push(o); }); for (const o of old) o.removeFromParent();
+  const at = o => o.c || o.b, dead = o => { const [x, z] = at(o); if (x < 41 || x > 73.9) return false;
+    return Math.abs(x - 56.5) < 5 && Math.abs(z - 1.5) < 5 && o.c?.[2] === 0.45 || o.low || [[52, -9], [65, 1.5], [72.5, 2.4], [66.6, -0.4], [65.6, 3.4], [67.6, 3.4], [71.4, -7], [71.4, -5], [70.4, -7], [70.4, -5], [72.4, -7], [72.4, -5], [67.2, 10.2], [63.4, 11.4], [61, 9.4], [47.2, 8.2], [48.9, 8.2], [46.6, -1.6], [41.4, -4.4]].some(q => Math.hypot(q[0] - x, q[1] - z) < 0.06) || z > 7.6 && z < 10 && x > 58 && x < 65.5 && o.c?.[2] === 0.4; };
+  info.obstacles = info.obstacles.filter(o => !dead(o)).concat(XI.obstacles); info.props = info.props.filter(q => !['vault', 'owl_scribe', 'desk_eye'].includes(q.asset));
+  for (const [asset, x, z, yaw, h, r] of [['tree_green', 53.6, -8.0, 0.6, 4.3, 0.45], ['bush', 51.6, -7.3, 1.2, 0.9, 0.5], ['tree_orange', 68.6, -3.4, 2.1, 4.1, 0.45], ['bush', 67.0, -5.0, 0.4, 0.9, 0.5], ['tree_green', 68.8, 5.6, 1.1, 4.5, 0.45], ['bench', 67.2, 2.2, -1.57, 0.9, 0.6], ['tree_yellow', 63.2, 9.9, 0.2, 3.9, 0.45], ['bush', 47.6, 8.4, 2.2, 0.85, 0.5], ['rocks', 65.9, 9.4, 0.7, 0.6, 0.5]]){ info.props.push({asset, x, z, yaw, h}); info.obstacles.push({c:[x, z, r]}); } }
+const inBox = (x, z, b, hw, hd, oz = 0) => { const dx = x - b.x, dz = z - b.z, c = Math.cos(b.yaw), s = Math.sin(b.yaw), lx = dx * c - dz * s, lz = dx * s + dz * c - oz; return Math.max(Math.abs(lx) - hw, Math.abs(lz) - hd); };
+const segD = (x, z, a, b) => { const vx = b[0] - a[0], vz = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * vx + (z - a[1]) * vz) / (vx * vx + vz * vz))); return Math.hypot(x - a[0] - vx * t, z - a[1] - vz * t); };
+{ const m = N('Isle_MU'), p = m.geometry.attributes.position, c = m.geometry.attributes.color, sm = (a, b, v) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const walk = [[[41.9, 5.2], PI.counter], [[42.6, -2.2], [42.95, -7.6]], [PI.counter, PI.table.stand], [PI.table.stand, PI.lever]];
+  for (let i = 0; i < p.count; i++){ const x = p.getX(i), z = p.getZ(i); if (x < 36 || x > 50 || Math.abs(z) > 16) continue;
+    const d = Math.min(inBox(x, z, PI.post, 3.1, 2.4, 0.4), Math.hypot(x - PI.archive.x, z - PI.archive.z) - 2.9, Math.hypot(x - PI.ropeA[0], z - PI.ropeA[1]) - 1.6, Math.hypot(x - PI.ropeB[0], z - PI.ropeB[1]) - 1.6, Math.hypot(x - PI.table.c[0], z - PI.table.c[1]) - 1.8);
+    const k = 1 - sm(0, 1.5, d); if (k > 0 && p.getY(i) > 0.3) p.setY(i, p.getY(i) + (0.585 - p.getY(i)) * k);
+    if (c){ const w = Math.min(...walk.map(([a, b]) => segD(x, z, a, b))); c.setX(i, Math.max(c.getX(i), 0.95 * (1 - sm(0.55, 1.15, w)))); const f = Math.min(Math.hypot(x - PI.archive.x, z - PI.archive.z) - 3.1, inBox(x, z, PI.post, 3.2, 2.35, 0.4)); c.setY(i, Math.max(c.getY(i), 1 - sm(0, 0.4, f))); } }
+  p.needsUpdate = true; if (c) c.needsUpdate = true; m.geometry.computeVertexNormals(); }
+
+// ------------------------------------------------------------ the AI Desk (world-next/kit/build_ai.py): three screens, two model machines, one gateway
+const [AI, AI_GLB] = await getPlace('ai');
+{ world.add(AI_GLB.scene);
+  const c = Math.cos(AI.yaw), s = Math.sin(AI.yaw); AI.standSide = [AI.at[0] - 1.05 * c + 3.1 * s, AI.at[1] + 1.05 * s + 3.1 * c];   // beside the stand, so he doesn't hide the gateway as he sets it down
+  const loc = (x, z) => { const dx = x - AI.at[0], dz = AI.at[1] - z; return [dx * c + dz * s, -dx * s + dz * c]; };   // the desk's own frame, front = -y
+  const out = (x, z, pad = 0) => { const [lx, ly] = loc(x, z); return Math.max(Math.abs(lx) - 6.7 - pad, Math.abs(ly + 1.9) - 3.9 - pad); };
+  const clear = (x, z, r) => out(x, z, r) < 0 || (([lx, ly]) => Math.abs(lx) < 4.6 && ly < -5 && ly > -11)(loc(x, z));   // and an open view of it from the path
+  info.props = info.props.filter(q => q.x < 45.5 || q.z < 9 || !clear(q.x, q.z, 0.7)); info.obstacles = info.obstacles.filter(o => { const [x, z] = o.c || o.b; return x < 45.5 || z < 9 || !clear(x, z, 0.7); }).concat(AI.obstacles);
+  for (const [asset, x, z, yaw, h, r] of [['tree_green', 61.6, 17.4, 0.4, 4.6, 0.45], ['tree_yellow', 57.2, 20.2, 1.6, 4.2, 0.45], ['bush', 60.4, 15.0, 0.9, 0.9, 0.5], ['bush', 56.2, 19.0, 2.4, 0.85, 0.5]]){ info.props.push({asset, x, z, yaw, h}); info.obstacles.push({c:[x, z, r]}); }
+  const m = N('Isle_MU'), p = m.geometry.attributes.position, col = m.geometry.attributes.color, sm = (a, b, v) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const walk = [[[50.6, 8.4], AI.standStand], [AI.standStand, AI.main.leverStand], [AI.standStand, AI.benchStand]];
+  for (let i = 0; i < p.count; i++){ const x = p.getX(i), z = p.getZ(i); if (x < 45 || x > 66 || z < 6 || z > 23) continue; const d = out(x, z), k = 1 - sm(0, 1.6, d); if (k > 0 && p.getY(i) > 0.3) p.setY(i, p.getY(i) + (0.585 - p.getY(i)) * k);
+    if (col){ const w = Math.min(...walk.map(([a, b]) => segD(x, z, a, b))); col.setX(i, Math.max(col.getX(i), 0.95 * (1 - sm(0.55, 1.15, w)))); col.setY(i, Math.max(col.getY(i), 1 - sm(0, 0.4, d))); } }
+  p.needsUpdate = true; if (col) col.needsUpdate = true; m.geometry.computeVertexNormals(); }
+
 
 await STEP('water');
 // ------------------------------------------------------------ water (all islands)
@@ -984,11 +1027,9 @@ await STEP('world materials');
 // ------------------------------------------------------------ world materials
 world.traverse(o => {
   if (!o.isMesh) return;
-  o.castShadow = !/^Isle_|Sign|Course_|Arch_.*_[fb]$|Ledger_Page|Owl_Scroll|Board_Stats|Lever_Plate|Tower_Screens|Award_Plaque/.test(o.name); o.receiveShadow = true;
+  o.castShadow = !/^Isle_|Sign|Course_|Arch_.*_[fb]$|Award_Plaque|^Wall_Screen|^Server_Dial|^Exam_Runner/.test(o.name); o.receiveShadow = true;
   for (const m of Array.isArray(o.material) ? o.material : [o.material]){
     if (m.name === 'Lens'){ m.emissiveIntensity = 1.6; }
-    if (m.name === 'Screen'){ m.emissiveIntensity = 0.9; }
-    if (m.name === 'Fire'){ m.emissiveIntensity = 1.4; }
     if (m.name === 'Lamp'){ m.emissiveIntensity = 1.3; }
     if (m.name === 'Glass'){ m.roughness = 0.12; m.envMapIntensity = 1.4; }
     if (m.name === 'Plaster' || m.name === 'Clay' || m.name === 'Paving') detailMat(m, TX.plaster, 0.9, 0.9, 2.2);
@@ -1058,70 +1099,6 @@ function livePanel(name, w, h, flipU = false){
 const INK = '#2a2118', INK2 = '#6a5b48', TEAL = '#1f6f6a', RUST = '#9c3f22';
 function fitText(g, t, font, max){ g.font = font; g.fontStretch = 'semi-expanded'; let s = parseFloat(font.match(/(\d+)px/)[1]); while (g.measureText(t).width > max && s > 8){ s -= 1; g.font = font.replace(/\d+px/, s + 'px'); g.fontStretch = 'semi-expanded'; } return g.measureText(t).width; }
 function txt(g, t, x, y, font, color, {align = 'center', max = 1e9, sp = '0px'} = {}){ g.letterSpacing = sp; g.textAlign = align; g.textBaseline = 'alphabetic'; g.fillStyle = color; const wd = fitText(g, t, font, max); g.fillText(t, x, y); g.letterSpacing = '0px'; return wd; }
-function diamond(g, x, y, s, color){ g.save(); g.translate(x, y); g.rotate(Math.PI / 4); g.fillStyle = color; g.fillRect(-s / 2, -s / 2, s, s); g.restore(); }
-function flankRules(g, cx, y, tw, len, color){ g.fillStyle = color; for (const s of [-1, 1]){ const a = cx + s * (tw / 2 + 22), b = a + s * len; g.fillRect(Math.min(a, b), y - 1.5, Math.abs(b - a), 3); diamond(g, b, y, 9, color); } }
-function paper(g, w, h, {tone = '#f2e7cf', edge = 'rgba(120,84,40,.28)', fibres = 900, vignette = 0.22} = {}){
-  g.fillStyle = tone; g.fillRect(0, 0, w, h);
-  for (let i = 0; i < fibres; i++){ g.fillStyle = `rgba(${Math.random() < 0.5 ? '120,86,44' : '255,250,235'},${(Math.random() * 0.07).toFixed(3)})`; g.fillRect(Math.random() * w, Math.random() * h, 3 + Math.random() * 46, 1); }
-  for (let i = 0; i < 40; i++){ const x = Math.random() * w, y = Math.random() * h, r = 20 + Math.random() * 90, rg = g.createRadialGradient(x, y, 0, x, y, r);
-    rg.addColorStop(0, 'rgba(150,110,60,.05)'); rg.addColorStop(1, 'rgba(150,110,60,0)'); g.fillStyle = rg; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
-  const v = g.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.35, w / 2, h / 2, Math.hypot(w, h) * 0.6); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, `rgba(90,60,25,${vignette})`); g.fillStyle = v; g.fillRect(0, 0, w, h);
-  g.strokeStyle = edge; g.lineWidth = 3; g.strokeRect(18, 18, w - 36, h - 36); g.lineWidth = 1.2; g.strokeRect(26, 26, w - 52, h - 52);
-}
-function pin(g, x, y){ const rg = g.createRadialGradient(x - 3, y - 3, 1, x, y, 11); rg.addColorStop(0, '#f1d9a0'); rg.addColorStop(0.5, '#a9823d'); rg.addColorStop(1, '#5a4018'); g.fillStyle = 'rgba(40,25,10,.35)'; g.beginPath(); g.arc(x + 3, y + 4, 10, 0, 7); g.fill(); g.fillStyle = rg; g.beginPath(); g.arc(x, y, 10, 0, 7); g.fill(); }
-function keycap(g, x, y, k){ g.fillStyle = 'rgba(42,33,24,.9)'; g.beginPath(); g.roundRect(x - 19, y - 27, 38, 38, 8); g.fill(); txt(g, k, x, y + 1, '800 24px Archivo', '#f2e7cf'); }
-function tag(g, x, y, t){ g.font = '800 26px Archivo'; g.fontStretch = 'semi-expanded'; g.letterSpacing = '3px'; const wd = g.measureText(t).width + 40; g.letterSpacing = '0px';
-  g.strokeStyle = INK; g.lineWidth = 2.5; g.beginPath(); g.roundRect(x - wd / 2, y - 32, wd, 46, 23); g.stroke(); txt(g, t, x, y, '800 26px Archivo', INK, {sp:'3px'}); return wd; }
-
-const P_LEDGER = livePanel('Ledger_Page', 768, 520), P_SCROLL = livePanel('Owl_Scroll', 760, 540, true), P_BOARD = livePanel('Board_Stats', 1024, 568);
-function drawBoard(){
-  const {g, tx, w, h} = P_BOARD; paper(g, w, h, {tone:'#f1e5ca'});
-  for (const [x, y] of [[44, 44], [w - 44, 44], [44, h - 44], [w - 44, h - 44]]) pin(g, x, y);
-  const tw = txt(g, 'AI PROCTORING', w / 2, 112, '800 70px Archivo', INK, {sp:'8px', max:w * 0.62});
-  flankRules(g, w / 2, 88, tw, 70, INK2);
-  txt(g, "Masters' Union  ·  live in production", w / 2, 160, '600 30px Figtree', INK2, {max:w * 0.7});
-  const nums = [['200+', 'concurrent streams'], ['~35%', 'more throughput'], ['~50%', 'faster event queries']], col = (w - 120) / 3;
-  nums.forEach(([b, s], i) => { const x = 60 + col * (i + 0.5);
-    txt(g, b, x, 318, '800 104px Archivo', TEAL, {max:col - 40});
-    txt(g, s, x, 370, '600 30px Figtree', INK, {max:col - 30});
-    if (i) { g.fillStyle = 'rgba(90,62,34,.3)'; g.fillRect(60 + col * i - 1, 232, 2, 160); } });
-  g.fillStyle = 'rgba(90,62,34,.35)'; g.fillRect(120, 418, w - 240, 2);
-  const t1 = 'CASE STUDY', t2 = 'LIVE DEMO'; g.font = '800 26px Archivo'; g.fontStretch = 'semi-expanded'; const gap = 26;
-  const w1 = g.measureText(t1).width + 64, w2 = g.measureText(t2).width + 64, total = w1 + w2 + gap + 150, x0 = w / 2 - total / 2;
-  tag(g, x0 + w1 / 2, 490, t1); tag(g, x0 + w1 + gap + w2 / 2, 490, t2);
-  keycap(g, x0 + w1 + w2 + gap + 44, 490, 'E'); txt(g, 'to open', x0 + w1 + w2 + gap + 70, 490, '600 26px Figtree', INK2, {align:'left'});
-  tx.needsUpdate = true;
-}
-drawBoard();
-function ledgerHead(g, w, title, sub){
-  const tw = txt(g, title, 48, 78, '800 44px Archivo', INK, {align:'left', sp:'5px'});
-  txt(g, sub, w - 48, 76, '600 22px Figtree', INK2, {align:'right', max:w - 96 - tw - 30});
-  g.fillStyle = 'rgba(90,62,34,.55)'; g.fillRect(40, 98, w - 80, 2.5); g.fillRect(40, 104, w - 80, 1);
-}
-function drawLedger(rows){
-  const {g, tx, w, h} = P_LEDGER; paper(g, w, h, {tone:'#f3ead5', fibres:600});
-  for (let y = 150; y < h - 30; y += 44){ g.fillStyle = 'rgba(70,110,140,.16)'; g.fillRect(40, y + 10, w - 80, 1.5); }   // ruled lines
-  g.fillStyle = 'rgba(170,60,40,.35)'; g.fillRect(150, 112, 2, h - 140); g.fillRect(270, 112, 2, h - 140);   // margin rules
-  ledgerHead(g, w, 'EVENT LEDGER', 'every flag · DynamoDB');
-  txt(g, 'TIME', 95, 140, '800 18px Archivo', INK2, {sp:'3px'}); txt(g, 'DESK', 210, 140, '800 18px Archivo', INK2, {sp:'3px'}); txt(g, 'EVENT', 300, 140, '800 18px Archivo', INK2, {align:'left', sp:'3px'});
-  rows.slice(-8).forEach((r, i) => { const y = 188 + i * 44, [t, d, ...e] = r.t.split(/\s{2,}/), c = r.hot ? RUST : INK;
-    txt(g, t, 95, y, '500 23px Figtree', c); txt(g, (d || '').replace('desk ', ''), 210, y, '600 23px Figtree', c);
-    txt(g, e.join(' ').replace('->', '→'), 300, y, '500 24px Figtree', c, {align:'left', max:w - 380});
-    if (r.hot){ g.strokeStyle = RUST; g.lineWidth = 2.5; g.beginPath(); g.arc(w - 64, y - 10, 13, 0, 7); g.stroke(); txt(g, '!', w - 64, y - 1, '800 22px Archivo', RUST); } });
-  tx.needsUpdate = true;
-}
-function drawScroll(lines){
-  const {g, tx, w, h} = P_SCROLL; paper(g, w, h, {tone:'#f0e2c2', fibres:700, vignette:0.3});
-  for (const [y0, y1] of [[0, 60], [h, h - 60]]){ const gr = g.createLinearGradient(0, y0, 0, y1); gr.addColorStop(0, 'rgba(110,70,30,.35)'); gr.addColorStop(1, 'rgba(110,70,30,0)'); g.fillStyle = gr; g.fillRect(0, Math.min(y0, y1), w, 60); }   // curl shading
-  const tw = txt(g, 'SESSION SUMMARY', w / 2, 92, '800 42px Archivo', INK, {sp:'5px', max:w * 0.7}); flankRules(g, w / 2, 77, tw, 34, INK2);
-  txt(g, 'drafted by the owl · an LLM via OpenRouter', w / 2, 132, '600 22px Figtree', INK2, {max:w * 0.8});
-  lines.forEach((l, i) => { const y = 192 + i * 44, b = l.startsWith('•');
-    if (b){ diamond(g, 128, y - 8, 8, RUST); txt(g, l.slice(1).trim(), 148, y, '500 24px Figtree', INK, {align:'left', max:w - 250}); }
-    else txt(g, l, 106, y, '500 25px Figtree', INK, {align:'left', max:w - 212}); });
-  tx.needsUpdate = true;
-}
-drawLedger([{t:'09:58  desk 07  joined'}, {t:'10:02  desk 12  tab switch', hot:true}, {t:'10:05  desk 03  gaze away', hot:true}, {t:'10:05  desk 03  clip -> vault'}, {t:'10:09  desk 21  window blur', hot:true}, {t:'10:11  desk 12  back in view'}, {t:'10:14  desk 07  submitted'}]);
-drawScroll(['30 desks, 2 h 00 m session.', '3 flags worth a look:', '• desk 12: tab switch at 10:02', '• desk 03: gaze away, clip saved', '• desk 21: window lost focus', 'Everyone else: clean.', 'Reviewer time: ~2 minutes.']);
 
 await STEP('height + walkability');
 // ------------------------------------------------------------ height + walkability
@@ -1135,6 +1112,8 @@ const grids = info.islands.map((I, k) => {
   }
   return {...g, x1:g.x0 + (g.nx - 1) * g.step, z1:g.z0 + (g.nz - 1) * g.step, H, MK};
 });
+{ const g = grids[info.islands.findIndex(I => I.name === 'Isle_MU')];   // the post office forecourt is a stone slab you step up onto
+  for (let iz = 0; iz < g.nz; iz++) for (let ix = 0; ix < g.nx; ix++) if (inBox(g.x0 + ix * g.step, g.z0 + iz * g.step, PI.post, 3.0, 2.3, 0.4) < 0) g.H[iz * g.nx + ix] = 0.745; }
 function sampleGrid(gr, x, z, arr = gr.H, stride = 1, off = 0){
   const fx = Math.min(gr.nx - 1.001, Math.max(0, (x - gr.x0) / gr.step)), fz = Math.min(gr.nz - 1.001, Math.max(0, (z - gr.z0) / gr.step));
   const ix = Math.floor(fx), iz = Math.floor(fz), u = fx - ix, v = fz - iz, i = iz * gr.nx + ix, A = j => arr[j * stride + off];
@@ -1157,8 +1136,9 @@ function groundY(x, z){
   return h;
 }
 const AV_R = 0.3;
-const MU_CHAT = [41.2, 7.6], MU_AI = [52.2, 10.6];
-const OBS = [...info.obstacles, {c:[MU_CHAT[0], MU_CHAT[1], 0.55]}, {c:[MU_AI[0], MU_AI[1], 0.55]}];
+const underDesk = (x, z) => { const dx = x - AI.at[0], dz = AI.at[1] - z, c = Math.cos(AI.yaw), s = Math.sin(AI.yaw), ly = -dx * s + dz * c; return Math.abs(dx * c + dz * s) < 3.8 && ly > -1.6 && ly < 1.6; };   // under the AI Desk's roof the camera drops, so the eave doesn't hide the screens
+const MU_CHAT = [PI.post.x, PI.post.z], MU_AI = AI.desk;
+const OBS = [...info.obstacles];
 const obbLocal = (x, z, b) => { const dx = x - b[0], dz = z - b[1], c = Math.cos(b[4]), s = Math.sin(b[4]); return [dx * c - dz * s, dx * s + dz * c]; };
 let SKIP_LOW = false;   // true while airborne: knee-high pipes can be jumped
 function blocked(x, z, pad = AV_R){
@@ -1187,7 +1167,7 @@ function resolve(p){   // push the avatar out of obstacles
 
 await STEP('props');
 // ------------------------------------------------------------ props (fal clay models), instanced
-const ASSET_YAW = {bench:Math.PI, lamp_post:0, notice_board:0, furnace:0, vault:0, owl_scribe:0, lecture_block:0, signpost:0, desk_eye:0};
+const ASSET_YAW = {bench:Math.PI, lamp_post:0, notice_board:0, lecture_block:0, signpost:0};
 const PROTO = {};
 for (const [name, g] of propG){
   const s = g.scene; s.updateMatrixWorld(true);
@@ -1202,10 +1182,7 @@ for (const [name, g] of propG){
 const placements = {};
 for (const p of info.props) (placements[p.asset] ||= []).push(p);
 (placements.notice_board ||= []).push(
-  {asset:'notice_board', x:MU_CHAT[0], z:MU_CHAT[1], yaw:2.55, h:2.25},
-  {asset:'notice_board', x:MU_AI[0], z:MU_AI[1], yaw:3.1, h:2.25},
 );
-placements.desk_eye = info.desks.map(([x, z]) => ({asset:'desk_eye', x, z, yaw:-Math.PI / 2, h:1.02}));
 const PROP_MESH = {};
 {
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), sc = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
@@ -1543,16 +1520,17 @@ function seeThrough(m){
   m.needsUpdate = true;
 }
 for (const m of new Set(Object.values(PROP_MESH).flat().map(im => im.material))) seeThrough(m);   // batches share materials: patch each once
-world.traverse(o => { if (!o.isMesh || /^Isle_|^Bridge$/.test(o.name)) return; for (const m of Array.isArray(o.material) ? o.material : [o.material]) if (!m.transparent) seeThrough(m); });
+world.traverse(o => { if (!o.isMesh || /^Isle_|^Bridge$|^Gateway|^Ai_Cable|^Ai_Screen|^Crate|^Letter|^Rope_|^Checker|^Exam_Flag|^Lap_|^Bell$/.test(o.name)) return; for (const m of Array.isArray(o.material) ? o.material : [o.material]) if (!m.transparent) seeThrough(m); });
 const tmpA = new THREE.Vector3(), tmpB = new THREE.Vector3(), occRay = new THREE.Raycaster();
-const OCC = [...['Pavilion', 'Pavilion_Roof', 'Gate', 'Award_Plinth', 'Tower', 'Switchyard', 'Future', 'Evidence', 'Board', 'Owl_Dais', 'Furnace', 'Furnace_Mouth', 'Booth'].map(N).filter(Boolean), ...(PROP_MESH.lecture_block || []), ...(PROP_MESH.vault || []), ...(PROP_MESH.furnace || [])];
+const OCC = [...['Pavilion', 'Pavilion_Roof', 'Gate', 'Award_Plinth', 'Future', 'Wall_Body', 'Server_Body'].map(N).filter(Boolean), ...(() => { const m = new THREE.MeshBasicMaterial(), a = new THREE.Mesh(new THREE.BoxGeometry(6.4, 4.6, 4.8), m), b = new THREE.Mesh(new THREE.CylinderGeometry(2.3, 2.3, 5.6, 16), m);   // cheap stand-ins, never drawn
+    a.position.set(PI.post.x, 2.7, PI.post.z); a.rotation.y = PI.post.yaw; b.position.set(PI.archive.x, 3.2, PI.archive.z); for (const o of [a, b]){ o.visible = false; o.updateMatrixWorld(true); } return [a, b]; })(), ...(PROP_MESH.lecture_block || [])];
 function updateCamera(dt){
   // auto-follow behind him while walking a path (click / tour), never fighting the user's own look
   // chase: whenever he moves (keys, click, tour) the camera swings in behind his heading; a drag holds it for a moment
   if (state === 'play' && P.speed > 0.15 && time - C.lastUser > 0.9 && !C.override){
     const k = (P.back ? 1.2 : P.stick ? 0.9 : 3.2) * Math.min(1, P.speed / WALK);
     C.yaw = lerpAngle(C.yaw, P.yaw + Math.PI, 1 - Math.exp(-dt * k));
-    C.pitch += (Math.min(Math.max(C.pitch, 0.22), 0.62) - C.pitch) * (1 - Math.exp(-dt * 1.5));   // ease back to a readable chase angle
+    const roofed = underDesk(P.pos.x, P.pos.z); C.pitch += (Math.min(Math.max(C.pitch, roofed ? 0.1 : 0.22), roofed ? 0.17 : 0.62) - C.pitch) * (1 - Math.exp(-dt * 1.5));   // ease back to a readable chase angle
   }
   chasePose(camWant);
   if (!C.override || (C.override.k ?? 1) < 0.5){   // keep the camera out of roofs and walls
@@ -1567,7 +1545,7 @@ function updateCamera(dt){
   C.pos.lerp(camWant.pos, kk); C.tgt.lerp(camWant.tgt, kk);
   const fov = C.override?.fov ?? C.fov; if (Math.abs(cam.fov - fov) > 0.01){ cam.fov += (fov - cam.fov) * kk; cam.updateProjectionMatrix(); }
   cam.position.copy(C.pos); cam.lookAt(C.tgt);
-  SEE.cam.value.copy(cam.position); SEE.tgt.value.set(P.pos.x, P.pos.y + 1.0, P.pos.z); SEE.on.value = state === 'play' || state === 'intro' ? 1 : 0;
+  SEE.cam.value.copy(cam.position); SEE.tgt.value.set(P.pos.x, P.pos.y + 1.0, P.pos.z); SEE.on.value = (state === 'play' || state === 'intro') && !XJ.shot && !AJ.shot ? 1 : 0;
   sky.position.copy(cam.position);
   // shadow frustum follows the player (snapped to texels so it doesn't shimmer)
   const box = MAP.on ? 2 * MAP.half : 52, sn = box / sun.shadow.mapSize.x * 2, F = MAP.on ? MAP.c : P.pos;
@@ -1577,12 +1555,9 @@ function updateCamera(dt){
 
 await STEP('input');
 // ------------------------------------------------------------ input
-const FO = {on:false, i:0, t:0, dur:0, steps:[]};   // 'follow one exam' (filled in further down); declared here because the keys read it
 addEventListener('keydown', e => {
   if (e.target.closest && e.target.closest('input,textarea')) return;
   const k = e.key.toLowerCase();
-  if (FO.on){ if (k === 'escape') endFollow(); else if (k === 'arrowright' && !FO.steps[FO.i].end) foShow(FO.i + 1); else if (k === 'arrowleft') foShow(FO.i - 1);
-    e.preventDefault(); return; }
   keys.add(k);
   if (state === 'intro' && !['shift', 'control', 'alt', 'meta'].includes(k)) skipIntro();
   if ($('leave').classList.contains('on')){ if (k === 'escape' || k === 'h') closeLeave(); return; }
@@ -1595,6 +1570,7 @@ addEventListener('keydown', e => {
   if (k === 'g' && state === 'play') WAY.guide = !WAY.guide;
   if (MAP.on && ['escape', 'm', 'w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)){ toggleMap(false); return; }
   if (k === 'm' && state === 'play' && !e.repeat){ toggleMap(true); return; }
+  if (k === 'escape' && job()){ job().quit(); return; }
   if (k === 'escape'){ if ($('journal').classList.contains('on')) toggleJournal(false); else if (cardOpen) closeCard(); else if (tour.on) endTour(); }
   if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(k)) e.preventDefault();
 });
@@ -1666,7 +1642,7 @@ function updateBubble(dt){
 
 await STEP('stations');
 // ------------------------------------------------------------ stations: what he says, what you can open
-const S = info, PAVC = S.pavilion.c, LINKS = {cs:'https://dhimanshashank.github.io/proctoring-system-architecture/', live:'https://proctoring.shashankdhiman.in'};
+const S = info, PAVC = S.pavilion.c, LINKS = {cs:'https://shashankdhiman.in/work/proctoring-system', live:'https://proctoring.shashankdhiman.in'};
 const linkBtns = `<div class="links"><a class="pill dark" href="${LINKS.cs}" target="_blank" rel="noopener">Read the case study ↗</a><a class="pill" href="${LINKS.live}" target="_blank" rel="noopener">Open the live demo ↗</a></div>`;
 const GN = 'GNDEC', EH = "Masters' Union · Exam Hall";
 // each stop is a codex entry: what it is in the world, what it really was, how it worked, the numbers, the stack
@@ -1702,81 +1678,17 @@ const STATIONS = [
     how:['AI proctoring for online exams: the Exam Hall, right ahead.', 'Real-time messaging for cohorts.', 'Event analytics on what happens in each session.'],
     nums:[['Jan 2025', 'joined'], ['Oct 2026', 'Executive Software Developer'], ['3', 'systems on the mainland']],
     decode:[['The bridge', 'Graduating into the first job'], ['The mainland', "Masters' Union LMS platform"]]},
-  {id:'lever', x:S.lever[0] - 1.6, z:S.lever[1] + 0.2, r:2.0, look:S.lever, lookY:1.4, verb:'Pull the lever', type:'Machine', place:EH,
-    say:'Flip this to compare the system I inherited with the one I built.',
-    title:'The Architecture Lever', sub:'Old design on one side, new design on the other',
-    plain:'The first version broke when just five students joined. Flip the lever to watch both versions run the same exam: the old one overheats, the new one doesn’t.',
-    howH:'Under the hood', 
-    lore:'The old design was not slow. It was the wrong shape. Pull the lever and watch what each one does to the hall.',
-    how:['<b>Old</b>: every student’s video went to central Python microservices, which decoded it to run detection.', 'Five students were enough to pin the server CPU at 100%.', '<b>New</b>: detection moved into each student’s browser with MediaPipe.', 'A mediasoup SFU forwards the encoded streams without decoding a single frame.'],
-    decode:[['Orange pipes + furnace', 'Central Python decoding'], ['Eyes on the desks', 'MediaPipe in the browser'], ['Teal lines + switchyard', 'mediasoup SFU forwarding']],
-    try:() => `Lever is on <b>${SIM.mode === 'old' ? 'OLD' : 'NEW'}</b>. ${SIM.mode === 'old' ? 'Watch the furnace climb to 100%.' : 'Every desk checks itself now.'} Close this and press E again to flip it.`},
-  {id:'furnace', x:S.furnace[0] - 1.7, z:S.furnace[1] + 1.9, r:2.4, look:S.furnace, lookY:1.6, verb:'Look at the furnace', type:'Relic', place:EH,
-    say:'The old way. Every student’s video went to one server, and it gave out at five students.',
-    title:'The Old Furnace', sub:'Retired: central server-side decoding',
-    plain:'The old system sent every student’s full video to one central server, which had to watch every frame itself. Five students were enough to max it out.',
-    howH:'Under the hood', 
-    lore:'Every desk had a pipe into this furnace. Each one carried a full video stream that had to be decoded before anything could be checked.',
-    nums:[['5', 'students to max it out'], ['100%', 'server CPU'], ['0', 'still running today']],
-    how:['A student’s camera streams video to the server.', 'Python microservices decode every frame.', 'Detection runs on the decoded frames, centrally.', 'More students mean more decoding, and the CPU becomes the ceiling.'],
-    decode:[['The furnace', 'Central Python microservices'], ['Orange pipes', 'Raw streams sent for decoding']],
-    try:() => SIM.mode === 'old' ? 'The lever is on OLD: watch the CPU tag above the furnace.' : 'Pull the lever on the plaza to light it up again.'},
-  {id:'desks', x:PAVC[0] - 5.4, z:PAVC[1], r:2.4, look:[PAVC[0], PAVC[1]], lookY:1.0, verb:'Look at the desks', type:'Machine', place:EH,
-    say:'Now each student’s own laptop does the watching, so my server doesn’t have to.',
-    title:'An Eye on Every Desk', sub:'Detection at the edge',
-    plain:'Instead of sending video to a server to be checked, each student’s browser checks itself: are they looking at the screen, did they switch tabs. Only the warnings get sent.',
-    howH:'Under the hood', 
-    lore:'Instead of shipping video to a server to be inspected, each desk inspects itself and only reports what matters.',
-    how:['MediaPipe runs inside each student’s browser.', 'It watches eye gaze, tab switches and window state.', 'Flags are raised right where they happen.', 'The Python decoding services it replaced are gone.'],
-    nums:[['30', 'desks in this hall'], ['0', 'frames decoded centrally']],
-    decode:[['Glowing eye over a laptop', 'MediaPipe detection in the browser'], ['Amber flash', 'A flag: gaze, tab or window']],
-    chips:['MediaPipe', 'WebRTC', 'Browser workers']},
-  {id:'switchyard', x:S.switch.hub[0] - 2.4, z:S.switch.hub[1] + 3.2, r:2.6, look:S.switch.hub, lookY:0.8, verb:'Watch the switchyard', type:'Machine', place:EH,
-    say:'This passes every camera feed to the proctors live, without opening a single one.',
-    title:'The Switchyard', sub:'mediasoup SFU',
-    plain:'Proctors still need to see students live. This part forwards every camera feed to whoever is watching without decoding the video, which is why it handles 200+ students at once.',
-    howH:'Under the hood', 
-    lore:'Trains of video roll in and get switched onto the right tracks. Nobody opens the cargo, which is why it scales.',
-    nums:[['200+', 'concurrent streams'], ['0', 'frames decoded'], ['~35%', 'throughput gain']],
-    how:['Each desk publishes one encoded WebRTC stream.', 'The SFU forwards it to whoever needs it: proctors and the admin preview.', 'No transcoding, no decoding on the server.'],
-    decode:[['Rails fanning in and out', 'Selective forwarding unit routes'], ['Teal beads', 'Encoded video packets']],
-    chips:['WebRTC', 'mediasoup', 'Node.js']},
-  {id:'tower', x:S.tower[0] - 2.6, z:S.tower[1] + 1.4, r:2.4, look:S.tower, lookY:4.8, verb:'Look up at the tower', type:'Landmark', place:EH,
-    say:'Up top, proctors see every exam room live on one wall.',
-    title:'The Watchtower', sub:'Live admin preview',
-    plain:'The proctor’s view: every student’s camera on one wall, with warnings appearing the moment they happen.',
-    howH:'Under the hood', 
-    lore:'From the top you can see every room at once, with flags arriving as they happen.',
-    how:['Admins subscribe to live sessions through the same SFU routes.', 'Flags from the desks arrive alongside the video.'],
-    decode:[['Wall of screens', 'Admin live preview'], ['The line up the tower', 'An SFU route to the admin']]},
-  {id:'evidence', x:64.0, z:8.2, r:2.6, look:[S.vault[0], S.vault[1]], lookY:1.2, verb:'Follow the evidence', type:'Machine', place:EH,
-    say:'When someone looks away, a short clip is saved as proof and the moment is logged.',
-    title:'Vault, Ledger &amp; Gears', sub:'Evidence pipeline',
-    plain:'When a warning fires, the system saves a short video clip as evidence and writes the event to a log, so nothing depends on a proctor catching it live.',
-    howH:'Under the hood', 
-    lore:'When a desk raises a flag, a crate rolls out of the hall. Watch it reach the vault, then watch the ledger write the line.',
-    how:['A flag creates an evidence clip.', 'The clip is stored in S3: the vault.', 'Every event is written to DynamoDB: the ledger.', 'n8n orchestrates each hand-off: the gears.'],
-    nums:[['~50%', 'faster event queries'], ['3', 'services in the chain']],
-    decode:[['Crates on the conveyor', 'Evidence clips'], ['The vault', 'Amazon S3'], ['The ledger', 'DynamoDB event log'], ['Brass gears', 'n8n workflows']],
-    chips:['S3', 'DynamoDB', 'n8n']},
-  {id:'owl', x:S.owl[0] - 0.3, z:S.owl[1] - 2.2, r:2.4, look:S.owl, lookY:1.0, verb:'Ask the owl', type:'Companion', place:EH,
-    say:'After the exam, AI reads the log and writes the reviewer a short summary.',
-    title:'The Owl Scribe', sub:'AI session summaries',
-    plain:'Nobody should rewatch hours of exam video. After the exam, an AI model reads the log and writes the reviewer a short report: which students to check, and when.',
-    howH:'Under the hood', 
-    lore:'Nobody should scrub through hours of exam video. The owl reads the session’s events and writes the reviewer a short report.',
-    how:['The session’s events are collected from the ledger.', 'An LLM, called through OpenRouter, turns them into a summary.', 'The reviewer reads the flags worth a look, not the whole recording.'],
-    decode:[['The owl', 'LLM via OpenRouter'], ['The scroll', 'Reviewer-ready session report']],
-    chips:['OpenRouter', 'LLM']},
-  {id:'board', x:S.board[0], z:S.board[1] + 1.8, r:2.0, look:S.board, lookY:1.6, verb:'Start here', type:'Record', place:EH,
-    say:'This hall runs online exams: 200+ students at once, watched live, without an invigilator in every room.',
-    title:'The Exam Hall', sub:"AI proctoring for online exams · Masters' Union · live in production",
-    plain:'When an exam moves online, someone still has to make sure nobody cheats. A human invigilator for every room, or a vendor paid per session, gets expensive fast. I built the system that does it automatically, for 200+ students at once.',
-    nums:[['200+', 'live student streams at once'], ['≈ ₹1 lakh', 'saved per 100 sessions'], ['Live', 'in production today']],
-    howH:'Walk it in this order', how:['<b>The furnace</b>: the first design, and why it broke at five students.', '<b>The lever</b>: flip between old and new and watch the hall change.', '<b>The desks and the switchyard</b>: the fix.', '<b>The tower, the vault and the owl</b>: what happens when a student looks away.', '<b>The trophy</b>: what it earned.'],
-    links:true, follow:true},
+  {id:'exam', x:XI.bellStand[0], z:XI.bellStand[1], r:1.8, look:XI.bell, lookY:2.0, verb:'Ring the exam bell', type:'Machine', place:EH,
+    say:'Online exams, 200+ students at once. The first version gave up at five.',
+    title:'The Exam Hall', sub:"Online exam proctoring · Masters' Union · in production",
+    plain:'When an exam moves online, someone still has to make sure nobody cheats. I built the system that watches 200+ students at once and tells the proctor only when something needs a look.',
+    nums:[['200+', 'students in one exam'], ['110ms', 'flag to the proctor’s screen'], ['≈ ₹1 lakh', 'saved per 100 sessions']],
+    howH:'Under the hood', how:['<b>Before</b>: every video went to central Python services that decoded it. Five students took the server to 100%.', '<b>Now</b>: MediaPipe runs in each student’s browser and checks gaze, tab switches and window state.', 'A mediasoup SFU forwards the encoded video to proctors without decoding a frame.', 'Flags are logged in DynamoDB, clips are kept in S3, and n8n ties the steps together.', 'After the exam, an LLM called through OpenRouter writes the reviewer’s page.'],
+    decode:[['A laptop on a desk', 'A student’s browser, at home'], ['The checker box', 'MediaPipe detection'], ['The server', 'mediasoup SFU'], ['The big screen', 'The proctor’s live view']],
+    chips:['WebRTC', 'mediasoup', 'MediaPipe', 'Node.js', 'S3', 'DynamoDB'],
+    try:() => '<button class="pill dark" data-exam>Run an exam</button>', links:true},
   {id:'award', x:S.award[0] - 2.3, z:S.award[1] + 0.4, r:2.1, look:S.award, lookY:2.4, verb:'Read the plaque', type:'Trophy', place:"Masters' Union · the plaza",
-    say:'August 2026, Execution Expert. The board just past it explains what it was for.',
+    say:'August 2026, Execution Expert. The hall right behind it is what it was for.',
     title:'Execution Expert', sub:"Certificate of Appreciation · Masters' Union &amp; TETR",
     plain:'The Exam Hall behind this trophy was built in-house instead of paying a vendor per exam. That saved about ₹1 lakh per 100 sessions and earned this award.',
     lore:'Given for execution across a year of platform work: building the systems the institution runs on, and replacing bought-in infrastructure with our own.',
@@ -1784,7 +1696,7 @@ const STATIONS = [
     howH:'Why it was given', how:['Custom proctoring, built in-house: no third-party invigilation licence per session.', 'Signed by Pratham Mittal, Founder, Masters’ Union &amp; TETR.'],
     decode:[['The brass trophy', 'The Execution Expert award'], ['Its place on the plaza', 'First thing you see on the mainland']],
     links:[['See the ceremony ↗', 'https://assets.shashankdhiman.in/director%27s_award.jpg', true], ['See the certificate ↗', 'https://assets.shashankdhiman.in/mu_certificate.jpeg']]},
-  {id:'chat', x:42.2, z:6.2, r:2.3, look:MU_CHAT, lookY:1.4, verb:'Inspect the chat board', type:'Machine', place:"Masters' Union · Post Office",
+  {id:'chat', x:PI.counter[0], z:PI.counter[1], r:1.7, look:MU_CHAT, lookY:2.0, verb:'Help at the counter', type:'Machine', place:"Masters' Union · Post Office",
     say:'Four kinds of chat on one engine. Redis caching and DataLoader cut server replies by 70%.',
     title:'The Post Office', sub:"Real-time messaging · Masters' Union · production",
     plain:'Private DMs, study groups, class discussions and campus announcements all travel through one delivery path. Read receipts, mentions and attachments were written once and work everywhere.',
@@ -1792,19 +1704,21 @@ const STATIONS = [
     nums:[['−70%', 'chat reply time'], ['−60%', 'DB round-trips'], ['<100ms', 'message delivery']],
     howH:'Under the hood',
     how:['Socket.IO rooms backed by Redis Pub/Sub across server instances.', 'Presence stored in a Redis sorted set (ZADD/ZRANGEBYSCORE) — zero Postgres hits.', 'Keyset cursor pagination + DataLoader batching eliminated N+1 history queries (~40% less DB load).'],
-    decode:[['The notice post', 'Unified messaging engine'], ['Two rooms per person', 'Personal badges + active conversation']],
+    decode:[['The 21 pigeonholes', 'What one chat screen needs'], ['The ropeway', 'A trip to PostgreSQL'], ['The three crates', 'Batched queries (DataLoader)']],
+    try:() => '<button class="pill dark" data-job>Work the ropeway</button>',
     chips:['Socket.IO', 'Redis', 'PostgreSQL', 'DataLoader'],
     links:[['Read chat case study ↗', 'https://shashankdhiman.in/work/messaging-system', true]]},
-  {id:'ai', x:52.2, z:9.1, r:2.3, look:MU_AI, lookY:1.4, verb:'Inspect the AI board', type:'Companion', place:"Masters' Union · The Mill",
-    say:'Three AI features people use every day, all behind one OpenRouter layer with fallbacks and budgets.',
-    title:'The AI Mill', sub:"Production LLM features · Masters' Union · OpenRouter",
-    plain:'Exam summaries for reviewers, a session-notes assistant that remembers multi-turn context, and chat-based creation of assignments, sessions and jobs — all running through one reliable gateway.',
-    lore:'A model is an unreliable network call. Treating it like plumbing — routed, rate-limited, retried and budgeted in one place — keeps users seeing answers instead of outages.',
-    nums:[['3', 'AI features daily'], ['1', 'shared OpenRouter gateway'], ['0', 'raw video sent to LLMs']],
+  {id:'ai', x:AI.deskStand[0], z:AI.deskStand[1], r:2.0, look:AI.desk, lookY:2.0, verb:'Try the AI features', type:'Machine', place:"Masters' Union · AI Desk",
+    say:'Three AI features people use every day. If one model goes down, another one answers.',
+    title:'The AI Desk', sub:"AI features in production · Masters' Union",
+    plain:'Exam summaries for reviewers, a notes assistant that remembers the conversation, and making an assignment, a class or a job post by describing it. All three go through one gateway.',
+    lore:'The models belong to other companies. They slow down, hit limits and go offline, so the features never talk to them directly.',
+    nums:[['3', 'AI features in daily use'], ['1', 'gateway they share'], ['0', 'exam video sent to a model']],
     howH:'Under the hood',
-    how:['OpenRouter routing with configured fallback models in one central gateway.', 'Exam summaries run over structured PostgreSQL flag timelines instead of raw video.', 'Multi-turn context trimmed to budget; chat-created objects validated against schema before DB writes.'],
-    decode:[['The Mill board', 'Shared OpenRouter LLM gateway'], ['Three workstreams', 'Summaries, notes assistant, chat creation']],
+    how:['Every request goes through one OpenRouter gateway: fallback models, retries, rate limits and a spending cap per feature.', 'Exam summaries are written from the list of flags in PostgreSQL, never from the video.', 'The notes assistant keeps the conversation, trimmed to a budget. Forms made by chat are checked against the schema before they are saved.'],
+    decode:[['The box in the middle', 'The shared OpenRouter gateway'], ['The three screens', 'Exam summaries, notes assistant, create by chat'], ['The two machines', 'The model asked first, and its fallback']],
     chips:['OpenRouter', 'LLM APIs', 'Node.js', 'PostgreSQL'],
+    try:() => '<button class="pill dark" data-aijob>Take a model down</button>',
     links:[['Read AI case study ↗', 'https://shashankdhiman.in/work/ai-features', true]]},
 ];
 const TYPE_ICON = {Trophy:'✪', Landmark:'◆', Foundation:'▦', Record:'✎', Milestone:'➶', Machine:'⚙', Relic:'✦', Companion:'❦'};
@@ -1825,25 +1739,8 @@ const SKETCH = {
   lecture:[[GROUND, 'h'], ['M40 104V50h180v54'], ['M34 50h192M42 42h176v8'], [grid_(52, 58, 7, 2, 12, 12, 23, 20), 'h'], ['M120 104V84h20v20', 'a'], ['M108 104h44M112 100h36', 'h']],
   bridge:[['M8 64h244M8 71h244'], ['M14 50h232', 'h'], [ticks_([20, 44, 68, 92, 116, 140, 164, 188, 212, 236].map(x => [x, 64, x, 50])), 'h'],
     ['M56 104V71M204 104V71'], ['M56 92Q130 54 204 92'], ['M74 101q8-3 16 0t16 0M150 101q8-3 16 0t16 0M112 104q8-3 16 0t16 0', 'h'], ['M126 71v-7h8v7', 'a']],
-  lever:[[GROUND, 'h'], ['M94 104h72l-9-16h-54z'], [circ_(130, 88, 6)], ['M130 88L162 34'], [circ_(162, 32, 7), 'a'],
-    ['M56 66h32v18H56zM172 66h32v18h-32z'], ['M62 75h20M178 75h20', 'h'], ['M100 58Q130 40 160 58', 'h']],
-  furnace:[[GROUND, 'h'], ['M86 104V62h88v42'], ['M86 62Q88 37 130 35Q172 37 174 62'], ['M122 37V16h16v21M118 16h24'],
-    ['M86 74h88M86 86h28M146 86h28M86 96h28M146 96h28M101 62v12M130 62v12M159 62v12M115 74v12M145 74v12', 'h'], ['M113 104V88q17-20 34 0v16', 'a'],
-    ['M174 92h38q10 0 10-10V70M174 98h44q10 0 10-10V70', 'a'], ['M134 11q9-3 4-9', 'h']],
-  desks:[[GROUND, 'h'], ['M66 78h128M74 78v26M186 78v26'], ['M102 78l6-6h44l6 6'], ['M108 72V44h44v28'], ['M116 58q14-11 28 0q-14 11-28 0z', 'a'], [circ_(130, 58, 3), 'a'],
+  exam:[[GROUND, 'h'], ['M66 78h128M74 78v26M186 78v26'], ['M102 78l6-6h44l6 6'], ['M108 72V44h44v28'], ['M116 58q14-11 28 0q-14 11-28 0z', 'a'], [circ_(130, 58, 3), 'a'],
     ['M148 44V6', 'h'], ['M24 80h28M30 80v24M46 80v24M208 80h28M214 80v24M230 80v24', 'h']],
-  switchyard:[['M10 54L118 84M10 76L118 88M10 98L118 94'], ['M142 88L250 60M142 90L250 82M142 94L250 102'], ['M118 80h24v18h-24z'],
-    [ticks_([[34, 56, 34, 70], [60, 63, 60, 76], [86, 70, 86, 82], [34, 84, 34, 96], [60, 88, 60, 97], [170, 80, 170, 90], [196, 74, 196, 86], [222, 67, 222, 82], [176, 92, 176, 98], [222, 92, 222, 100]]), 'h'],
-    ['M208 104V34M200 22h16v20h-16z'], [circ_(208, 28, 3), 'a']],
-  tower:[[GROUND, 'h'], ['M102 104L110 54M158 104L150 54'], ['M104 92L154 72M156 92L106 72M108 66L152 58', 'h'], ['M100 54h60V30h-60z'], ['M94 30L130 10l36 20'],
-    [grid_(108, 36, 3, 1, 11, 9, 15, 0), 'a'], ['M84 104V56M93 104V56M84 66h9M84 76h9M84 86h9M84 96h9', 'h']],
-  evidence:[[GROUND, 'h'], ['M34 104V58h58v46'], [circ_(63, 80, 11)], ['M63 80l7-7M63 66v3M63 91v3', 'h'], ['M108 98l32-8 32 8V66l-32-8-32 8z'], ['M140 90V58'],
-    ['M114 76l20-5M114 84l20-5M146 71l20 5M146 79l20 5', 'h'], [gear_(214, 76, 16, 9), 'a']],
-  owl:[[GROUND, 'h'], ['M88 96h84'], ['M110 96q-9-40 20-50q29 10 20 50z'], ['M115 52l-4-12 12 8M145 52l4-12-12 8'], [circ_(122, 63, 7) + circ_(138, 63, 7)],
-    [circ_(122, 63, 2) + circ_(138, 63, 2), 'a'], ['M127 71l3 5 3-5'], ['M117 78q4 8 2 14M143 78q-4 8-2 14', 'h'],
-    ['M184 70h36v26h-36zM184 70q-5 0-5 4v18q0 4 5 4M220 70q5 0 5 4v18q0 4-5 4'], ['M190 78h24M190 84h18M190 90h22', 'h']],
-  board:[[GROUND, 'h'], ['M48 28h164v62H48z'], ['M68 90v14M192 90v14'], ['M64 82V68M78 82V60M92 82V52M106 82V44', 'a'], ['M58 84h58', 'h'],
-    ['M128 46h64M128 58h46M128 70h56M128 80h34', 'h']],
   award:[[GROUND, 'h'], ['M110 28h40v10q0 26-20 31q-20-5-20-31z'], ['M110 36q-15 0-13 12q2 10 15 8M150 36q15 0 13 12q-2 10-15 8'], ['M130 69v10M116 79h28v8h-28zM100 87h60v17h-60z'],
     ['M130 41l3.2 6.4 7 1-5 4.9 1.2 7-6.4-3.4-6.4 3.4 1.2-7-5-4.9 7-1z', 'a'], ['M168 24l6-6M172 34h8M90 28l-6-6M84 38h-8', 'h'], ['M104 86q-14-18-6-40M156 86q14-18 6-40', 'h']],
   chat:[[GROUND, 'h'], ['M54 32h94v44H90l-18 14V76H54z'], ['M126 54h80v38h-16v12l-16-12h-48z', 'h'], ['M70 48h58M70 59h40', 'a'], ['M142 68h48M142 78h34', 'h']],
@@ -1864,7 +1761,6 @@ function cardHTML(s){
   <div class="cx-in"><div class="cx-place">${s.place}</div><h3>${s.title}</h3>${s.sub ? `<div class="sub">${s.sub}</div>` : ''}
   ${sketchHTML(s.id, TOUR.indexOf(s.id) + 1)}
   ${s.plain ? `<p class="plain">${s.plain}</p>` : ''}
-  ${s.follow ? `<button class="pill dark follow" data-follow>▶ Follow one exam <small>· about a minute</small></button>` : ''}
   ${s.lore ? `<p class="lore">“${s.lore}”</p>` : ''}
   ${s.nums ? `<div class="nums">${s.nums.map(([b, t]) => `<div><b>${b}</b><span>${t}</span></div>`).join('')}</div>` : ''}
   ${s.how ? `<div class="cx-h">${s.howH || 'How it works'}</div><ol class="how">${s.how.map(x => `<li>${x}</li>`).join('')}</ol>` : ''}
@@ -1895,6 +1791,7 @@ function openLeave(){ hideTip(); closeCard(); $('leave').classList.add('on'); $(
 function closeLeave(){ $('leave').classList.remove('on'); }
 $('leaveNo').addEventListener('click', closeLeave); $('leave').addEventListener('click', e => { if (e.target === $('leave')) closeLeave(); });
 function updateStations(){
+  if (job()){ job().nearCheck(); return; }
   let best = null, bd = 1e9;
   for (const s of STATIONS){ const d = Math.hypot(P.pos.x - s.x, P.pos.z - s.z); if (d < s.r && d < bd){ bd = d; best = s; } }
   if (!best && Math.hypot(P.pos.x - HOME.x, P.pos.z - HOME.z) < HOME.r) best = HOME;
@@ -1903,230 +1800,501 @@ function updateStations(){
   if (best === HOME) return;
   if (best !== nearSt){
     nearSt = best;
-    $('prompt').classList.toggle('on', !!best && state === 'play'); if (best) $('promptTxt').textContent = best.verb;
+    $('prompt').classList.toggle('on', !!best && state === 'play'); if (best) $('promptTxt').textContent = best.id === 'chat' && PJ.done ? 'Read about the chat system' : best.id === 'exam' && XJ.done ? 'Read about the exam system' : best.id === 'ai' && AJ.done ? 'Read about the AI features' : best.verb;
     if (best && !seen.has(best.id) && state === 'play' && !tour.on){ seen.add(best.id); markJournal(best.id); resetEmote(); P.faceYaw = Math.atan2(best.look[0] - P.pos.x, best.look[1] - P.pos.z); say(best.say); react(best); }
   }
   if (cardOpen && (!nearSt || nearSt.id !== cardOpen) && !tour.on) closeCard();
 }
-function interact(){ if (state !== 'play') return; if (cardOpen){ closeCard(); return; } if (!nearSt) return; if (nearSt === HOME){ openLeave(); return; } if (nearSt.id === 'lever') SIM.toggle(); openCard(nearSt); }
+const job = () => PJ.on ? PJ : XJ.on ? XJ : AJ.on ? AJ : null;   // the hands-on job in progress, if any
+function interact(){ if (state !== 'play') return; if (job()){ job().act(); return; } if (!cardOpen && nearSt && nearSt.id === 'exam' && !XJ.done && !tour.on){ XJ.start(); return; } if (!cardOpen && nearSt && nearSt.id === 'ai' && !AJ.done && !tour.on){ AJ.start(); return; } if (!cardOpen && nearSt && nearSt.id === 'chat' && !PJ.done && !tour.on){ PJ.start(); return; } if (cardOpen){ closeCard(); return; } if (!nearSt) return; if (nearSt === HOME){ openLeave(); return; } openCard(nearSt); }
 function openCard(s){ hideTip(); seen.add(s.id); markJournal(s.id); $('card').style.setProperty('--tc', TYPE_COLOR[s.type] || '#b8553a'); $('cardBody').innerHTML = cardHTML(s); rewriteSiteLinks($('cardBody')); $('card').classList.add('on'); $('card').scrollTop = 0; cardOpen = s.id; }
 function closeCard(){ $('card').classList.remove('on'); cardOpen = null; }
 $('prompt').addEventListener('click', interact); $('cardX').addEventListener('click', closeCard);
 
-await STEP('the Exam Hall, running');
-// ------------------------------------------------------------ the Exam Hall, running: old vs new architecture as a toy simulation
-const SIM = {mode:'new', t:0, arm:1, heat:0, joined:0, cpu:0, flagT:3, rows:[], clock:10 * 60 + 15, scrollT:0, scrollOn:false};
+await STEP('the post office, running');
+// ------------------------------------------------------------ the post office job: one chat screen needs 21 answers from the database.
+// Carry one slip at a time and the ropeway makes 21 trips; sort them by kind first and it makes 3. Same rope, same speed.
+const JOBS = [
+  {id:'j_lever', x:PI.lever[0], z:PI.lever[1], r:1.35, look:PI.leverAt, lookY:1.6, title:'The ropeway', place:'Ropeway', verb:'Send it'},
+  {id:'j_table', x:PI.table.stand[0], z:PI.table.stand[1], r:1.35, look:PI.table.c, lookY:1.5, title:'The sorting table', place:'Sorting table', verb:'Sort them'},
+];
+const AJ = {on:false, done:false, step:'', head:'', target:null, carry:null, pull:null, shot:null, busy:false, q:[]};   // the AI job
+const XJ = {on:false, done:false, step:'', head:'', target:null, carry:null, pull:null, shot:null, busy:false, q:[]};   // the exam job, further down
+const PJ = {on:false, done:false, step:'', target:null, carry:null, trips:0, got:0, sent:0, cars:[], tw:[], busy:false, shot:null, t:0, slow:false};
 {
-const V3 = (x, y, z) => new THREE.Vector3(x, y, z), ISH = S.islH, FLOOR = S.pavilion.floor, PHW = S.pavilion.hw, PHD = S.pavilion.hd, TOPY = S.pavilion.top;
-// polylines with rounded corners, matching the builder's filleted tubes
-function fillet(pts, r){
-  const out = [pts[0].clone()];
-  for (let i = 1; i < pts.length - 1; i++){
-    const a = pts[i - 1], b = pts[i], c = pts[i + 1], d1 = b.clone().sub(a), d2 = c.clone().sub(b), l1 = d1.length(), l2 = d2.length(), k = Math.min(r, l1 / 2, l2 / 2);
-    const p0 = b.clone().addScaledVector(d1, -k / l1), p1 = b.clone().addScaledVector(d2, k / l2);
-    for (let s = 0; s <= 6; s++){ const t = s / 6, u = 1 - t; out.push(V3(0, 0, 0).addScaledVector(p0, u * u).addScaledVector(b, 2 * u * t).addScaledVector(p1, t * t)); }
+  const LEV = JOBS[0], TAB = JOBS[1], V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), post = N('Post');
+  post.updateMatrixWorld(true); N('Archive').updateMatrixWorld(true);
+  const local = ([x, y, z]) => post.localToWorld(V3(x, z, -y));   // the kit's (x, y, z-up) -> world
+  const KIND = ['#2f8f8a', '#d6a23a', '#b8553a'], NAMES = ['conversations', 'senders', 'attachments'];
+  const flat = o => { const out = []; o.traverse(m => { if (m.isMesh) out.push(m); }); return out; };
+  { const l = new THREE.PointLight(0xffc98a, 5, 6, 1.5); l.position.copy(local([0.5, -2.3, 1.75])); world.add(l); }   // the one lamp under the awning: the counter faces away from the sun
+  // 21 slips, coloured by kind, heaped on the table
+  const L0 = N('Letter'); L0.visible = false; const km = KIND.map(c => new THREE.MeshStandardMaterial({color:c, roughness:0.6}));
+  const slotQ = post.getWorldQuaternion(new THREE.Quaternion()), flatQ = new THREE.Quaternion();
+  let sd = 5; const rnd = () => (sd = sd * 16807 % 2147483647) / 2147483647;
+  const heap = i => { const c = local(PI.tableSlots[1]); return {p:V3(c.x + (rnd() - 0.5) * 0.36, PI.table.top + 0.012 + i * 0.0065, c.z + (rnd() - 0.5) * 0.7), q:new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, rnd() * 6.3))}; };
+  const slips = Array.from({length:21}, (_, i) => { const o = L0.clone(true); o.visible = true; o.name = 'Slip'; o.traverse(m => { if (m.isMesh && m.material.name === 'KindC') m.material = km[i % 3]; if (m.isMesh) m.castShadow = false; });
+    world.add(o); const h = heap(i); return {o, i, kind:i % 3, home:h}; });
+  const slot = i => local(PI.slots[(i % 3) * 7 + Math.floor(i / 3)]);
+  const reset = () => { for (const s of slips){ s.o.visible = true; s.o.scale.setScalar(1); s.o.position.copy(s.home.p); s.o.quaternion.copy(s.home.q); } };
+  reset();
+  // crates and cars
+  const crates = ['A', 'B', 'C'].map((k, i) => { const o = N('Crate_' + k), fill = N('CrateFill_' + k); o.visible = false; return {o, fill, i}; });
+  const benchAt = i => { const c = local(PI.tableSlots[i]); c.y = PI.table.top; return c; };
+  const A2 = PI.ropeA, B2 = PI.ropeB, rl = Math.hypot(B2[0] - A2[0], B2[1] - A2[1]), rd = [(B2[0] - A2[0]) / rl, (B2[1] - A2[1]) / rl], UA = 1.2 / rl, UB = 1 - UA, carYaw = Math.atan2(-rd[0], -rd[1]);
+  const ropeAt = (u, side, out) => out.set(A2[0] + (B2[0] - A2[0]) * u + rd[1] * side * PI.gauge / 2, PI.ropeY - PI.sag * 4 * u * (1 - u), A2[1] + (B2[1] - A2[1]) * u - rd[0] * side * PI.gauge / 2);
+  const car0 = N('Rope_Car'), cord = new THREE.CylinderGeometry(0.012, 0.012, 1, 6).translate(0, -0.5, 0), cordM = new THREE.MeshStandardMaterial({color:'#4a4038', roughness:0.8});
+  const LOW = 1.62;   // how far the cradle is winched down at a station
+  const mkCar = o => { const g = new THREE.Group(), c = new THREE.Mesh(cord, cordM); o.position.set(0, 0, 0); g.add(o, c); g.rotation.y = carYaw; world.add(g); return {g, o, c, low:LOW, t:-1, load:null, u:UA, side:1}; };
+  const car1 = car0.clone(true), car2 = car0.clone(true); PJ.cars = [car0, car1, car2].map(mkCar);
+  { const p = ropeAt(UA, 1, V3()); OBS.push({c:[p.x, p.z, 0.36]}); }
+  const setCar = c => { ropeAt(c.u, c.side, c.g.position); c.o.position.y = -c.low; c.c.scale.y = Math.max(0.001, c.low); c.c.visible = c.low > 0.02; };
+  const tray = (c, out) => out.copy(c.g.position).setY(c.g.position.y - c.low - 1.12);
+  const wheels = [N('RopeA_Wheel'), N('RopeB_Wheel')], lever = N('Rope_Lever'), drawers = ['A', 'B', 'C'].map((k, i) => { const o = N('Drawer_' + k); return {o, p:o.position.clone(), n:V3(PI.drawers[i][0], 0, -PI.drawers[i][1]), k:0, want:0}; });
+  // ---- the board on the forecourt
+  const board = livePanel('Post_Count', 440, 312);
+  const drawBoard = () => { if (!board) return; const {g, tx, w, h} = board; g.fillStyle = '#efe1c3'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(74,48,24,.45)'; g.lineWidth = 4; g.strokeRect(12, 12, w - 24, h - 24);
+    g.fillStyle = INK2; g.font = '700 27px Figtree'; g.textAlign = 'center'; g.fillText('Trips to the database', w / 2, 58); g.fillStyle = PJ.slow ? RUST : TEAL; g.font = '800 138px Archivo'; g.fillText(String(PJ.trips), w / 2, 188);
+    const cw = 15.4; for (let i = 0; i < 21; i++){ g.fillStyle = i < PJ.got ? TEAL : 'rgba(74,48,24,.18)'; g.fillRect(w / 2 - 21 * cw / 2 + i * cw, 216, cw - 4, 22); }
+    g.fillStyle = INK2; g.font = '600 24px Figtree'; g.fillText(`${PJ.got} of 21 answers in`, w / 2, 274); tx.needsUpdate = true; };
+  drawBoard();
+  // ---- tweens
+  const fly = (o, to, q, dur, {arc = 0.6, delay = 0, end = null, scale = 1} = {}) => PJ.tw.push({o, p0:null, q0:null, to:to.clone(), q:q && q.clone(), dur, arc, t:-delay, end, scale});
+  const tweens = dt => { for (const w of [...PJ.tw]){ w.t += dt; if (w.t < 0) continue; if (!w.p0){ w.p0 = w.o.position.clone(); w.q0 = w.o.quaternion.clone(); w.s0 = w.o.scale.x; }
+      const u = Math.min(1, w.t / w.dur), e = u * u * (3 - 2 * u); w.o.position.lerpVectors(w.p0, w.to, e); w.o.position.y += w.arc * Math.sin(Math.PI * u); if (w.q) w.o.quaternion.slerpQuaternions(w.q0, w.q, e); w.o.scale.setScalar(w.s0 + (w.scale - w.s0) * e);
+      if (u >= 1){ PJ.tw.splice(PJ.tw.indexOf(w), 1); w.end && w.end(); } } };
+  // ---- arms: two-bone reach, applied over whatever the legs are doing
+  const bone = n => av.model.getObjectByName('mixamorig' + n), ARM = ['Left', 'Right'].map(s => ({s:s === 'Left' ? 1 : -1, a:bone(s + 'Arm'), f:bone(s + 'ForeArm'), h:bone(s + 'Hand')}));
+  const a = V3(), b = V3(), c = V3(), d = V3(), e = V3(), q1 = new THREE.Quaternion(), q2 = new THREE.Quaternion(), fw = V3(), rt = V3(), mid = V3();
+  const aim = (bn, child, to) => { bn.getWorldPosition(a); child.getWorldPosition(b); b.sub(a).normalize(); c.copy(to).sub(a).normalize(); q1.setFromUnitVectors(b, c); bn.getWorldQuaternion(q2); q1.multiply(q2); bn.parent.getWorldQuaternion(q2).invert(); bn.quaternion.copy(q2.multiply(q1)); bn.updateMatrixWorld(true); };
+  let reach = 0; const holdP = V3(), holdQ = new THREE.Quaternion();
+  const arms = dt => {
+    const held = PJ.carry || XJ.carry || AJ.carry, rope = XJ.pull || AJ.pull; reach += ((held || rope ? 1 : 0) - reach) * (1 - Math.exp(-dt * 11)); if (reach < 0.02 && !held) return;
+    av.root.updateMatrixWorld(true); fw.set(Math.sin(P.yaw), 0, Math.cos(P.yaw)); rt.set(fw.z, 0, -fw.x);   // his left is +x when he faces +z
+    ARM[0].a.getWorldPosition(mid); ARM[1].a.getWorldPosition(d); mid.add(d).multiplyScalar(0.5);
+    const crate = held && held.fill, wide = crate ? 0.25 : 0.1, fwd = crate ? 0.37 : 0.33, dn = crate ? 0.25 : 0.17;
+    holdP.copy(mid).addScaledVector(fw, fwd); holdP.y -= dn; holdQ.setFromAxisAngle(d.set(0, 1, 0), P.yaw + Math.PI);
+    for (const A of ARM){ if (rope && !held && A.s > 0) continue;
+      A.a.getWorldPosition(d); A.f.getWorldPosition(e); const l1 = d.distanceTo(e); A.h.getWorldPosition(b); const l2 = e.distanceTo(b);
+      const T = V3().copy(b).lerp(rope && !held ? V3().copy(rope) : V3().copy(holdP).addScaledVector(rt, A.s * wide), reach), v = V3().subVectors(T, d), L = Math.min(v.length(), (l1 + l2) * 0.985), n = v.normalize(), k = (l1 * l1 - l2 * l2 + L * L) / (2 * L), hh = Math.sqrt(Math.max(0, l1 * l1 - k * k));
+      const pole = V3(0, -1, 0).addScaledVector(rt, A.s * 0.55).addScaledVector(fw, -0.25); pole.addScaledVector(n, -pole.dot(n)).normalize();
+      aim(A.a, A.f, V3().copy(d).addScaledVector(n, k).addScaledVector(pole, hh)); aim(A.f, A.h, V3().copy(d).addScaledVector(n, L));
+    }
+    if (held && !held.free){ const o = held.o; o.position.copy(holdP); if (crate) o.position.y -= 0.13; else o.position.addScaledVector(fw, 0.05); o.quaternion.copy(holdQ); }
+  };
+  // ---- flow
+  const go = (step, target, verb, head) => { PJ.step = step; PJ.target = target; if (target) target.verb = verb; PJ.head = head; };
+  const panel = (h, p, btns, nums = []) => { $('jobH').textContent = h; $('jobP').textContent = p; $('jobN').innerHTML = nums.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join(''); $('jobB').innerHTML = '';
+    for (const [t, f, dark] of btns){ const el = document.createElement(typeof f === 'string' ? 'a' : 'button'); el.className = 'pill' + (dark ? ' dark' : ''); el.textContent = t; if (typeof f === 'string'){ el.href = f; el.target = '_blank'; el.rel = 'noopener'; } else el.onclick = () => { shut(); f(); }; $('jobB').append(el); }
+    rewriteSiteLinks($('jobB')); $('job').classList.add('on'); PJ.open = true; };
+  const shut = () => { $('job').classList.remove('on'); PJ.open = false; };
+  Object.assign(PJ, {fly, panel, shut});
+  const pickSlip = i => { const s = slips[i]; PJ.carry = s; s.free = true; av.root.updateMatrixWorld(true); fly(s.o, V3(P.pos.x + Math.sin(P.yaw) * 0.38, P.pos.y + 0.95, P.pos.z + Math.cos(P.yaw) * 0.38), null, 0.45, {arc:0.35, end:() => s.free = false}); };
+  const freeCar = () => PJ.cars.find(c => c.t < 0);
+  const park = () => { let shown = false; for (const c of PJ.cars){ if (c.t >= 0){ c.g.visible = true; continue; } c.g.visible = !shown && !PJ.cars.some(k => k.t >= 0 && (k.t < 1.4 || k.t > 6.3)); shown ||= c.g.visible; c.u = UA; c.side = 1; c.low = LOW; } };
+  const TR = {up:0.6, go:3.0, down:3.5, back:4.6, home:7.0, end:7.6};
+  const send = () => { const c = freeCar(), it = PJ.carry; if (!c || !it || it.free) return false; const first = PJ.trips === 0 && !PJ.sorted;
+    PJ.carry = null; it.free = true; PJ.trips++; drawBoard(); PJ.lev = 1; c.u = UA; c.side = 1; c.low = LOW; setCar(c); c.load = it; c.t = -0.001; c.wait = true;
+    const to = tray(c, V3()); if (!it.fill) to.y += 0.02; const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(it.fill ? 0 : -Math.PI / 2, 0, 0));
+    fly(it.o, to, q, 0.45, {arc:0.25, end:() => { c.wait = false; c.t = 0; }}); if (first) PJ.shot = {c, k:'ride'}; return true; };
+  const arrive = c => { const it = c.load; c.load = null; c.t = -1;
+    if (it.fill){ it.o.visible = false; const set = slips.filter(s => s.kind === it.i), from = tray(c, V3()); set.forEach((s, n) => { s.o.visible = true; s.o.scale.setScalar(0.6); s.o.position.copy(from); deliver(s, n * 0.1); }); }
+    else deliver(it, 0);
+    if (PJ.shot && PJ.shot.c === c || PJ.sorted && PJ.trips === 3 && !PJ.cars.some(k => k.t >= 0)) PJ.shot = {k:'rack', t:PJ.sorted ? 3.0 : 2.0, last:PJ.sorted}; };
+  const deliver = (s, delay) => fly(s.o, slot(s.i), slotQ, 0.8, {arc:0.9, delay, scale:1, end:() => { PJ.got++; drawBoard(); if (!PJ.sorted) afterOne(); else if (PJ.got === 21) finish(); }});
+  const afterOne = () => { if (!PJ.on || PJ.sorted) return; PJ.busy = false;
+    if (PJ.got === 21){ panel('21 trips, one screen', 'It works, but everyone who opens a chat waits for all of it. Now try it sorted.', [['Sort them by kind', sortIt, true]]); return; }
+    const n = PJ.got; go('choose', LEV, 'Send the next one', 'Your call');
+    panel(n === 1 ? 'One answer in, 20 to go' : `${n} answers in, ${21 - n} to go`, n === 1 ? 'That is how the old chat loaded: one question, one trip, 21 times for every screen.' : n < 4 ? 'Same rope, same speed. It just makes too many trips.' : 'You can finish it this way. The people waiting would rather you didn’t.', [['Sort them by kind first', sortIt, true], ['Send the next one', nextOne]]); };
+  const nextOne = () => { PJ.busy = true; pickSlip(PJ.got); const w = () => { if (!PJ.on || PJ.sorted) return; if (!send()) PJ.later = {t:0.1, f:w}; }; PJ.later = {t:0.55, f:w}; };
+  const sortIt = () => { PJ.sorted = true; PJ.slow = false; PJ.got = PJ.trips = PJ.sent = 0; PJ.busy = false; drawBoard(); slips.forEach((s, i) => fly(s.o, s.home.p, s.home.q, 0.7, {arc:0.8, delay:i * 0.012})); say('Next chat, same 21 questions. This time I’ll sort them.', 3.4); go('sort', TAB, 'Sort them by kind', 'Sort first'); };
+  const doSort = () => { PJ.busy = true; crates.forEach((k, i) => { k.o.visible = true; k.fill.visible = false; k.o.scale.setScalar(1); k.o.position.copy(benchAt(i)).add(V3(0, 1.4, 0)); k.o.quaternion.copy(slotQ).multiply(new THREE.Quaternion().setFromAxisAngle(V3(0, 1, 0), Math.PI / 2)); k.free = true; fly(k.o, benchAt(i), null, 0.45, {arc:0, delay:i * 0.12}); });
+    slips.forEach((s, i) => { const to = benchAt(s.kind); to.y += 0.2; fly(s.o, to, slotQ, 0.42, {arc:0.5, delay:0.75 + i * 0.085, scale:0.75, end:() => { s.o.visible = false; crates[s.kind].fill.visible = true; if (i === 20){ PJ.busy = false; say('Three kinds, three crates.', 2.4); go('crate', TAB, `Pick up the ${NAMES[0]}`, 'Carry the crates'); } }}); }); };
+  const takeCrate = () => { const k = crates[PJ.sent]; PJ.carry = k; k.free = true; fly(k.o, V3(P.pos.x + Math.sin(P.yaw) * 0.4, P.pos.y + 0.8, P.pos.z + Math.cos(P.yaw) * 0.4), holdQ.setFromAxisAngle(V3(0, 1, 0), P.yaw + Math.PI), 0.4, {arc:0.2, end:() => k.free = false}); go('send', LEV, `Send the ${NAMES[PJ.sent]}`, 'Carry the crates'); };
+  const finish = () => { PJ.done = true; PJ.busy = true; go('end', null); react(STATIONS.find(s => s.id === 'chat')); PJ.later = {t:1.4, f:() => { PJ.shot = {k:'end'}; document.body.classList.add('jobend'); gesture('cheer', 2.4); panel('Three trips instead of 21', 'Nothing got faster except the asking. Things people check all the time, like who is online, stay at the counter in Redis and skip the trip.', [['Read the case study', 'https://shashankdhiman.in/work/messaging-system', true], ['Keep walking', () => PJ.quit()], ['Again', () => { PJ.quit(); PJ.start(); }]],
+      [['Database queries for one chat screen', '21 → 3'], ['Server reply time', '70% faster'], ['Round trips for chat history', '60% fewer']]); }}; };
+  PJ.start = () => { if (job()) return; resetEmote(); closeCard(); if (tour.on) endTour(); PJ.on = true; seen.add('chat'); markJournal('chat'); document.body.classList.add('job'); $('prompt').classList.remove('on'); nearSt = null;
+    PJ.trips = PJ.got = PJ.sent = 0; PJ.sorted = false; PJ.slow = true; PJ.busy = false; PJ.tw.length = 0; reset(); crates.forEach(k => k.o.visible = false); drawBoard(); pickSlip(0);
+    say('Someone just opened a chat. That one screen needs 21 answers from the database.', 4.6); go('send', LEV, 'Send it to the database', 'Question 1 of 21'); };
+  PJ.quit = () => { if (!PJ.on) return; PJ.on = false; PJ.carry = null; PJ.tw.length = 0; PJ.later = null; PJ.shot = null; PJ.busy = false; PJ.target = null; if (!MAP.on) C.override = null; P.locked = false; shut(); document.body.classList.remove('job', 'jobend'); $('qH').textContent = 'Next stop'; $('prompt').classList.remove('on'); nearSt = null;
+    for (const c of PJ.cars){ c.t = -1; c.load = null; } PJ.trips = PJ.got = 0; reset(); crates.forEach(k => k.o.visible = false); drawBoard(); };
+  const ready = () => PJ.target && !PJ.busy && !PJ.open && !PJ.shot && Math.hypot(P.pos.x - PJ.target.x, P.pos.z - PJ.target.z) < PJ.target.r && !(PJ.step === 'send' && (!PJ.carry || PJ.carry.free || !freeCar() || PJ.cars.some(c => c.t >= 0 && (c.t < 1.4 || c.t > 6.2))));
+  PJ.nearCheck = () => { const on = ready(); nearSt = on ? PJ.target : null; $('prompt').classList.toggle('on', on && state === 'play'); if (on) $('promptTxt').textContent = PJ.target.verb; if (Math.hypot(P.pos.x - PI.post.x, P.pos.z - PI.post.z) > 34) PJ.quit(); };
+  PJ.act = () => { if (!ready()) return; P.path = null; P.faceYaw = Math.atan2(PJ.target.look[0] - P.pos.x, PJ.target.look[1] - P.pos.z); $('prompt').classList.remove('on');
+    if (PJ.step === 'send'){ if (!send()) return; if (PJ.sorted){ PJ.sent++; if (PJ.sent < 3) go('crate', TAB, `Pick up the ${NAMES[PJ.sent]}`, 'Carry the crates'); else { go('wait', null); PJ.busy = true; } } else { PJ.busy = true; go('wait', LEV, '', 'On its way'); } }
+    else if (PJ.step === 'sort') doSort(); else if (PJ.step === 'crate') takeCrate(); };
+  PJ.card = dist => { if (!PJ.on) return; const s = PJ.target; $('qH').textContent = PJ.sorted ? 'Sorted by kind' : 'One at a time'; $('qN').textContent = `${PJ.got} of 21 answers`; if (s){ $('qT').textContent = PJ.step === 'send' ? s.verb : PJ.step === 'crate' || PJ.step === 'sort' ? s.verb : PJ.head; $('qD').textContent = PJ.step === 'wait' ? 'Watch it cross' : PJ.open ? 'Pick one below' : dist < s.r ? (matchMedia('(pointer:coarse)').matches || innerWidth < 560 ? 'You’re here · tap below' : 'You’re here · press E') : `${Math.round(dist)} m · ${s.place}`; } else { $('qT').textContent = PJ.got === 21 ? 'All 21 answers in' : 'On their way'; $('qD').textContent = `${PJ.trips} trips to the database`; }
+    if ($('qJ').children.length !== 21) $('qJ').innerHTML = '<i></i>'.repeat(21); [...$('qJ').children].forEach((el, i) => el.className = i < PJ.got ? 'on' : ''); };
+  const sp = V3(), ez = u => { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); };
+  PJ.update = dt => {
+    if (PJ.later){ PJ.later.t -= dt; if (PJ.later.t <= 0){ const f = PJ.later.f; PJ.later = null; f(); } }
+    let run = 0;
+    for (const c of PJ.cars){ if (c.t >= 0 && !c.wait){ const t0 = c.t; c.t += dt; const t = c.t;
+        if (t < TR.up){ c.low = LOW * (1 - ez(t / TR.up)); c.u = UA; }
+        else if (t < TR.go){ c.low = 0; c.u = UA + (UB - UA) * ez((t - TR.up) / (TR.go - TR.up)); run = 1; }
+        else if (t < TR.down) c.low = 1.0 * ez((t - TR.go) / (TR.down - TR.go));
+        else if (t < TR.back){ c.low = t < TR.back - 0.5 ? 1.0 : 1.0 * (1 - ez((t - TR.back + 0.5) / 0.5)); }
+        else if (t < TR.home){ c.low = 0; const u = (t - TR.back) / (TR.home - TR.back), w = Math.min(1, u / 0.18); c.side = 1 - 2 * ez(w); c.u = u < 0.18 ? UB + (1 - UB) * Math.sin(Math.PI * w) * 0.9 : UB + (UA - UB) * ez((u - 0.18) / 0.82); run = 1; }
+        else { c.low = LOW * ez((t - TR.home) / (TR.end - TR.home)); }
+        const it = c.load, kd = it.fill ? it.i : it.kind; if (t0 < TR.down - 0.2 && t >= TR.down - 0.2) drawers[kd].want = 1; if (t0 < TR.back - 0.35 && t >= TR.back - 0.35) drawers[kd].want = 0;
+        setCar(c); const sw = run ? Math.sin(time * 2.6 + c.u * 9) * 0.035 : 0; c.o.rotation.z = sw; tray(c, it.o.position); if (!it.fill) it.o.position.y += 0.02; if (it.fill) it.o.rotation.set(0, carYaw, 0); else if (t > TR.down - 0.1 && t < TR.back - 0.1){ const u = (t - TR.down + 0.1) / (TR.back - TR.down), k = ez(u < 0.5 ? u * 2.2 : (1 - u) * 2.2); drawers[kd].o.getWorldPosition(sp); it.o.position.lerp(sp, k); it.o.position.y += Math.sin(Math.PI * k) * 0.5; }
+        if (t >= TR.end) arrive(c); }
+      else if (!c.wait){ setCar(c); } }
+    park();
+    for (const w of wheels) w.rotation.y += (PJ.spin = (PJ.spin || 0) + (run * 5.4 - (PJ.spin || 0)) * (1 - Math.exp(-dt * 4))) * dt * 0.7;
+    PJ.lev = Math.max(0, (PJ.lev || 0) - dt * 0.9); lever.rotation.x = -0.28 + 0.75 * Math.sin(Math.PI * Math.min(1, PJ.lev * 1.0));
+    for (const w of drawers){ w.k += (w.want - w.k) * (1 - Math.exp(-dt * 7)); w.o.position.copy(w.p).addScaledVector(w.n, w.k * 0.36); }
+    tweens(dt); arms(dt);
+    // shots: ride along with the first car, then look at the rack
+    if (PJ.shot){ const S = PJ.shot; P.locked = true;
+      if (S.k === 'ride'){ const c = S.c, tall = innerHeight > innerWidth; sp.copy(c.g.position); const cz = Math.min(6.2, sp.z + (tall ? 5.6 : 4.4)); C.override = {pos:[sp.x - 1.7 + 2.0 * c.u, 3.15, cz], tgt:[PI.archive.x + (sp.x - PI.archive.x) * 0.45, 3.1, Math.min(sp.z - 3, PI.archive.z + 5)], fov:tall ? 58 : 48, k:1}; }
+      else if (S.k === 'end'){ const tall = innerHeight > innerWidth; P.yaw += angDiff(P.yaw, Math.PI - 0.1) * (1 - Math.exp(-dt * 6)); C.override = {pos:[P.pos.x + (tall ? 0.1 : 0.9), 2.3, P.pos.z - (tall ? 5.6 : 5.0)], tgt:[P.pos.x - (tall ? 0.2 : 1.0), tall ? 0.2 : 1.0, P.pos.z], fov:tall ? 54 : 46, k:1}; }
+      else { const o = local([0.1, innerHeight > innerWidth ? -6.6 : -4.9, 1.6]), t = local([0.45, 1, 1.85]); C.override = {pos:o.toArray(), tgt:t.toArray(), fov:40, k:1}; S.t -= dt; if (S.t <= 0 && !(S.last && PJ.got < 21)) PJ.shot = null; }
+      if (!PJ.shot){ C.override = null; P.locked = false; } }
+    else if (P.locked && PJ.on){ P.locked = false; C.override = null; }
+  };
+  $('cardBody').addEventListener('click', e => { if (e.target.closest('[data-job]')){ closeCard(); if (tour.on) endTour(); if (!goTo(PI.counter[0], PI.counter[1], () => PJ.start(), false)) PJ.start(); } });
+}
+
+await STEP('the Exam Hall, running');
+// ------------------------------------------------------------ the exam job: ring the bell, watch five students fill the server, carry the checker out of the server
+// and onto a laptop, ring again for 200, then open the one flag that comes in. Every laptop in the hall stands for a student at home.
+const SIM = {fx:[...GOLD.sparks.map(k => k.sp)]};   // sprites and halos the ambient-occlusion pass must skip
+JOBS.push(
+  {id:'x_bell', x:XI.bellStand[0], z:XI.bellStand[1], r:1.4, look:XI.bell, title:'The school bell', place:'Bell'},
+  {id:'x_srv', x:XI.serverStand[0], z:XI.serverStand[1], r:1.3, look:XI.server, title:'The server', place:'Server'},
+  {id:'x_lap', x:57.95, z:0.5, r:1.2, look:XI.desks[7], title:'A student’s laptop', place:'Front row'},
+  {id:'x_desk', x:XI.proctorStand[0], z:XI.proctorStand[1], r:1.2, look:[63, 2.6], title:'The proctor’s desk', place:'Proctor’s desk'});
+{
+  const [BELL, SRV, LAP, DESK] = JOBS.slice(-4), V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), FLOOR = info.pavilion.floor;
+  const AMBER = '#f0a83a', GREEN = '#58d3b4', CREAM = '#f3ead6', RED = '#e2553a';
+  const canvasOf = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
+  const texOf = c => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+  const lit = (tx, k = 0.95) => new THREE.MeshStandardMaterial({color:0x0a0d0d, roughness:0.32, emissive:0xffffff, emissiveMap:tx, emissiveIntensity:k, polygonOffset:true, polygonOffsetFactor:-2, polygonOffsetUnits:-2});
+  const text = (g, t, x, y, font, color, align = 'left') => { g.font = font; g.textAlign = align; g.textBaseline = 'alphabetic'; g.fillStyle = color; g.fillText(t, x, y); };
+  const box = (g, x, y, w, h, r, color) => { g.fillStyle = color; g.beginPath(); g.roundRect(x, y, w, h, r); g.fill(); };
+  const tick = (g, x, y, s, color, bg) => { g.fillStyle = bg; g.beginPath(); g.arc(x, y, s, 0, 7); g.fill(); g.strokeStyle = color; g.lineWidth = s * 0.28; g.lineCap = g.lineJoin = 'round'; g.beginPath(); g.moveTo(x - s * 0.42, y + s * 0.02); g.lineTo(x - s * 0.1, y + s * 0.36); g.lineTo(x + s * 0.45, y - s * 0.34); g.stroke(); };
+
+  // ---- the students, as their webcams see them: [skin, hair, style, shirt, wall, glasses]
+  const LOOKS = [['#c98f66', '#211814', 'crop', '#2f6f6a', '#e3d3b6', 0], ['#e0ac82', '#2b1b14', 'long', '#b8553a', '#cfd8cf', 0], ['#a86d47', '#15100e', 'curly', '#d6a23a', '#d9cbb4', 1], ['#d39a70', '#1d1512', 'bun', '#4a5f8a', '#e6dcc8', 0], ['#b97c53', '#241a15', 'side', '#7a4a5e', '#c9d3d4', 1],
+    ['#8f5a3a', '#120d0b', 'crop', '#c9b48a', '#d8d0bf', 0], ['#dca57c', '#3a231a', 'bob', '#3f7a57', '#e2cfc0', 1], ['#c08457', '#1a1310', 'side', '#a8432c', '#d3d9cb', 0], ['#cf966c', '#201612', 'long', '#55656b', '#e6d8b8', 1], ['#9c6440', '#17100d', 'beard', '#2b5a7a', '#dccdb8', 0]];
+  const SW = 200, SH = 180;
+  const shade = (hex, k) => { const c = new THREE.Color(hex); return '#' + (k < 0 ? c.lerp(new THREE.Color('#2a120a'), -k) : c.lerp(new THREE.Color('#fff2e0'), k)).getHexString(); };
+  function portrait([skin, hair, style, shirt, wall, specs], pose){
+    const [c, g] = canvasOf(SW, SH), away = pose === 2, cx = away ? 106 : 100, f = away ? 13 : 0, dk = shade(skin, -0.22), ell = (x, y, rx, ry, col, rot = 0) => { g.fillStyle = col; g.beginPath(); g.ellipse(x, y, rx, ry, rot, 0, 7); g.fill(); };
+    g.fillStyle = wall; g.fillRect(0, 0, SW, SH); let lg = g.createLinearGradient(0, 0, SW, SH); lg.addColorStop(0, 'rgba(255,250,235,.55)'); lg.addColorStop(1, 'rgba(70,46,26,.22)'); g.fillStyle = lg; g.fillRect(0, 0, SW, SH);
+    g.fillStyle = 'rgba(74,48,24,.3)'; g.fillRect(142, 52, 58, 5); ['#8a4a34', '#3f6a66', '#c49a4a', '#5a4a5e'].forEach((b, i) => { g.globalAlpha = 0.55; g.fillStyle = b; g.fillRect(148 + i * 11, 26 + (i % 2) * 5, 9, 26 - (i % 2) * 5); g.globalAlpha = 1; });
+    if (style === 'long') { g.fillStyle = hair; g.beginPath(); g.moveTo(cx - 36, 62); g.bezierCurveTo(cx - 46, 100, cx - 46, 132, cx - 36, 150); g.lineTo(cx + 38, 150); g.bezierCurveTo(cx + 46, 130, cx + 46, 98, cx + 36, 62); g.fill(); }
+    if (style === 'bob') { g.fillStyle = hair; g.beginPath(); g.roundRect(cx - 41, 34, 82, 76, 34); g.fill(); }
+    if (style === 'bun') ell(cx - f * 0.6, 25, 17, 15, hair);
+    lg = g.createLinearGradient(30, 120, 170, 180); lg.addColorStop(0, shade(shirt, 0.14)); lg.addColorStop(1, shade(shirt, -0.24));
+    g.fillStyle = lg; g.beginPath(); g.moveTo(20, 180); g.bezierCurveTo(24, 144, 58, 136, 82, 130); g.lineTo(118, 130); g.bezierCurveTo(142, 136, 176, 144, 180, 180); g.fill();
+    box(g, 86, 100, 28, 38, 11, dk); g.fillStyle = dk; g.beginPath(); g.moveTo(80, 130); g.quadraticCurveTo(100, 150, 120, 130); g.fill();
+    ell(cx - 32 + (away ? 3 : 0), 78, 6, 10, dk); if (!away) ell(cx + 32, 78, 6, 10, dk);
+    g.fillStyle = skin; g.beginPath(); g.moveTo(cx - 31, 62); g.bezierCurveTo(cx - 33, 98, cx - 16 + f * 0.4, 116, cx + f * 0.4, 116); g.bezierCurveTo(cx + 17 + f * 0.3, 116, cx + 33, 98, cx + 31, 62); g.bezierCurveTo(cx + 28, 28, cx - 28, 28, cx - 31, 62); g.fill();
+    g.save(); g.globalAlpha = 0.35; ell(cx + 20, 88, 12, 22, dk); g.restore();
+    if (style === 'beard'){ g.fillStyle = hair; g.globalAlpha = 0.85; g.beginPath(); g.moveTo(cx - 30, 78); g.bezierCurveTo(cx - 28, 108, cx - 12, 121, cx + f * 0.4, 121); g.bezierCurveTo(cx + 14, 121, cx + 30, 106, cx + 30, 78); g.bezierCurveTo(cx + 22, 92, cx + 14, 90, cx + f, 90); g.bezierCurveTo(cx - 14, 90, cx - 22, 92, cx - 30, 78); g.fill(); g.globalAlpha = 1; }
+    // eyes, brows, nose, mouth: all slide sideways when the head turns
+    for (const s of [-1, 1]){ const ex = cx + s * (away ? 11 : 13) + f, ey = 74; g.strokeStyle = hair; g.lineWidth = 3.4; g.lineCap = 'round'; g.beginPath(); g.moveTo(ex - 7, ey - 12); g.quadraticCurveTo(ex, ey - 15.5, ex + 7, ey - 12); g.stroke();
+      if (pose === 1){ g.strokeStyle = '#2a1a12'; g.lineWidth = 2.4; g.beginPath(); g.moveTo(ex - 6, ey); g.quadraticCurveTo(ex, ey + 3, ex + 6, ey); g.stroke(); } else { ell(ex, ey, away ? 6 : 7, 5, '#fbf6ee'); ell(ex + (away ? 3.4 : 0), ey + 0.4, 3.7, 4.3, '#21140e'); ell(ex + (away ? 4.4 : 1.2), ey - 1.2, 1.1, 1.1, '#fff'); }
+      if (specs){ g.strokeStyle = '#2b2320'; g.lineWidth = 2.4; g.beginPath(); g.roundRect(ex - 11, ey - 9, 22, 18, 7); g.stroke(); } }
+    if (specs){ g.beginPath(); g.moveTo(cx + f - 3, 73); g.lineTo(cx + f + 3, 73); g.stroke(); }
+    g.strokeStyle = dk; g.lineWidth = 2.6; g.beginPath(); g.moveTo(cx + f * 1.2, 78); g.quadraticCurveTo(cx + f * 1.2 + 5, 88, cx + f * 1.2 - 1, 89); g.stroke();
+    g.strokeStyle = shade(skin, -0.5); g.lineWidth = 3; g.beginPath(); g.moveTo(cx - 8 + f, 101); g.quadraticCurveTo(cx + f, 105, cx + 8 + f, 101); g.stroke();
+    // hair over the forehead
+    lg = g.createLinearGradient(cx - 30, 20, cx + 30, 70); lg.addColorStop(0, shade(hair, 0.16)); lg.addColorStop(1, hair); g.fillStyle = lg; const hx = cx + f * 0.05; g.beginPath();
+    if (style === 'curly') for (let i = 0; i < 11; i++){ const a = Math.PI * (1.04 + i * 0.092), rr = 34; g.moveTo(hx, 50); g.arc(hx + Math.cos(a) * rr, 60 + Math.sin(a) * 30, 13, 0, 7); }
+    else if (style === 'crop' || style === 'beard'){ g.moveTo(hx - 33, 66); g.bezierCurveTo(hx - 38, 24, hx - 10, 20, hx + 4, 22); g.bezierCurveTo(hx + 34, 22, hx + 38, 44, hx + 33, 66); g.bezierCurveTo(hx + 30, 50, hx + 24, 46, hx + 10, 46); g.bezierCurveTo(hx - 12, 46, hx - 28, 46, hx - 33, 66); }
+    else { g.moveTo(hx - 34, 74); g.bezierCurveTo(hx - 42, 22, hx - 6, 18, hx + 2, 20); g.bezierCurveTo(hx + 40, 20, hx + 42, 50, hx + 34, 74); g.bezierCurveTo(hx + 30, 56, hx + 16, 50, hx - 8, 38); g.bezierCurveTo(hx - 16, 50, hx - 28, 54, hx - 34, 74); }
+    g.fill(); return c;
   }
-  out.push(pts[pts.length - 1].clone());
-  const L = [0]; for (let i = 1; i < out.length; i++) L.push(L[i - 1] + out[i].distanceTo(out[i - 1]));
-  return {pts:out, L, len:L[L.length - 1]};
-}
-function at(path, s, v){ const {pts, L} = path; s = Math.min(Math.max(s, 0), path.len); let i = 1; while (i < L.length - 1 && L[i] < s) i++;
-  const t = (s - L[i - 1]) / Math.max(1e-6, L[i] - L[i - 1]); return v.lerpVectors(pts[i - 1], pts[i], t); }
+  const FACES = LOOKS.map(l => [0, 1, 2].map(p => portrait(l, p)));
+  const face = (k, t, away) => FACES[k % 10][away ? 2 : (t + k * 1.7) % 4.6 < 0.24 ? 1 : 0];
 
-// ---- routes
-const rowsX = [...new Set(S.desks.map(d => d[0]))].sort((a, b) => a - b), colsZ = [...new Set(S.desks.map(d => d[1]))].sort((a, b) => a - b);
-const PZ0 = S.pavilion.c[1], FUR = S.furnace;
-const RIDE = 0.15;   // beads slide along the top of the fat old pipes
-const OLD = rowsX.map(x => fillet([V3(x, FLOOR + 0.2 + RIDE, PZ0 - PHD + 1.0), V3(x, FLOOR + 0.2 + RIDE, PZ0 - PHD - 0.2), V3(x, ISH + 0.35 + RIDE, PZ0 - PHD - 1.2), V3(FUR[0] + 0.6, ISH + 0.35 + RIDE, FUR[1] + 1.0), V3(FUR[0] + 0.3, ISH + 0.9 + RIDE, FUR[1] + 0.2)], 0.35));
-const HUB = V3(S.switch.hub[0], ISH + 0.14, S.switch.hub[1]), OUTS = S.switch.out.map(([x, z]) => V3(x, ISH + 0.14, z));
-const TWR = S.tower, CAB = ISH + 4.2;
-const NEW = S.desks.map(([x, z]) => { const c = colsZ.indexOf(z), np = S.newPaths[c].map(p => V3(...p)).filter(p => p.x > x - 0.31 + 0.05), last = np[np.length - 1];
-  const out = z < PZ0 - 1 ? 0 : (z > PZ0 + 1 ? 2 : 1), o = OUTS[out];
-  const tail = S.switch.tails[out].map(p => V3(...p));
-  return fillet([V3(x - 0.31, FLOOR + 1.0, z), V3(x - 0.31, TOPY + 0.2, z), np[0], ...np.slice(1), V3(last.x + 0.3, ISH + 0.14, last.z), HUB, o, ...tail], 0.45); });
-const CONV = fillet(S.conveyor.map(([x, z]) => V3(x, ISH + 0.92, z)), 0.5);
+  // ---- what is going on right now
+  const FLAG = 9, V = {mode:'idle', n:0, want:0, rate:1, load:0, frozen:false, flag:false, open:false, typed:0, chk:new Float32Array(16), chkT:-1, t:0, dirty:true, tickT:0, full:null, extra:0};
+  const ORDER = [7, 11, 3, 15, 6, 10, 2, 14, 5, 9, 1, 13, 4, 8, 0, 12], seat = []; ORDER.forEach((d, i) => seat[d] = i);   // front row fills first
+  const joined = d => V.mode !== 'idle' && V.mode !== 'stop' && seat[d] < Math.floor(V.n + 0.001), checked = d => V.chk[d] > 0.6;
 
-// ---- packets: instanced glowing beads
-const NB = 260, beadGeo = new THREE.IcosahedronGeometry(1, 2), beadMat = new THREE.MeshBasicMaterial({color:0xffffff, toneMapped:false, transparent:true, opacity:0.95});
-const beads = new THREE.InstancedMesh(beadGeo, beadMat, NB); beads.instanceMatrix.setUsage(THREE.DynamicDrawUsage); beads.frustumCulled = false; scene.add(beads);
-const haloMat = new THREE.MeshBasicMaterial({color:0xffffff, toneMapped:false, transparent:true, opacity:0.22, depthWrite:false, blending:THREE.AdditiveBlending});
-const halos = new THREE.InstancedMesh(beadGeo, haloMat, NB); halos.instanceMatrix.setUsage(THREE.DynamicDrawUsage); halos.frustumCulled = false; scene.add(halos);
-const pool = [], C_TEAL = new THREE.Color('#5ff2dc'), C_ORANGE = new THREE.Color('#ff8a2a'), C_RED = new THREE.Color('#ff3b1f'), C_AMBER = new THREE.Color('#ffc94a');
-function emit(path, speed, color, size = 0.055){ if (pool.length >= NB) return; pool.push({path, s:0, speed, color, size}); }
-const m4 = new THREE.Matrix4(), tmp = V3(0, 0, 0), q0 = new THREE.Quaternion(), sc = V3(1, 1, 1);
-function drawBeads(dt){
-  let n = 0;
-  for (let i = pool.length - 1; i >= 0; i--){ const b = pool[i]; b.s += b.speed * dt; if (b.s >= b.path.len){ pool.splice(i, 1); if (b.onEnd) b.onEnd(); } }
-  for (const b of pool){ at(b.path, b.s, tmp); const k = Math.min(1, b.s / 0.4, (b.path.len - b.s) / 0.4) * b.size;
-    m4.compose(tmp, q0, sc.setScalar(k)); beads.setMatrixAt(n, m4); m4.compose(tmp, q0, sc.setScalar(k * 2.6)); halos.setMatrixAt(n, m4);
-    beads.setColorAt(n, b.color); halos.setColorAt(n, b.color); n++; }
-  beads.count = halos.count = n; beads.instanceMatrix.needsUpdate = halos.instanceMatrix.needsUpdate = true;
-  if (n){ beads.instanceColor.needsUpdate = halos.instanceColor.needsUpdate = true; }
-}
-emit(OLD[0], 0, C_TEAL); pool.length = 0;   // allocate instanceColor
-
-// ---- desk eyes: a soft light over each laptop's lens
-const glowTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), rg = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-  rg.addColorStop(0, 'rgba(255,255,255,1)'); rg.addColorStop(0.25, 'rgba(255,255,255,.75)'); rg.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = rg; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
-const EYES = S.desks.map(([x, z]) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex, color:C_TEAL, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, toneMapped:false}));
-  s.position.set(x - 0.33, FLOOR + 0.86, z); s.scale.setScalar(0.32); scene.add(s); return {s, flag:0, x, z}; });
-
-// ---- furnace: heat light, glow, smoke
-const fireL = new THREE.PointLight(0xff6a20, 0, 9, 1.6); fireL.position.set(FUR[0] - 0.95, ISH + 0.75, FUR[1] + 1.05); scene.add(fireL);
-const fireM = N('Furnace_Fire'), needle = N('Furnace_Needle');
-if (fireM) fireM.material = new THREE.MeshBasicMaterial({color:0x2a0e06, toneMapped:false});
-const C_EMBER = new THREE.Color('#2a0e06'), C_FLAME = new THREE.Color('#ff7a1a'), C_WHITE = new THREE.Color('#fff1c0');
-const smokeTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
-  for (let i = 0; i < 7; i++){ const x = 40 + Math.random() * 48, y = 40 + Math.random() * 48, r = 22 + Math.random() * 20, rg = g.createRadialGradient(x, y, 0, x, y, r);
-    rg.addColorStop(0, 'rgba(255,255,255,.55)'); rg.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = rg; g.fillRect(0, 0, 128, 128); } return new THREE.CanvasTexture(c); })();
-const SMOKE = Array.from({length:22}, () => { const s = new THREE.Sprite(new THREE.SpriteMaterial({map:smokeTex, color:0x6b6560, transparent:true, opacity:0, depthWrite:false})); s.visible = false; scene.add(s); return {s, life:0, max:1}; });
-let smokeAcc = 0; const CHIM = V3(FUR[0] - 0.1, ISH + 3.45, FUR[1]);
-function puff(dark){ const p = SMOKE.find(p => p.life <= 0); if (!p) return; p.life = p.max = 2.4 + Math.random() * 1.6; p.dark = dark;
-  p.s.position.set(CHIM.x + (Math.random() - 0.5) * 0.3, CHIM.y, CHIM.z + (Math.random() - 0.5) * 0.3); p.v = V3((Math.random() - 0.5) * 0.25 + 0.25, 0.7 + Math.random() * 0.4, (Math.random() - 0.5) * 0.25); p.s.visible = true; p.s.material.rotation = Math.random() * 6; }
-
-// ---- evidence crates on the conveyor
-const crateGeo = new THREE.BoxGeometry(0.34, 0.24, 0.3), crateMat = new THREE.MeshStandardMaterial({color:0xc79a5a, roughness:0.8}), bandMat = new THREE.MeshBasicMaterial({color:C_AMBER, toneMapped:false});
-const CRATES = Array.from({length:6}, () => { const g = new THREE.Group(), b = new THREE.Mesh(crateGeo, crateMat), band = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.05, 0.31), bandMat);
-  b.castShadow = true; g.add(b, band); g.visible = false; scene.add(g); return {g, s:-1}; });
-SIM.fx = [beads, halos, ...EYES.map(e => e.s), ...SMOKE.map(p => p.s)];
-SIM.fx.push(...GOLD.sparks.map(k => k.sp));
-
-
-const gears = [N('N8N_Gear0'), N('N8N_Gear1')], arm = N('Lever_Arm'), screens = N('Tower_Screens'), boothScr = N('Booth_Screens'), signals = [N('Signal_0'), N('Signal_1')];
-for (const o of [screens, boothScr, ...signals]) if (o) o.material = o.material.clone();
-if (arm) arm.traverse(o => { if (o.isMesh) o.material = Array.isArray(o.material) ? o.material.map(m => m.clone()) : o.material.clone(); });
-const pipesOld = N('Pipes_Old'), pipesNew = N('Pipes_New');
-if (pipesOld){ pipesOld.material = pipesOld.material.clone(); pipesOld.material.emissive = new THREE.Color('#ff5a1a'); }
-if (pipesNew){ pipesNew.material = pipesNew.material.clone(); pipesNew.material.emissive = new THREE.Color('#3fe0c8'); }
-
-// ---- world tags (crisp DOM labels pinned to places)
-const tagLayer = document.createElement('div'); tagLayer.id = 'wtags'; document.body.appendChild(tagLayer);
-function wtag(pos, cls = ''){ const el = document.createElement('div'); el.className = 'wtag ' + cls; tagLayer.appendChild(el); return {el, pos, html:''}; }
-const TAGS = {furnace:wtag(V3(FUR[0], ISH + 4.1, FUR[1])), sfu:wtag(V3(HUB.x, ISH + 2.9, HUB.z + 1.9)), hall:wtag(V3(S.pavilion.c[0], TOPY + 1.6, S.pavilion.c[1]))};
-// plain names, so the hall reads without opening a card (the live tags above carry the same name as a first line)
-const LBL = [['Start here: what this hall is', S.board, 3.4], ['Old ↔ new switch', S.lever, 2.7], ['Proctor wall', S.tower, 7.4], ['Evidence store', S.vault, 3.0], ['AI summary', S.owl, 2.6], ['Chat system · −70% latency', MU_CHAT, 3.1], ['AI features · OpenRouter', MU_AI, 3.1]]
-  .map(([t, at, y]) => { const g = wtag(V3(at[0], ISH + y, at[1]), 'lbl'); g.html = g.el.innerHTML = t; return g; });
-Object.assign(TAGS, Object.fromEntries(LBL.map((g, i) => ['lbl' + i, g])));
-const NM = {furnace:'Old video server', sfu:'Video router', hall:'Exam hall · 30 desks'};
-const setTag = (t, html) => { const k = Object.keys(NM).find(k => TAGS[k] === t); if (k) html = `<i>${NM[k]}</i>` + html; if (t.html !== html){ t.html = html; t.el.innerHTML = html; t.h = t.w = 0; } };
-const pv = V3(0, 0, 0), tagRay = new THREE.Raycaster(); let occT = 0;
-function placeTags(){
-  const near = Math.hypot(P.pos.x - S.pavilion.c[0], P.pos.z - S.pavilion.c[1]) < 26 && state === 'play';
-  occT -= 1 / 60; const recheck = occT <= 0; if (recheck) occT = 0.2;
-  for (const t of Object.values(TAGS)){
-    const d = cam.position.distanceTo(t.pos);
-    if (t.noOcc) t.hidden = false; else if (recheck && near){ tagRay.set(cam.position, pv.copy(t.pos).sub(cam.position).normalize()); tagRay.far = d - 0.3; t.hidden = tagRay.intersectObjects(OCC, true).length > 0; }
-    pv.copy(t.pos).project(cam); let vis = near && !t.hidden && pv.z < 1 && d < 30 && t.html;
-    const x = (pv.x + 1) / 2 * innerWidth, y = (1 - pv.y) / 2 * innerHeight;
-    if (vis){ const h = t.h || (t.h = t.el.offsetHeight || 34), w2 = (t.w || (t.w = t.el.offsetWidth || 140)) / 2, top = y - h - 8;
-      if (top < UI_BOX.top + 4 || UI_BOX.boxes.some(r => x + w2 > r.left && x - w2 < r.right && top < r.bottom && y > r.top)) vis = false; }
-    t.el.style.opacity = vis ? Math.min(1, (30 - d) / 6) : 0;
-    if (vis) t.el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -100%)`;
+  // ---- laptop screens: one atlas, one draw call
+  const CW = 320, CH = 208, [lc, lg] = canvasOf(CW * 4, CH * 4), lapTx = texOf(lc);
+  { const pos = [], uv = [], nor = [], idx = []; const e1 = V3(), e2 = V3(); XI.screens.forEach((q, d) => { const cx = d % 4, cy = Math.floor(d / 4), b = pos.length / 3; q.forEach(p => pos.push(...p)); e1.fromArray(q[1]).sub(V3(...q[0])); e2.fromArray(q[3]).sub(V3(...q[0])); e1.cross(e2).normalize(); for (let i = 0; i < 4; i++) nor.push(e1.x, e1.y, e1.z);
+      const u0 = cx / 4, u1 = (cx + 1) / 4, v1 = 1 - cy / 4, v0 = 1 - (cy + 1) / 4; uv.push(u0, v0, u1, v0, u1, v1, u0, v1); idx.push(b, b + 1, b + 2, b, b + 2, b + 3); });
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx);
+    const m = new THREE.Mesh(geo, lit(lapTx, 0.9)); m.name = 'Lap_Screens'; world.add(m); }
+  function drawLap(d){
+    const g = lg, x = d % 4 * CW, y = Math.floor(d / 4) * CH, on = joined(d), wait = (V.mode === 'old' || V.mode === 'big') && V.full && seat[d] === Math.round(V.want), fl = V.flag && d === FLAG, ok = checked(d);
+    g.save(); g.translate(x, y); g.beginPath(); g.rect(0, 0, CW, CH); g.clip(); g.fillStyle = '#e9e1d0'; g.fillRect(0, 0, CW, CH);
+    if (!on){
+      g.fillStyle = '#1b2a2a'; g.fillRect(0, 0, CW, CH); text(g, `Desk ${d + 1}`, CW / 2, 84, '800 40px Archivo', wait ? '#f6c9b8' : 'rgba(243,234,214,.75)', 'center');
+      text(g, wait ? 'Can’t join: server is full' : V.mode === 'stop' ? 'Exam paused' : 'Waiting for the bell', CW / 2, 122, '600 23px Figtree', wait ? '#ff9a7c' : 'rgba(243,234,214,.6)', 'center'); if (ok) tick(g, CW / 2, 164, 18, '#0f2c27', GREEN); g.restore(); return; }
+    box(g, 12, 12, 156, 138, 6, '#fffdf6'); text(g, `Question ${1 + (d * 7 + 3) % 12}`, 24, 42, '800 21px Archivo', '#2a2118'); g.fillStyle = 'rgba(60,44,28,.32)'; [120, 96].forEach((w, i) => g.fillRect(24, 56 + i * 13, w, 5));
+    for (let i = 0; i < 3; i++){ const s = i === d % 3; g.strokeStyle = s ? '#1f6f6a' : 'rgba(60,44,28,.45)'; g.fillStyle = '#1f6f6a'; g.lineWidth = 2.5; g.beginPath(); g.arc(33, 97 + i * 19, 6, 0, 7); s ? g.fill() : g.stroke(); g.fillStyle = 'rgba(60,44,28,.32)'; g.fillRect(48, 95 + i * 19, 70 + (d * 13 + i * 29) % 40, 5); }
+    const fr = V.frozen, bob = fr ? 0 : Math.sin(V.t * 1.3 + d * 2) * 2.2; g.save(); g.beginPath(); g.roundRect(178, 12, 130, 138, 6); g.clip(); g.drawImage(face(d, fr ? 0.5 : V.t, fl), 22, 0, 156, 166, 178, 10 + bob, 130, 142);
+    if (fr){ g.fillStyle = 'rgba(30,30,30,.45)'; g.fillRect(178, 12, 130, 138); } g.restore();
+    if (ok){ g.strokeStyle = fl ? AMBER : GREEN; g.lineWidth = 5; g.lineCap = 'round'; const [a, b, w, h, l] = [fl ? 212 : 205, 30 + bob, 76, 92, 17]; g.beginPath(); for (const [px, py, sx, sy] of [[a, b, 1, 1], [a + w, b, -1, 1], [a, b + h, 1, -1], [a + w, b + h, -1, -1]]){ g.moveTo(px + sx * l, py); g.lineTo(px, py); g.lineTo(px, py + sy * l); } g.stroke(); }
+    const [bg, fg, s] = fl ? [AMBER, '#2a1a06', 'Looked away'] : fr ? ['#6d6a64', '#f5f0e6', 'Frozen'] : ok ? ['#1f6f6a', '#f3fff9', 'Checked right here'] : ['#c9bba0', '#3a2e22', 'Sent to the server'];
+    g.fillStyle = bg; g.fillRect(0, 162, CW, 46); if (ok && !fl) tick(g, 30, 185, 14, '#0f2c27', GREEN); text(g, s, ok && !fl ? 54 : 16, 193, '700 24px Figtree', fg); g.restore();
   }
-}
 
-// ---- ledger + owl
-const EVENTS = ['tab switch', 'gaze away', 'window blur'];
-const hhmm = m => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
-SIM.rows = [{t:'09:58  desk 07  joined'}, {t:'10:02  desk 12  tab switch', hot:true}, {t:'10:05  desk 03  gaze away', hot:true}, {t:'10:05  desk 03  clip -> vault'}, {t:'10:09  desk 21  window blur', hot:true}, {t:'10:11  desk 12  back in view'}, {t:'10:14  desk 07  submitted'}];
-function ledgerAdd(row){ SIM.rows.push(row); if (SIM.rows.length > 40) SIM.rows.shift(); drawLedger(SIM.rows); }
-const SUMMARY = ['30 desks, 2 h 00 m session.', '3 flags worth a look:', '• desk 12: tab switch at 10:02', '• desk 03: gaze away, clip saved', '• desk 21: window lost focus', 'Everyone else: clean.', 'Reviewer time: ~2 minutes.'];
-function scrollReveal(n){ let left = n; drawScroll(SUMMARY.map(l => { const s = l.slice(0, Math.max(0, left)); left -= l.length + 6; return s; }).filter((s, i) => i === 0 || s.length)); }
-
-function flag(){
-  const free = EYES.filter(e => !e.flag); if (!free.length) return; const e = free[Math.floor(Math.random() * free.length)], i = EYES.indexOf(e), desk = String(i + 1).padStart(2, '0');
-  e.flag = 3.2; SIM.clock += 1 + Math.floor(Math.random() * 3);
-  ledgerAdd({t:`${hhmm(SIM.clock)}  desk ${desk}  ${EVENTS[Math.floor(Math.random() * EVENTS.length)]}`, hot:true});
-  const c = CRATES.find(c => c.s < 0); if (c){ c.s = 0; c.desk = desk; c.g.visible = true; }
-}
-SIM.setMode = function(m, silent){
-  if (SIM.mode === m) return; SIM.mode = m; SIM.t = 0; SIM.joined = 0; pool.length = 0;
-  if (!silent) say(m === 'old' ? 'The old way: every stream piped into one furnace. Watch it at five students.' : 'The new way: an eye on every desk, and the SFU just forwards. Nothing to decode.');
-};
-SIM.toggle = () => SIM.setMode(SIM.mode === 'new' ? 'old' : 'new');
-
-let emitAcc = 0;
-SIM.update = function(dt){
-  const near = Math.hypot(P.pos.x - S.pavilion.c[0], P.pos.z - S.pavilion.c[1]) < 40;
-  if (!near){ if (SIM.mode === 'old') SIM.setMode('new', true); beads.count = halos.count = 0; placeTags(); return; }
-  SIM.t += dt; const old = SIM.mode === 'old';
-  // lever arm eases toward its side
-  SIM.arm += ((old ? -1 : 1) - SIM.arm) * Math.min(1, dt * 6); if (arm) arm.rotation.x = SIM.arm * 0.5;
-  if (old){
-    SIM.joined = Math.min(5, Math.floor(SIM.t / 1.3) + 1);
-    const target = SIM.joined >= 5 && SIM.t > 6.2 ? 1 : SIM.joined * 0.19; SIM.heat += (target - SIM.heat) * Math.min(1, dt * 1.5);
-    SIM.cpu = Math.min(100, Math.round(SIM.heat * 100 + (SIM.heat < 0.98 ? Math.sin(time * 7) * 3 : 0)));
-    const choke = SIM.heat > 0.95;
-    emitAcc += dt * SIM.joined * (choke ? 1.2 : 3.2);
-    while (emitAcc > 1){ emitAcc -= 1; const r = Math.floor(Math.random() * Math.min(5, SIM.joined)); emit(OLD[r], choke ? 0.9 : 2.6, choke ? C_RED : C_ORANGE, 0.07); }
-    EYES.forEach((e, i) => { const on = i < SIM.joined; const blink = choke && Math.sin(time * 9 + i) > 0;
-      e.s.material.color.copy(on ? (choke ? C_RED : C_ORANGE) : C_RED); e.s.material.opacity = on ? (choke && blink ? 0.35 : 1) : (choke && i < 12 ? (blink ? 0.8 : 0.1) : 0.0); });
-    setTag(TAGS.furnace, choke ? `<b class="hot">CPU 100%</b><span>overheated at ${SIM.joined} students</span>` : `<b>CPU ${SIM.cpu}%</b><span>${SIM.joined} student${SIM.joined > 1 ? 's' : ''} decoding here</span>`);
-    setTag(TAGS.sfu, `<b class="dim">SFU idle</b><span>old path bypasses it</span>`);
-    setTag(TAGS.hall, `<b>OLD</b><span>central Python decoding</span>`);
-    smokeAcc += dt * (1 + SIM.heat * 7); while (smokeAcc > 1){ smokeAcc -= 1; puff(SIM.heat > 0.6); }
-  } else {
-    SIM.heat += (0 - SIM.heat) * Math.min(1, dt * 0.8); SIM.cpu = Math.round(SIM.heat * 100);
-    emitAcc += dt * 14;
-    while (emitAcc > 1){ emitAcc -= 1; const i = Math.floor(Math.random() * NEW.length); emit(NEW[i], 3.4, EYES[i].flag > 0 ? C_AMBER : C_TEAL, 0.05); }
-    if (!FOL.on){ SIM.flagT -= dt; if (SIM.flagT <= 0){ SIM.flagT = 3.5 + Math.random() * 3; flag(); } }   // following one exam: only its desk raises flags
-    if (FOL.on && FOL.stream){ FOL.acc += dt * 6; while (FOL.acc > 1){ FOL.acc -= 1; emit(NEW[FOL.i], 2.6, EYES[FOL.i].flag > 0 ? C_AMBER : C_TEAL, 0.075); } }
-    EYES.forEach((e, i) => { if (e.flag > 0) e.flag -= dt;
-      e.s.material.color.copy(e.flag > 0 ? C_AMBER : C_TEAL); e.s.material.opacity = e.flag > 0 ? 0.75 + 0.25 * Math.sin(time * 10) : 0.7 + 0.3 * Math.sin(time * 2.2 + i * 1.7);
-      e.s.scale.setScalar(FOL.on && i === FOL.i ? 0.62 + 0.06 * Math.sin(time * 4) : 0.32); });
-    setTag(TAGS.furnace, SIM.heat > 0.05 ? `<b>CPU ${SIM.cpu}%</b><span>cooling down</span>` : `<b class="dim">retired</b><span>no decoding on the server</span>`);
-    setTag(TAGS.sfu, `<b>200+ streams</b><span>forwarded · 0 frames decoded</span>`);
-    setTag(TAGS.hall, `<b>NEW</b><span>checks run on every desk</span>`);
-    smokeAcc += dt * 0.25; while (smokeAcc > 1){ smokeAcc -= 1; puff(false); }
+  // ---- the proctor's wall
+  const WW = 1536, WH = 640, [wc, wg] = canvasOf(WW, WH), wallTx = texOf(wc), wall = N('Wall_Screen'); planarUV(wall); wall.material = lit(wallTx, 0.92); wall.castShadow = false;
+  const SUM = ['Desk 10, one exam.', 'One moment to check:', '10:42, looked away.', 'Clip saved. The rest is clear.'], FT = 153;   // the tile that flags in a grid of 200
+  function drawWall(){
+    const g = wg, n = Math.floor(V.n + 0.001), P0 = 34, top = 104; g.fillStyle = '#12201f'; g.fillRect(0, 0, WW, WH);
+    const head = (a, b, col = 'rgba(243,234,214,.7)') => { text(g, a, P0 + 4, 70, '800 46px Archivo', CREAM); text(g, b, WW - P0 - 4, 68, '700 36px Figtree', col, 'right'); g.fillStyle = 'rgba(243,234,214,.16)'; g.fillRect(P0, 90, WW - 2 * P0, 2); };
+    if (V.mode === 'idle' || V.mode === 'stop'){ head(V.mode === 'stop' ? 'Exam paused' : 'No exam yet', V.mode === 'stop' ? 'checker is out of the server' : ''); text(g, V.mode === 'stop' ? 'Nothing to show until it’s fitted' : 'Ring the bell to start one', WW / 2, 384, '700 58px Archivo', 'rgba(243,234,214,.55)', 'center'); wallTx.needsUpdate = true; return; }
+    if (V.open){ head('Desk 10', '10:42', AMBER); g.save(); g.beginPath(); g.roundRect(P0, 122, 560, 482, 14); g.clip(); g.drawImage(face(FLAG, 0, true), 10, 8, 180, 155, P0, 122 + Math.sin(V.t) * 2, 560, 486); g.restore(); g.strokeStyle = AMBER; g.lineWidth = 8; g.beginPath(); g.roundRect(P0, 122, 560, 482, 14); g.stroke();
+      box(g, P0 + 22, 536, 210, 48, 10, AMBER); text(g, 'Clip saved', P0 + 127, 570, '800 30px Figtree', '#2a1a06', 'center');
+      box(g, 640, 122, 862, 482, 14, '#f6eddb'); text(g, 'The reviewer’s page', 684, 190, '800 42px Archivo', '#2a2118'); text(g, 'written by AI after the exam', 684, 232, '600 28px Figtree', '#6a5b48'); g.fillStyle = 'rgba(74,48,24,.25)'; g.fillRect(684, 256, 774, 2);
+      let left = Math.floor(V.typed); SUM.forEach((l, i) => { text(g, l.slice(0, Math.max(0, left)), 684, 326 + i * 68, `${i === 2 ? 800 : 600} 42px Figtree`, i === 2 ? '#a3551a' : '#2a2118'); left -= l.length + 4; }); wallTx.needsUpdate = true; return; }
+    head(V.frozen ? 'Frozen' : V.flag ? 'Desk 10 looked away' : 'Exam running', n >= 200 ? '200+ students' : `${n} student${n === 1 ? '' : 's'}`, V.frozen ? '#ff9a7c' : V.flag ? AMBER : undefined);
+    if (n > 0){ const gw = WW - 2 * P0, gh = WH - top - 26; let best = null; for (let c = 1; c <= 40; c++){ const rows = Math.ceil(n / c), s = Math.min(gw / c, gh / rows / 0.9); if (!best || s > best.s) best = {c, rows, s}; }
+      const s = best.s, h = s * 0.9, x0 = (WW - best.c * s) / 2, y0 = top + (gh - best.rows * h) / 2, gap = Math.max(2, s * 0.035);
+      for (let i = 0; i < n; i++){ const x = x0 + i % best.c * s, y = y0 + Math.floor(i / best.c) * h, fl = V.flag && i === FT % n, k = fl ? FLAG : i < 16 ? ORDER[i] : (i * 7 + 3) % 10; g.drawImage(face(k, V.frozen ? 0.5 : V.t + i * 0.37, fl), 0, 0, SW, SH, x + gap, y + gap, s - 2 * gap, h - 2 * gap); }
+      if (V.frozen){ g.save(); g.globalCompositeOperation = 'saturation'; g.fillStyle = '#808080'; g.fillRect(0, top, WW, WH - top); g.restore(); g.fillStyle = 'rgba(18,24,24,.5)'; g.fillRect(0, top, WW, WH - top); }
+      if (V.flag){ const i = FT % n, x = x0 + i % best.c * s, y = y0 + Math.floor(i / best.c) * h; g.fillStyle = 'rgba(12,24,23,.5)'; g.fillRect(0, top - 6, WW, WH); const big = 2.6, bw = s * big, bh = h * big, bx = Math.min(WW - bw - 20, x + s / 2 - bw / 2), by = Math.min(WH - bh - 14, y + h / 2 - bh / 2); g.drawImage(face(FLAG, 0, true), bx, by, bw, bh); g.strokeStyle = AMBER; g.lineWidth = 9; g.strokeRect(bx, by, bw, bh); } }
+    wallTx.needsUpdate = true;
   }
-  // furnace + pipes + signals + screens
-  fireL.intensity = SIM.heat * (5 + Math.sin(time * 13) * 1.2 + Math.sin(time * 31) * 0.8);
-  if (pipesOld) pipesOld.material.emissiveIntensity = old ? 0.25 + SIM.heat * 0.6 * (0.6 + 0.4 * Math.sin(time * 8)) : 0;
-  if (pipesNew) pipesNew.material.emissiveIntensity = old ? 0 : 0.35 + 0.1 * Math.sin(time * 3);
-  signals.forEach((s, i) => { if (!s) return; const m = s.material; m.color.set(old ? '#7a2a1a' : '#2ad49a'); m.emissive.set(old ? '#ff2a10' : '#2affb0'); m.emissiveIntensity = old ? (Math.sin(time * 6 + i * 3) > 0 ? 2 : 0.1) : 1.6; });
-  if (fireM){ const f = SIM.heat * (0.85 + 0.15 * Math.sin(time * 17) * Math.sin(time * 5.3)); fireM.material.color.copy(C_EMBER).lerp(C_FLAME, Math.min(1, f * 1.6)).lerp(C_WHITE, Math.max(0, f - 0.7) * 1.6); }
-  if (needle) needle.rotation.z = 1.25 - SIM.heat * 2.5 + (SIM.heat > 0.95 ? Math.sin(time * 40) * 0.06 : 0);
-  if (boothScr){ const m = boothScr.material; m.emissive.set(old ? '#1a2024' : '#bff7ff'); m.emissiveIntensity = old ? 0.05 : 0.75 + 0.2 * Math.sin(time * 13 + 1) * Math.sin(time * 2.3); }
-  if (screens){ const m = screens.material; m.emissive.set(old ? '#1a2024' : '#bff7ff'); m.emissiveIntensity = old ? 0.05 : 0.8 + 0.25 * Math.sin(time * 17) * Math.sin(time * 3.1); }
-  if (FOL.alert > 0){ FOL.alert -= dt; if (screens){ screens.material.emissive.set('#ffb347'); screens.material.emissiveIntensity = 1.1 + 0.5 * Math.max(0, Math.sin(time * 8)); } }
-  setTag(FOL.wallTag, FOL.on && FOL.alert > 0 ? `⚑ Desk ${FOL.desk} · gaze away · 10:42` : '');
-  { const c = FOL.crate, on = FOL.on && c && c.s >= 0; setTag(FOL.clipTag, on ? `Clip · desk ${FOL.desk} · 10:42` : ''); if (on) FOL.clipTag.pos.copy(c.g.position).y += 0.55; }
-  if (FOL.on){ const k = 0.5 + 0.5 * Math.sin(time * 3); FOL.ring.material.opacity = 0.35 + 0.4 * k; FOL.ring.material.color.copy(EYES[FOL.i].flag > 0 ? C_AMBER : C_TEAL); FOL.ring.scale.setScalar(1 + 0.08 * k); }
-  gears.forEach((g, i) => { if (g) g.rotation.y += dt * (old ? 0.2 : 1.1) * (i ? -1.45 : 1); });
-  // smoke
-  for (const p of SMOKE){ if (p.life <= 0) continue; p.life -= dt; const k = 1 - p.life / p.max;
-    p.s.position.addScaledVector(p.v, dt); p.s.scale.setScalar(0.5 + k * (p.dark ? 2.6 : 1.4)); p.s.material.opacity = Math.sin(Math.PI * k) * (p.dark ? 0.55 : 0.22);
-    p.s.material.color.set(p.dark ? 0x4a4440 : 0xd9d2c8); if (p.life <= 0) p.s.visible = false; }
-  // crates ride to the vault, then the ledger records the clip
-  for (const c of CRATES){ if (c.s < 0) continue; c.s += dt * 1.25; if (c.s >= CONV.len){ c.s = -1; c.g.visible = false; ledgerAdd({t:`${hhmm(SIM.clock)}  desk ${c.desk}  clip -> vault`}); continue; }
-    at(CONV, c.s, c.g.position); const nx = at(CONV, c.s + 0.1, tmp.clone()); c.g.lookAt(nx.x, c.g.position.y, nx.z); }
-  // the owl writes when you are near
-  const dOwl = Math.hypot(P.pos.x - S.owl[0], P.pos.z - S.owl[1]);
-  if (!FOL.on){ if (dOwl < 7 && !SIM.scrollOn){ SIM.scrollOn = true; SIM.scrollT = 0; }
-    if (dOwl > 10) SIM.scrollOn = false; }
-  if (SIM.scrollOn && SIM.scrollT < 400){ const before = Math.floor(SIM.scrollT); SIM.scrollT += dt * 26; if (Math.floor(SIM.scrollT) !== before) scrollReveal(Math.floor(SIM.scrollT)); }
-  drawBeads(dt); placeTags();
-};
-// ---- follow one exam: one desk's whole story (driven by the sequence further down)
-const FOL = SIM.follow = {on:false, i:5, stream:false, acc:0, alert:0, crate:null, desk:'06'};
-FOL.ring = new THREE.Mesh(new THREE.RingGeometry(0.62, 0.74, 48).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({color:C_TEAL, transparent:true, opacity:0, depthWrite:false, toneMapped:false, blending:THREE.AdditiveBlending}));
-FOL.ring.position.set(EYES[FOL.i].x + 0.1, FLOOR + 0.03, EYES[FOL.i].z); FOL.ring.visible = false; scene.add(FOL.ring); SIM.fx.push(FOL.ring);
-FOL.tag = wtag(V3(EYES[FOL.i].x, FLOOR + 1.05, EYES[FOL.i].z), 'lbl'); TAGS.follow = FOL.tag;
-FOL.clipTag = wtag(V3(0, -50, 0), 'lbl'); TAGS.followClip = FOL.clipTag;
-FOL.wallTag = wtag(screens ? new THREE.Box3().setFromObject(screens).getCenter(V3(0, 0, 0)).add(V3(-0.2, 0.55, 0)) : V3(TWR[0], ISH + 6, TWR[1]), 'lbl'); TAGS.followWall = FOL.wallTag;
-FOL.tag.noOcc = FOL.clipTag.noOcc = FOL.wallTag.noOcc = true;   // the story's own tags are pinned to things the camera is looking at
-const SUMMARY_BASE = [...SUMMARY];
-const SUMMARY_ONE = [`Desk ${FOL.desk} · one exam session.`, '1 moment worth a look:', `• 10:42 gaze away, clip saved`, 'Everything else: clean.', 'Reviewer: check one clip.'];
-SIM.followSet = on => {
-  FOL.on = on; FOL.stream = false; FOL.alert = 0; FOL.crate = null; FOL.ring.visible = on; EYES[FOL.i].flag = 0;
-  setTag(FOL.tag, on ? `Desk ${FOL.desk} · the exam we follow` : ''); FOL.tag.html = on ? FOL.tag.html : '';
-  if (!on){ SUMMARY.splice(0, SUMMARY.length, ...SUMMARY_BASE); SIM.scrollOn = false; SIM.flagT = 3; }
-};
-SIM.followFlag = () => { EYES[FOL.i].flag = 1e6; SIM.clock = 10 * 60 + 42; FOL.alert = 1e6; ledgerAdd({t:`10:42  desk ${FOL.desk}  gaze away`, hot:true}); };
-SIM.followUnflag = () => { EYES[FOL.i].flag = 0; FOL.alert = 0; };
-SIM.followClip = () => { const c = CRATES.find(c => c.s < 0) || CRATES[0]; c.s = 0; c.desk = FOL.desk; c.g.visible = true; FOL.crate = c; return c; };
-SIM.followSummary = () => { SUMMARY.splice(0, SUMMARY.length, ...SUMMARY_ONE); SIM.scrollOn = true; SIM.scrollT = 0; scrollReveal(0); };
-SIM.clipLeft = () => FOL.crate && FOL.crate.s >= 0 ? (CONV.len - FOL.crate.s) / 1.25 : 0;
+
+  // ---- the server: load dial, unit lights, beacon, the second cabinet, the checker in its slot
+  const DW = 320, [dc, dg] = canvasOf(DW, DW), dialTx = texOf(dc), dial = N('Server_Dial'); planarUV(dial); dial.material = lit(dialTx, 0.8); dial.material.alphaTest = 0; let dialShown = -1;
+  { const p = dial.geometry.attributes.position; dial.geometry = new THREE.CircleGeometry(0.29, 48); dial.geometry.translate(0, 0, 0.004); }
+  function drawDial(){
+    const g = dg, c = DW / 2, a0 = Math.PI * 0.78, a1 = Math.PI * 2.22, k = Math.min(1, V.load), jit = V.load > 0.985 ? Math.sin(time * 38) * 0.012 : 0, a = a0 + (a1 - a0) * (k + jit); g.fillStyle = '#f6eddb'; g.fillRect(0, 0, DW, DW); g.lineCap = 'butt'; g.lineWidth = 26;
+    for (const [u, v, col] of [[0, 0.6, '#3a9a86'], [0.6, 0.85, '#e0a336'], [0.85, 1, '#c8412a']]){ g.strokeStyle = col; g.beginPath(); g.arc(c, c, 116, a0 + (a1 - a0) * u + 0.012, a0 + (a1 - a0) * v - 0.012); g.stroke(); }
+    const word = V.load > 0.97 ? 'FULL' : V.mode === 'new' && V.n > 30 ? 'STEADY' : 'LOAD'; text(g, word, c, c + 92, '800 40px Archivo', V.load > 0.97 ? '#b3361c' : '#2a2118', 'center');
+    g.strokeStyle = '#2a2118'; g.lineWidth = 11; g.lineCap = 'round'; g.beginPath(); g.moveTo(c - Math.cos(a) * 20, c - Math.sin(a) * 20); g.lineTo(c + Math.cos(a) * 98, c + Math.sin(a) * 98); g.stroke(); g.fillStyle = '#b8862f'; g.beginPath(); g.arc(c, c, 17, 0, 7); g.fill(); dialTx.needsUpdate = true;
+  }
+  const led = new THREE.InstancedMesh(new THREE.SphereGeometry(0.017, 10, 8), new THREE.MeshBasicMaterial({toneMapped:false}), XI.led.length), m4 = new THREE.Matrix4(), col = new THREE.Color(); led.name = 'Server_Leds';
+  XI.led.forEach((p, i) => { led.setMatrixAt(i, m4.makeTranslation(...p)); led.setColorAt(i, col.set('#26413d')); }); world.add(led);
+  const beacon = N('Server_Beacon'); beacon.material = new THREE.MeshStandardMaterial({color:'#5a1a10', emissive:'#ff3a1a', emissiveIntensity:0, roughness:0.35}); seeThrough(beacon.material);
+  const extra = N('Server_Extra'), extraY = extra.position.y; extra.visible = false;
+  const checker = N('Checker'), slotP = V3(...XI.slot), slotQ = new THREE.Quaternion().setFromAxisAngle(V3(0, 1, 0), XI.serverYaw), CK = {o:checker, fill:true, free:false};
+  const dock = () => { checker.visible = true; checker.scale.setScalar(1); checker.position.copy(slotP); checker.quaternion.copy(slotQ); };
+  // ---- a clip-on checker for every laptop, and the flag
+  const M0 = N('Lap_Module'); M0.visible = false; const mods = new THREE.InstancedMesh(M0.geometry, new THREE.MeshStandardMaterial({color:'#2a9d8a', emissive:'#2a9d8a', emissiveIntensity:0.35, roughness:0.4}), 16); mods.castShadow = false; world.add(mods);
+  const modQ = new THREE.Quaternion().setFromAxisAngle(V3(0, 1, 0), Math.PI / 2), modS = V3(), modP = V3();
+  const drawMods = () => { for (let d = 0; d < 16; d++){ const u = V.chk[d], k = u <= 0 ? 0 : 1 + 2.2 * Math.pow(u - 1, 3) + 1.2 * Math.pow(u - 1, 2); mods.setMatrixAt(d, m4.compose(modP.fromArray(XI.modules[d]), modQ, modS.setScalar(Math.max(0.0001, k)))); } mods.instanceMatrix.needsUpdate = true; mods.visible = V.chk.some(v => v > 0); };
+  const flag = N('Exam_Flag'); flag.position.set(XI.desks[FLAG][0] + 0.24, FLOOR + 0.74, XI.desks[FLAG][1] - 0.52); flag.rotation.y = 0.5; flag.visible = false; let flagK = 0;
+  flag.traverse(o => { if (o.isMesh && o.material.name === 'Amber'){ o.material = new THREE.MeshStandardMaterial({color:'#e8932a', emissive:'#ee8a1e', emissiveIntensity:0.55, roughness:0.7, side:THREE.DoubleSide}); } });
+  // ---- one cable per laptop to the server, one from the server to the wall. Lit only while video runs through it
+  const cab = (() => { const pos = [], nor = [], idx = [], span = [], up = V3(0, 1, 0);
+    const order = XI.desks.map((q, d) => d).sort((a, b) => XI.desks[a][1] - XI.desks[b][1] || XI.desks[a][0] - XI.desks[b][0]);
+    const add = (pts, r) => { const cv = new THREE.CurvePath(); let prev = pts[0]; for (let i = 1; i < pts.length; i++){ const p = pts[i], nx = pts[i + 1]; if (!nx){ cv.add(new THREE.LineCurve3(prev, p)); break; } const f = Math.min(0.16, prev.distanceTo(p) / 2.1, p.distanceTo(nx) / 2.1), a = p.clone().lerp(prev, f / p.distanceTo(prev)), b = p.clone().lerp(nx, f / p.distanceTo(nx)); cv.add(new THREE.LineCurve3(prev, a)); cv.add(new THREE.QuadraticBezierCurve3(a, p, b)); prev = b; }
+      const samples = []; cv.curves.forEach((c, i) => { const n = c.isLineCurve3 ? 1 : 5; for (let k = i ? 1 : 0; k <= n; k++) samples.push(c.getPoint(k / n)); });
+      const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(samples, false, 'catmullrom', 0), samples.length * 2, r, 6, false), b = pos.length / 3; pos.push(...g.attributes.position.array); nor.push(...g.attributes.normal.array); for (const i of g.index.array) idx.push(i + b); span.push([b, pos.length / 3]); };
+    const lane = []; order.forEach((d, i) => lane[d] = i);
+    XI.desks.forEach(([dx, dz], d) => { const L = lane[d], [px, py, pz] = XI.plugs[d], zz = dz + 0.42 + (L % 4) * 0.045, y = FLOOR + 0.026, tx = 59.3 + L * 0.046, tz = -3.86 + L * 0.03, sp = XI.serverPort; add([V3(px, py, pz), V3(dx + 0.46, py, zz), V3(dx + 0.46, y, zz), V3(tx, y, zz), V3(tx, y, tz), V3(sp[0] - 0.1 + L * 0.008, y, tz), V3(sp[0] - 0.1 + L * 0.008, sp[1] - 0.1, sp[2])], 0.015); });
+    { const a = XI.serverOut, b = XI.wallPort, y = FLOOR + 0.04; add([V3(...a), V3(a[0] + 0.16, a[1], a[2] + 0.1), V3(a[0] + 0.16, y, a[2] + 0.1), V3(b[0] - 0.16, y, b[2]), V3(b[0] - 0.16, b[1], b[2]), V3(b[0], b[1], b[2])], 0.034); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array(pos.length).fill(0.03), 3)); g.setIndex(idx);
+    const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({vertexColors:true})); m.name = 'Exam_Cables'; world.add(m); return {m, span, now:span.map(() => '')}; })();
+  const paint = () => { const a = cab.m.geometry.attributes.color; let ch = false; const run = V.mode === 'old' || V.mode === 'big' || V.mode === 'new', c = V.frozen ? '#8a3a22' : V.mode === 'new' ? '#3fc4ac' : '#f0983a';
+    for (let i = 0; i < 17; i++){ const on = run && (i < 16 ? joined(i) : V.n >= 1), want = on ? (V.flag && i === FLAG ? AMBER : c) : '#26231f'; if (cab.now[i] === want) continue; cab.now[i] = want; ch = true; col.set(want); for (let v = cab.span[i][0]; v < cab.span[i][1]; v++) a.setXYZ(v, col.r, col.g, col.b); } if (ch) a.needsUpdate = true; };
+
+  // ---- flow
+  const later = (t, f) => XJ.q.push({t, f}), go = (step, target, verb, head) => { XJ.step = step; XJ.target = target; if (target) target.verb = verb; XJ.head = head || verb; };
+  const shot = k => { XJ.shot = k; P.path = null; P.speed = 0; }, unshot = () => { XJ.shot = null; C.override = null; P.locked = false; };
+  const ring = () => { XJ.ring = 3.2; XJ.pullT = 0.9; };
+  const join = (n, rate, full) => { V.want = n; V.rate = rate; V.full = null; V.onFull = full; };
+  const blank = () => { Object.assign(V, {mode:'idle', n:0, want:0, load:0, frozen:false, flag:false, open:false, typed:0, chkT:-1, full:null, onFull:null, extra:0, dirty:true}); V.chk.fill(0); extra.visible = false; dock(); drawMods(); };
+  const steady = () => { Object.assign(V, {mode:'new', n:200, want:200, load:0.3, frozen:false, flag:false, open:false, full:null, onFull:null, dirty:true}); V.chk.fill(1); checker.visible = false; extra.visible = false; drawMods(); };
+  const jam = f => () => { V.frozen = true; V.full = true; V.dirty = true; feel('surprised', 'hot', 3); later(1.9, f); };
+  const MOVE = ['Let each laptop check itself', () => moveIt(), true];
+  const moveIt = () => { unshot(); XJ.busy = false; go('pull', SRV, 'Pull the checker out', 'Move the work'); say('The checker is what fills it up: it opens every video. It doesn’t have to live here.', 4.4); };
+  const first = () => PJ.panel('Five students, and it’s full', 'The server opens every student’s video and checks it, all by itself. Now the proctor’s screen is frozen and the sixth student can’t join.', [MOVE, ['Buy a bigger server', bigger]]);
+  const bigger = () => { extra.visible = true; V.extra = 1; V.dirty = true; later(0.75, () => { V.mode = 'big'; V.frozen = false; join(15, 4.5, jam(() => PJ.panel('Fifteen, and it’s full again', 'A bigger server only moves the wall. It still opens every video itself.', [MOVE]))); }); };
+  XJ.start = () => { if (job()) return; resetEmote(); closeCard(); if (tour.on) endTour(); XJ.on = true; XJ.busy = true; XJ.q.length = 0; PJ.tw.length = 0; seen.add('exam'); markJournal('exam'); document.body.classList.add('job'); $('prompt').classList.remove('on'); nearSt = null; blank(); go('watch', null, '', 'Watch the server'); ring();
+    P.path = null; P.faceYaw = Math.atan2(XI.bell[0] - P.pos.x, XI.bell[1] - P.pos.z); say('Every laptop here is a student at home. Watch the server as they join.', 4.6); later(1.5, () => { shot('front'); V.mode = 'old'; later(0.7, () => join(5, 1.05, jam(first))); }); };
+  const pull = () => { XJ.carry = CK; CK.free = true; const f = [Math.sin(P.yaw), Math.cos(P.yaw)]; PJ.fly(checker, V3(slotP.x + (P.pos.x - slotP.x) * 0.35, slotP.y + 0.05, slotP.z + (P.pos.z - slotP.z) * 0.35), null, 0.45, {arc:0, end:() => PJ.fly(checker, V3(P.pos.x + f[0] * 0.38, P.pos.y + 0.75, P.pos.z + f[1] * 0.38), new THREE.Quaternion().setFromAxisAngle(V3(0, 1, 0), P.yaw + Math.PI), 0.45, {arc:0.12, end:() => CK.free = false})});
+    Object.assign(V, {mode:'stop', n:0, want:0, frozen:false, full:null, dirty:true}); V.extra = 0; go('fit', LAP, 'Fit it to this laptop', 'Move the work'); say('Out it comes. Look at the dial drop.', 2.8); };
+  const fit = () => { XJ.busy = true; XJ.carry = null; CK.free = true; go('watch', null, '', 'Watch the laptops'); const p = XI.modules[7]; PJ.fly(checker, V3(p[0], p[1] + 0.04, p[2]), new THREE.Quaternion().setFromAxisAngle(V3(0, 1, 0), -Math.PI / 2), 0.7, {arc:0.35, scale:0.28, end:() => { checker.visible = false; V.chkT = 0; later(0.5, () => { shot('room'); say('It’s only software. Fit it once and every laptop has it.', 3.2); }); later(3.6, () => { unshot(); XJ.busy = false; go('ring', BELL, 'Ring the bell again', 'Run it again'); }); }}); };
+  const again = () => { XJ.busy = true; go('watch', null, '', 'Watch the server'); ring(); later(1.3, () => { shot('front'); V.mode = 'new'; join(16, 7, () => { join(200, 48, () => { say('Two hundred, and it barely moves. It just passes the video along now.', 4); later(3.4, raise); }); }); }); };
+  const raise = () => { V.flag = true; V.dirty = true; flag.visible = true; shot('flag'); feel('focused', 'eye', 3); say('Desk 10 looked away. Their own laptop noticed.', 3); later(3.2, () => { shot('wall'); later(2.6, () => { unshot(); XJ.busy = false; go('open', DESK, 'Open the flag', 'Someone looked away'); }); }); };
+  const open = () => { XJ.busy = true; bubble.on = false; V.open = true; V.typed = 0; V.dirty = true; go('watch', null, '', 'Read the page'); shot('wall'); later(5.6, finish); };
+  const finish = () => { XJ.done = true; go('end', null, '', 'Done'); V.open = false; V.flag = false; V.dirty = true; shot('end'); document.body.classList.add('jobend'); react(STATIONS.find(s => s.id === 'exam')); gesture('cheer', 2.4);
+    PJ.panel('From 5 students to 200+', 'The checking moved to where the students are, so the server only passes video along. The reviewer reads one page after the exam.', [['Read the case study', LINKS.cs, true], ['Open the live demo', LINKS.live], ['Keep walking', () => XJ.quit()], ['Again', () => { XJ.quit(); XJ.start(); }]],
+      [['Flag reaches the proctor’s screen', '820ms → 110ms'], ['Tiles redrawn when a score changes', '200 → 1'], ['Saved per 100 exam sessions', '≈ ₹1 lakh']]); };
+  XJ.quit = () => { if (!XJ.on) return; XJ.on = false; XJ.carry = null; XJ.busy = false; XJ.target = null; XJ.q.length = 0; XJ.shot = null; PJ.tw.length = 0; if (!MAP.on) C.override = null; P.locked = false; PJ.shut(); document.body.classList.remove('job', 'jobend'); $('qH').textContent = 'Next stop'; $('prompt').classList.remove('on'); nearSt = null; XJ.done && XJ.step === 'end' ? steady() : blank(); };
+  XJ.show = () => { if (!XJ.on) steady(); };   // the guided tour: the hall as it runs today
+  const ready = () => XJ.target && !XJ.busy && !PJ.open && !XJ.shot && !(XJ.carry && XJ.carry.free) && Math.hypot(P.pos.x - XJ.target.x, P.pos.z - XJ.target.z) < XJ.target.r;
+  XJ.nearCheck = () => { const on = ready(); nearSt = on ? XJ.target : null; $('prompt').classList.toggle('on', !!on && state === 'play'); if (on) $('promptTxt').textContent = XJ.target.verb; if (Math.hypot(P.pos.x - 56.5, P.pos.z - 1.5) > 30) XJ.quit(); };
+  XJ.act = () => { if (!ready()) return; P.path = null; P.faceYaw = Math.atan2(XJ.target.look[0] - P.pos.x, XJ.target.look[1] - P.pos.z); $('prompt').classList.remove('on'); ({pull, fit, ring:again, open})[XJ.step]?.(); };
+  const PIPS = {watch:0, pull:1, fit:2, ring:3, open:4, end:5};
+  XJ.card = dist => { if (!XJ.on) return; const s = XJ.target, n = Math.floor(V.n + 0.001); $('qH').textContent = V.mode === 'new' || V.mode === 'stop' && V.chk[7] > 0 ? 'Checks: laptops' : V.mode === 'stop' ? 'Checks: nobody' : 'Checks: server'; $('qN').textContent = n >= 200 ? '200+ students' : `${n} student${n === 1 ? '' : 's'}`;
+    $('qT').textContent = s ? s.verb : XJ.head; $('qD').textContent = !s ? (PJ.open && XJ.step !== 'end' ? 'Pick one below' : XJ.step === 'end' ? 'Exam done' : 'Nothing to press') : dist < s.r ? (matchMedia('(pointer:coarse)').matches || innerWidth < 560 ? 'You’re here · tap below' : 'You’re here · press E') : `${Math.round(dist)} m · ${s.place}`;
+    if ($('qJ').children.length !== 5) $('qJ').innerHTML = '<i></i>'.repeat(5); const k = XJ.step === 'watch' ? (V.open ? 4 : V.mode === 'new' ? 3 : V.mode === 'stop' ? 2 : 0) : PIPS[XJ.step] || 0; [...$('qJ').children].forEach((el, i) => el.className = i < k ? 'on' : ''); };
+  // ---- shots, framed by width so the same thing is in view on a phone
+  const SHOTS = {front:[[53.6, 3.5, 1.6], [62.3, 1.75, 0.75], 68, [50.4, 3.5, 0.9], [62.4, 1.55, 0.85], 42], room:[[49.7, 3.7, 1.5], [58, 1.35, 1.5], 62, [49.7, 3.7, 1.5], [57.5, 1.2, 1.5], 44], flag:[[50.7, 2.75, 1.9], [54.1, 1.75, 3.55], 56, [50.9, 2.7, 2.3], [54.1, 1.6, 3.55], 38], wall:[[57.4, 3.3, 2.3], [63, 2.75, 2.25], 62, [53.5, 3.5, 2.25], [63, 2.3, 2.25], 44]};
+  const frameShot = k => { const asp = innerWidth / innerHeight, tall = asp < 0.8, fov = h => Math.min(72, Math.max(28, 2 * Math.atan(Math.tan(h * Math.PI / 360) / asp) * 180 / Math.PI));
+    if (k === 'end') return {pos:[P.pos.x - (tall ? 4.6 : 4.3), P.pos.y + 1.35, P.pos.z - (tall ? 0.3 : 1.1)], tgt:[P.pos.x, P.pos.y + (tall ? -0.35 : 0.45), P.pos.z + (tall ? 0 : -0.7)], fov:tall ? 52 : 44, k:1};
+    const S = SHOTS[k]; return tall ? {pos:S[3], tgt:S[4], fov:fov(S[5]), k:1} : {pos:S[0], tgt:S[1], fov:fov(S[2]), k:1}; };
+  const bell = N('Bell'), ropeEnd = V3();
+  XJ.update = dt => {
+    for (const j of [...XJ.q]){ j.t -= dt; if (j.t <= 0 && XJ.q.includes(j)){ XJ.q.splice(XJ.q.indexOf(j), 1); j.f(); } }
+    if (Math.hypot(P.pos.x - 56.5, P.pos.z - 1.5) > 45 && !MAP.on) return;
+    V.t += dt; const n0 = Math.floor(V.n + 0.001);
+    if (V.n < V.want && !V.frozen) V.n = Math.min(V.want, V.n + dt * V.rate);
+    const want = V.mode === 'old' ? V.n / 5 : V.mode === 'big' ? V.n / 15 : V.mode === 'new' ? 0.08 + 0.22 * Math.min(1, V.n / 200) : 0; V.load += (want - V.load) * (1 - Math.exp(-dt * (V.mode === 'stop' ? 1.6 : 3.4)));
+    if (V.onFull && V.n >= V.want && (V.mode === 'new' || V.load > 0.985)){ const f = V.onFull; V.onFull = null; f(); }
+    if (V.chkT >= 0){ V.chkT += dt; for (let d = 0; d < 16; d++){ const t0 = Math.hypot(XI.desks[d][0] - XI.desks[7][0], XI.desks[d][1] - XI.desks[7][1]) * 0.2; V.chk[d] = Math.min(1, Math.max(0, (V.chkT - t0) / 0.35)); } drawMods(); V.dirty = true; if (V.chkT > 3) V.chkT = -1; }
+    if (V.open && V.typed < 200) V.typed += dt * 30;
+    if (Math.floor(V.n + 0.001) !== n0) V.dirty = true;
+    V.tickT -= dt; const live = XJ.on && !V.frozen && V.mode !== 'idle' && V.mode !== 'stop';   // webcams move only while someone is watching the job
+    if (V.dirty && V.tickT < 0.12 || live && V.tickT <= 0){ V.tickT = 0.2; V.dirty = false; for (let d = 0; d < 16; d++) drawLap(d); lapTx.needsUpdate = true; drawWall(); paint(); }
+    if (Math.abs(V.load - dialShown) > 0.003 || V.load > 0.985){ dialShown = V.load; drawDial(); }
+    for (let i = 0; i < XI.led.length; i++){ const u = Math.floor(i / 3), hot = V.load > 0.97, on = V.load > (u + 0.3) / 9 && (hot ? Math.sin(time * 14 + u) > -0.2 : Math.sin(time * (3 + i % 4) + i * 2.1) > -0.45); led.setColorAt(i, col.set(!on ? '#26413d' : hot ? RED : V.mode === 'new' ? '#4fe0c2' : '#ffb14a')); } led.instanceColor.needsUpdate = true;
+    beacon.material.emissiveIntensity = V.load > 0.97 ? 0.5 + 2.2 * Math.max(0, Math.sin(time * 7)) : 0;
+    if (extra.visible){ XJ.ex = (XJ.ex ?? 1) + ((V.extra ? 0 : 1) - (XJ.ex ?? 1)) * (1 - Math.exp(-dt * 6)); extra.position.y = extraY + XJ.ex * 2.6; if (!V.extra && XJ.ex > 0.97) extra.visible = false; } else XJ.ex = 1;
+    flagK += ((V.flag ? 1 : 0) - flagK) * (1 - Math.exp(-dt * 7)); flag.visible = flagK > 0.02; flag.scale.setScalar(Math.max(0.001, flagK)); flag.rotation.y = 0.5 + Math.sin(time * 2.4) * 0.14;
+    XJ.ring = Math.max(0, (XJ.ring || 0) - dt); { const u = 3.2 - XJ.ring; bell.rotation.x = XJ.ring > 0 ? Math.sin(u * 7.2) * 0.5 * Math.exp(-u * 1.1) : 0; }
+    XJ.pullT = Math.max(0, (XJ.pullT || 0) - dt); if (XJ.pullT > 0){ bell.updateWorldMatrix(true, false); XJ.pull = bell.localToWorld(ropeEnd.set(0, -0.95, 0.03)); } else XJ.pull = null;
+    if (XJ.on && XJ.shot){ P.locked = true; C.override = frameShot(XJ.shot); if (XJ.shot === 'end') P.yaw += angDiff(P.yaw, -Math.PI / 2 - 0.25) * (1 - Math.exp(-dt * 6)); }
+  };
+  blank(); drawDial(); for (let d = 0; d < 16; d++) drawLap(d); drawWall(); paint();
+  $('cardBody').addEventListener('click', e => { if (e.target.closest('[data-exam]')){ closeCard(); if (tour.on) endTour(); if (!goTo(BELL.x, BELL.z, () => XJ.start(), false)) XJ.start(); } });
+}
+
+await STEP('the AI Desk, running');
+// ------------------------------------------------------------ the AI job: three features ask one model, the model goes down, all three stop. Carry one gateway in between,
+// ask again with the model still down, and the backup answers. Then one bad form is caught before it is saved.
+JOBS.push(
+  {id:'a_desk', x:AI.deskStand[0], z:AI.deskStand[1], r:1.4, look:AI.desk, title:'The AI Desk', place:'AI Desk'},
+  {id:'a_main', x:AI.main.leverStand[0], z:AI.main.leverStand[1], r:1.25, look:AI.main.at, title:'The main model', place:'Main model'},
+  {id:'a_bench', x:AI.benchStand[0], z:AI.benchStand[1], r:1.25, look:AI.bench, title:'The bench', place:'Bench'},
+  {id:'a_stand', x:AI.standSide[0], z:AI.standSide[1], r:1.25, look:AI.stand, title:'The stand', place:'In front of the desk'});
+{
+  const [DESK, MAIN, BENCH, STAND] = JOBS.slice(-4), V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), ST = STATIONS.find(s => s.id === 'ai');
+  const AMBER = '#f0a83a', GREEN = '#3fc4ac', RED = '#e2553a', INK = '#2a2118', CREAM = '#f3ead6', SOFT = '#6a5b48', G0 = 0.6, cA = Math.cos(AI.yaw), sA = Math.sin(AI.yaw);
+  const L = (x, y, z = 0) => [AI.at[0] + x * cA - y * sA, G0 + z, AI.at[1] - (x * sA + y * cA)];   // the desk's own frame: +x right as you face it, -y out front, z up
+  const inv = ([X, Y, Z]) => { const dx = X - AI.at[0], dz = AI.at[1] - Z; return [dx * cA + dz * sA, -dx * sA + dz * cA, Y - G0]; };
+  const canvasOf = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
+  const texOf = c => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+  const lit = (tx, k) => new THREE.MeshStandardMaterial({color:0x0a0d0d, roughness:0.32, emissive:0xffffff, emissiveMap:tx, emissiveIntensity:k});
+  const text = (g, t, x, y, font, color, align = 'left') => { g.font = font; g.textAlign = align; g.textBaseline = 'alphabetic'; g.fillStyle = color; g.fillText(t, x, y); };
+  const box = (g, x, y, w, h, r, color) => { g.fillStyle = color; g.beginPath(); g.roundRect(x, y, w, h, r); g.fill(); };
+  const tick = (g, x, y, s) => { g.fillStyle = GREEN; g.beginPath(); g.arc(x, y, s, 0, 7); g.fill(); g.strokeStyle = '#0f2c27'; g.lineWidth = s * 0.28; g.lineCap = g.lineJoin = 'round'; g.beginPath(); g.moveTo(x - s * 0.42, y + s * 0.02); g.lineTo(x - s * 0.1, y + s * 0.36); g.lineTo(x + s * 0.45, y - s * 0.34); g.stroke(); };
+
+  // ---- the three screens. Each shows a request in plain words and what comes back
+  const W = 840, H = 512, S = AI.screens.map((q, i) => { const [c, g] = canvasOf(W, H), tx = texOf(c), geo = new THREE.BufferGeometry(), n = V3(...q[1]).sub(V3(...q[0])).cross(V3(...q[3]).sub(V3(...q[0]))).normalize();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(q.flat(), 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute([0, 1, 2, 3].flatMap(() => [n.x, n.y, n.z]), 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 1], 2)); geo.setIndex([0, 1, 2, 0, 2, 3]);
+    const m = new THREE.Mesh(geo, lit(tx, 0.92)); m.name = 'Ai_Screen' + i; world.add(m); return {i, g, tx, k:'idle', t:0, dirty:true}; });
+  const V = {round:1, main:true, back:true, think:'', due:'soon', mode:'direct', dirty:true, t:0, tick:0};
+  const foot = (g, s) => { const [bg, fg, t] = {idle:['#ddd0b6', SOFT, 'Ready'], ask:['#ddd0b6', SOFT, 'Typing'], wait:[AMBER, '#2a1a06', 'Asking the model'], fail:[RED, '#fff3ec', 'No answer'], done:['#1f6f6a', '#f3fff9', 'Answered'], draft:[AMBER, '#2a1a06', 'Checking the form'], block:[RED, '#fff3ec', 'Not saved: “soon” is not a date'], saved:['#1f6f6a', '#f3fff9', 'Form is right. Saved']}[s.k];
+    g.fillStyle = bg; g.fillRect(0, H - 66, W, 66); const ok = s.k === 'done' || s.k === 'saved'; if (ok) tick(g, 52, H - 33, 19); text(g, t, ok ? 86 : 34, H - 21, '700 35px Figtree', fg); };
+  const typed = (g, lines, n, x, y, step, font, color) => { let left = Math.floor(n); lines.forEach((l, i) => { text(g, l.slice(0, Math.max(0, left)), x, y + i * step, font, color); left -= l.length + 3; }); };
+  const waiting = (g, s, x, y) => { for (let i = 0; i < 3; i++){ g.fillStyle = s.k === 'fail' ? 'rgba(226,85,58,.5)' : `rgba(74,48,24,${0.25 + 0.4 * Math.max(0, Math.sin(V.t * 6 - i * 0.9))})`; g.beginPath(); g.arc(x + i * 30, y, 8, 0, 7); g.fill(); } };
+  function drawS(s){
+    const g = s.g, has = ['done', 'draft', 'block', 'saved'].includes(s.k), asked = s.k === 'ask' ? s.t * 30 : 99; g.fillStyle = '#efe5d1'; g.fillRect(0, 0, W, H);
+    if (s.i === 0){
+      box(g, 26, 26, 304, 394, 12, '#e0d3b9'); text(g, 'From the exam', 48, 74, '700 31px Figtree', SOFT); text(g, 'Desk 10', 48, 134, '800 44px Archivo', INK); box(g, 48, 164, 260, 96, 10, AMBER); text(g, '10:42', 66, 204, '800 33px Archivo', '#2a1a06'); text(g, 'Looked away', 66, 242, '700 31px Figtree', '#2a1a06'); text(g, 'Nothing else', 48, 312, '600 31px Figtree', SOFT);
+      box(g, 352, 26, 462, 394, 12, '#fffaf0'); text(g, 'For the reviewer', 380, 74, '700 31px Figtree', SOFT);
+      if (has) typed(g, ['One moment to', 'check: 10:42,', 'looked away.', 'The rest is clear.'], s.t * 34, 380, 144, 62, '700 46px Figtree', INK); else if (s.k !== 'idle' && s.k !== 'ask') waiting(g, s, 392, 134); else text(g, 'Sum this exam up', 380, 144, '600 40px Figtree', 'rgba(74,48,24,.5)');
+    } else if (s.i === 1){
+      const two = V.round > 1, me = (t, y, w) => { box(g, W - 28 - w, y, w, 68, 24, '#1f6f6a'); text(g, t.slice(0, Math.floor(asked)), W - w, y + 46, '700 35px Figtree', '#f3fff9'); };
+      if (!two){ me('Write up today’s class', 28, 424); if (has){ box(g, 28, 118, 640, 292, 24, '#fffaf0'); typed(g, ['We sized a market together.', 'Two groups got stuck on', 'where to start.', 'Next time: pricing.'], s.t * 34, 58, 176, 62, '700 42px Figtree', INK); } else if (s.k === 'wait' || s.k === 'fail') waiting(g, s, 52, 160); }
+      else { box(g, 28, 28, 560, 128, 24, '#e0d3b9'); text(g, 'We sized a market together. Two', 56, 82, '600 33px Figtree', SOFT); text(g, 'groups got stuck on where to…', 56, 124, '600 33px Figtree', SOFT); me('Make that shorter', 178, 344); if (has){ box(g, 28, 268, 640, 142, 24, '#fffaf0'); typed(g, ['Market sizing. Two groups', 'need help. Next: pricing.'], s.t * 34, 58, 326, 58, '700 42px Figtree', INK); } else if (s.k === 'wait' || s.k === 'fail') waiting(g, s, 52, 310); }
+    } else {
+      box(g, 26, 24, W - 52, 76, 24, '#1f6f6a'); text(g, 'An assignment on market sizing, due Friday'.slice(0, Math.floor(asked)), 54, 74, '700 35px Figtree', '#f3fff9');
+      const bad = V.round > 1 && (s.k === 'draft' || s.k === 'block'); [['What', 'Assignment'], ['Title', 'Market sizing'], ['Due', bad ? 'soon' : 'Friday, 5 pm']].forEach(([a, b], i) => { const y = 122 + i * 100, hot = bad && i === 2; text(g, a, 40, y + 56, '700 34px Figtree', SOFT); box(g, 166, y, W - 192, 84, 10, hot ? '#f8d3c5' : '#fffaf0'); if (hot){ g.strokeStyle = RED; g.lineWidth = 5; g.beginPath(); g.roundRect(166, y, W - 192, 84, 10); g.stroke(); }
+        if (has) text(g, b.slice(0, Math.max(0, Math.floor(s.t * 34 - i * 12))), 190, y + 57, '700 42px Figtree', hot ? '#a3301a' : INK); else if (s.k === 'wait' || s.k === 'fail') waiting(g, s, 200, y + 42); });
+    }
+    foot(g, s); s.tx.needsUpdate = true;
+  }
+  const put = (s, k) => { s.k = k; s.t = 0; s.dirty = true; };
+
+  // ---- the two models: window, lamp, lever
+  const MD = ['Main', 'Backup'].map((n, i) => { const [c, g] = canvasOf(420, 420), tx = texOf(c), f = N(n + '_Face'), l = N(n + '_Lamp'), h = N(n + '_Lever'); f.geometry = new THREE.CircleGeometry(0.485, 56); f.material = lit(tx, 0.85); f.castShadow = false;
+    l.material = new THREE.MeshStandardMaterial({color:'#20302c', roughness:0.3, emissive:GREEN, emissiveIntensity:0.9}); return {n, g, tx, l, h, k:1, last:''}; });
+  const drawM = (m, i) => { const up = i ? V.back : V.main, th = V.think === (i ? 'back' : 'main'), g = m.g, key = `${up}${th}${th ? Math.floor(V.t * 10) : ''}`; if (key === m.last) return; m.last = key; g.fillStyle = up ? '#12312f' : '#17120f'; g.fillRect(0, 0, 420, 420);
+    for (let k = 0; k < 9; k++){ const a = up ? (th ? 26 + 58 * Math.abs(Math.sin(V.t * 5 + k * 1.1)) : 16 + 16 * Math.sin(k * 0.9 + 0.4) ** 2) : 5; box(g, 92 + k * 27, 158 - a / 2 - 10, 16, a + 10, 8, up ? (th ? AMBER : '#58d3b4') : '#5a2a1c'); }
+    text(g, !up ? 'DOWN' : th ? 'THINKING' : 'READY', 210, 286, `800 ${th ? 58 : 68}px Archivo`, up ? CREAM : '#ff7a58', 'center'); m.tx.needsUpdate = true; m.l.material.emissive.set(up ? (th ? AMBER : GREEN) : '#ff3a1a'); };
+
+  // ---- cables. Amber: the question going out. Green: the answer coming back. Red: nobody picked up
+  const wire = (pts, r) => { const cv = new THREE.CurvePath(); pts = pts.map(p => V3(...L(...p))); let prev = pts[0];
+    for (let i = 1; i < pts.length; i++){ const p = pts[i], nx = pts[i + 1]; if (!nx){ cv.add(new THREE.LineCurve3(prev, p)); break; } const f = Math.min(0.16, prev.distanceTo(p) / 2.1, p.distanceTo(nx) / 2.1), a = p.clone().lerp(prev, f / p.distanceTo(prev)), b = p.clone().lerp(nx, f / p.distanceTo(nx)); cv.add(new THREE.LineCurve3(prev, a)); cv.add(new THREE.QuadraticBezierCurve3(a, p, b)); prev = b; }
+    const sm = []; cv.curves.forEach((c, i) => { const n = c.isLineCurve3 ? 1 : 5; for (let k = i ? 1 : 0; k <= n; k++) sm.push(c.getPoint(k / n)); });
+    const u = {out:{value:0}, back:{value:1}, cOut:{value:new THREE.Color(AMBER)}, cBack:{value:new THREE.Color(GREEN)}, glow:{value:0}}, mt = new THREE.MeshBasicMaterial({color:'#26231f'});
+    mt.onBeforeCompile = sh => { Object.assign(sh.uniforms, {uOut:u.out, uBack:u.back, uCO:u.cOut, uCB:u.cBack, uGlow:u.glow}); sh.vertexShader = 'varying float vU;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvU = uv.x;');
+      sh.fragmentShader = 'varying float vU; uniform float uOut, uBack, uGlow; uniform vec3 uCO, uCB;\n' + sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb = mix(diffuseColor.rgb, uCO, step(vU, uOut) * uGlow * step(0.001, uOut)); diffuseColor.rgb = mix(diffuseColor.rgb, uCB, step(uBack, vU) * uGlow * step(uBack, 0.999));'); };
+    mt.defines = {USE_UV:''}; const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(sm, false, 'catmullrom', 0), sm.length * 5, r, 7, false), mt); m.name = 'Ai_Cable'; m.visible = false; world.add(m); return {m, u, a:null, want:0}; };
+  const F = 0.05, pt = AI.ports.map(inv), mp = inv(AI.main.port), bp = inv(AI.backup.port), sl = inv(AI.slot);
+  const toModel = (p, q, i) => { const y = -2.0 - i * 0.055, x = q[0] + (i - 1) * 0.055; return wire([p, [p[0], p[1], F], [p[0], y, F], [x, y, F], [x, q[1] - 0.16, F], [x, q[1] - 0.16, q[2]], q], 0.02); };
+  const WR = {main:pt.map((p, i) => toModel(p, mp, i)), back:pt.map((p, i) => toModel(p, bp, i)),
+    gate:pt.map((p, i) => { const x = (i - 1) * 0.12, y = -1.62 - (i === 1 ? 0.06 : 0), up = sl[1] + 0.36; return wire([p, [p[0], p[1], F], [p[0], y, F], [x, y, F], [x, up, F], [x, up, sl[2] - 0.09], [x, sl[1] + 0.2, sl[2] - 0.09]], 0.02); }),
+    out:[mp, bp].map((q, i) => { const s = i ? 1 : -1, z = sl[2] - 0.09, y = sl[1] - 0.04; return wire([[s * 0.32, y, z], [s * 0.52, y, z], [s * 0.52, y, F], [q[0], y, F], [q[0], q[1] - 0.16, F], [q[0], q[1] - 0.16, q[2]], q], 0.03); })};
+  const all = Object.values(WR).flat();
+  const hush = c => { c.a = null; c.u.out.value = 0; c.u.back.value = 1; c.u.glow.value = 0; c.want = 0; };
+  const show = mode => { V.mode = mode; for (const [k, a] of Object.entries(WR)) a.forEach(c => { c.m.visible = mode === 'direct' ? k === 'main' : mode === 'rewired' ? k === 'back' : k === 'gate' || k === 'out'; hush(c); }); };
+  const send = (c, dur, end) => { c.u.cOut.value.set(AMBER); c.u.out.value = 0; c.u.back.value = 1; c.u.glow.value = 1; c.want = 1; c.a = {k:'out', t:0, dur, end}; };
+  const reply = (c, dur, end) => { c.u.glow.value = 1; c.want = 1; c.a = {k:'back', t:0, dur, end:() => { c.want = 0; end && end(); }}; };
+  const dead = c => { c.u.cOut.value.set(RED); c.want = 1; };
+
+  // ---- the gateway
+  const gate = N('Gateway'), needle = N('Gateway_Needle'), gq = new THREE.Quaternion().setFromAxisAngle(V3(0, 1, 0), AI.yaw), CK = {o:gate, fill:true, free:false}; let nd = 1;
+  const benchIt = () => { gate.position.set(...AI.benchSlot); gate.quaternion.copy(gq); gate.scale.setScalar(1); }, fitIt = () => { gate.position.set(...AI.slot); gate.quaternion.copy(gq); gate.scale.setScalar(1); };
+
+  // ---- flow
+  const later = (t, f) => AJ.q.push({t, f}), go = (step, target, verb, head) => { AJ.step = step; AJ.target = target; if (target) target.verb = verb; AJ.head = head || verb; };
+  const shot = k => { AJ.shot = k; P.path = null; P.speed = 0; }, unshot = () => { AJ.shot = null; C.override = null; P.locked = false; };
+  const blank = () => { Object.assign(V, {round:1, main:true, back:true, think:'', dirty:true}); S.forEach(s => put(s, 'idle')); show('direct'); benchIt(); nd = 1; AJ.up = 0; };
+  const steady = () => { Object.assign(V, {round:2, main:true, back:true, think:'', dirty:true}); S.forEach((s, i) => { put(s, i === 2 ? 'saved' : 'done'); s.t = 9; }); V.due = 'ok'; show('gate'); fitIt(); nd = 1; AJ.up = 3; };
+  const typeAll = then => { S.forEach(s => put(s, 'ask')); later(1.5, () => { S.forEach(s => put(s, 'wait')); then(); }); };
+  // straight to one model
+  const askOne = (wires, who, then) => typeAll(() => wires.forEach((c, i) => send(c, 1.0 + i * 0.12, i < 2 ? null : () => {
+    if (who === 'main' && !V.main){ V.think = ''; wires.forEach(dead); later(0.7, () => { S.forEach(s => put(s, 'fail')); AJ.up = 0; later(1.5, then); }); return; }
+    V.think = who; later(1.2, () => { V.think = ''; wires.forEach((w, k) => reply(w, 0.9 + k * 0.12, () => { put(S[k], k === 2 ? 'saved' : 'done'); AJ.up = Math.max(AJ.up, k + 1); if (k === 2) later(1.9, then); })); }); })));
+  AJ.start = () => { if (job()) return; resetEmote(); closeCard(); if (tour.on) endTour(); AJ.on = true; AJ.busy = true; AJ.q.length = 0; PJ.tw.length = 0; seen.add('ai'); markJournal('ai'); document.body.classList.add('job'); $('prompt').classList.remove('on'); nearSt = null; blank(); go('watch', null, '', 'Watch the screens');
+    P.path = null; P.faceYaw = Math.atan2(AI.desk[0] - P.pos.x, AI.desk[1] - P.pos.z); say('Three things people use every day: exam summaries, class notes, and making an assignment by typing.', 5); later(0.7, () => { shot('desk'); askOne(WR.main, 'main', () => { unshot(); AJ.busy = false; go('off', MAIN, 'Switch the model off', 'Now break it'); say('All three ask that one model, and it isn’t mine. Some days it just stops. Go and switch it off.', 4.8); }); }); };
+  const off = () => { AJ.busy = true; bubble.on = false; go('watch', null, '', 'Watch the screens'); AJ.pullT = 0.8; later(0.35, () => { V.main = false; }); later(1.1, () => { shot('main'); S.forEach(s => put(s, 'idle')); askOne(WR.main, 'main', broke); }); };
+  const GATE = ['Put one gateway in between', () => fetchIt(), true];
+  const broke = () => PJ.panel('One model down, three features down', 'The summaries, the notes and the assignments all waited on the same model. Nobody gets an answer until it’s back.', [GATE, ['Rewire them to the backup', rewire]]);
+  const rewire = () => { shot('back'); S.forEach(s => put(s, 'idle')); show('rewired'); WR.back.forEach((c, i) => { c.m.visible = false; WR.main[i].m.visible = true; later(0.6 + i * 0.6, () => { c.m.visible = true; WR.main[i].m.visible = false; }); }); say('One cable at a time, by hand.', 2.2);
+    later(2.4, () => askOne(WR.back, 'back', () => PJ.panel('It works, until the next time', 'The backup can stop too. Then somebody has to notice, and move three cables again.', [GATE]))); };
+  const fetchIt = () => { unshot(); show('direct'); S.forEach(s => put(s, 'fail')); AJ.up = 0; AJ.busy = false; go('pick', BENCH, 'Pick up the gateway', 'Put one gateway in'); say('One box in the middle. Every question goes through it, and it knows both models.', 4.2); };
+  const pick = () => { AJ.carry = CK; CK.free = true; const f = [Math.sin(P.yaw), Math.cos(P.yaw)]; PJ.fly(gate, V3(P.pos.x + f[0] * 0.38, P.pos.y + 0.75, P.pos.z + f[1] * 0.38), new THREE.Quaternion().setFromAxisAngle(V3(0, 1, 0), P.yaw + Math.PI), 0.55, {arc:0.12, end:() => CK.free = false}); go('set', STAND, 'Set it in the middle', 'Put one gateway in'); };
+  const set = () => { AJ.busy = true; AJ.carry = null; CK.free = true; go('watch', null, '', 'Watch the cables'); PJ.fly(gate, V3(...AI.slot), gq, 0.6, {arc:0.18, end:() => { later(0.3, () => { shot('gate'); show('gate'); say('The features only know the gateway now. The main model is still off.', 3.4); }); later(3.6, () => { unshot(); AJ.busy = false; go('again', DESK, 'Ask all three again', 'Try it again'); }); }}); };
+  const again = () => { AJ.busy = true; V.round = 2; go('watch', null, '', 'Watch the gateway'); shot('gate'); const [om, ob] = WR.out;
+    typeAll(() => WR.gate.forEach((c, i) => send(c, 0.8 + i * 0.1, i < 2 ? null : () => { say('Main doesn’t answer. It tries once more, then asks the backup.', 4);
+      const tryMain = then => send(om, 0.7, () => { dead(om); later(0.55, then); });
+      tryMain(() => { hush(om); later(0.2, () => tryMain(() => { nd = -1; later(0.6, () => { hush(om); send(ob, 0.8, () => { V.think = 'back'; later(1.2, () => { V.think = ''; reply(ob, 0.7, () => { shot('desk'); WR.gate.forEach((w, k) => reply(w, 0.7 + k * 0.1, () => { put(S[k], k === 2 ? 'draft' : 'done'); if (k < 2) AJ.up = k + 1; if (k === 2) later(2.3, form); })); }); }); }); }); })); }); }))); };
+  const BACK = ['Send it back', () => sendBack(), true];
+  const form = () => { bubble.on = false; go('watch', null, '', 'Check the form'); shot('form'); later(1.0, () => PJ.panel('One answer is wrong', 'The model filled in the form, but it wrote “soon” where a date goes.', [BACK, ['Save it anyway', block]])); };
+  const block = () => { put(S[2], 'block'); S[2].t = 9; feel('surprised', 'hot', 2); later(1.5, () => PJ.panel('It won’t save', 'Every form is checked before anything is written to the database, so a bad answer never gets in.', [BACK])); };
+  const sendBack = () => { put(S[2], 'wait'); go('watch', null, '', 'Watch the form'); V.think = 'back'; send(WR.gate[2], 0.6, () => later(0.9, () => { V.think = ''; reply(WR.gate[2], 0.6, () => { put(S[2], 'saved'); AJ.up = 3; later(2.0, finish); }); })); };
+  const finish = () => { AJ.done = true; go('end', null, '', 'Done'); shot('end'); document.body.classList.add('jobend'); react(ST); gesture('cheer', 2.4);
+    PJ.panel('A model went down and nobody noticed', 'Backups, retries, form checks and spending limits all live in the one gateway, so the three features don’t each have to.', [['Read the case study', 'https://shashankdhiman.in/work/ai-features', true], ['Keep walking', () => AJ.quit()], ['Again', () => { AJ.quit(); AJ.start(); }]],
+      [['AI features people use every day', '3'], ['Gateways they all go through', '1'], ['Exam video sent to a model', 'None']]); };
+  AJ.quit = () => { if (!AJ.on) return; AJ.on = false; AJ.carry = null; AJ.busy = false; AJ.target = null; AJ.pullT = 0; AJ.q.length = 0; AJ.shot = null; PJ.tw.length = 0; if (!MAP.on) C.override = null; P.locked = false; PJ.shut(); document.body.classList.remove('job', 'jobend'); $('qH').textContent = 'Next stop'; $('prompt').classList.remove('on'); nearSt = null; AJ.done && AJ.step === 'end' ? steady() : blank(); };
+  AJ.show = () => { if (!AJ.on) steady(); };   // the guided tour: the desk as it runs today
+  const ready = () => AJ.target && !AJ.busy && !PJ.open && !AJ.shot && !(AJ.carry && AJ.carry.free) && Math.hypot(P.pos.x - AJ.target.x, P.pos.z - AJ.target.z) < AJ.target.r;
+  AJ.nearCheck = () => { const on = ready(); nearSt = on ? AJ.target : null; $('prompt').classList.toggle('on', !!on && state === 'play'); if (on) $('promptTxt').textContent = AJ.target.verb; if (Math.hypot(P.pos.x - AI.at[0], P.pos.z - AI.at[1]) > 30) AJ.quit(); };
+  AJ.act = () => { if (!ready()) return; P.path = null; P.faceYaw = Math.atan2(AJ.target.look[0] - P.pos.x, AJ.target.look[1] - P.pos.z); $('prompt').classList.remove('on'); ({off, pick, set, again})[AJ.step]?.(); };
+  const PIPS = {off:1, pick:2, set:2, again:3, end:5};
+  AJ.card = dist => { if (!AJ.on) return; const s = AJ.target, fitted = V.mode === 'gate'; $('qH').textContent = V.main ? 'Model: working' : fitted && nd < 0 ? 'Using the backup' : V.mode === 'rewired' ? 'Using the backup' : 'Model: down'; $('qN').textContent = `${AJ.up} of 3 working`;
+    $('qT').textContent = s ? s.verb : AJ.head; $('qD').textContent = !s ? (PJ.open && AJ.step !== 'end' ? 'Pick one below' : AJ.step === 'end' ? 'All three answered' : 'Nothing to press') : dist < s.r ? (matchMedia('(pointer:coarse)').matches || innerWidth < 560 ? 'You’re here · tap below' : 'You’re here · press E') : `${Math.round(dist)} m · ${s.place}`;
+    if ($('qJ').children.length !== 5) $('qJ').innerHTML = '<i></i>'.repeat(5); const k = AJ.step === 'watch' ? (fitted ? (S[0].k === 'done' ? 4 : 3) : V.main ? 0 : 1) : PIPS[AJ.step] || 0; [...$('qJ').children].forEach((el, i) => el.className = i < k ? 'on' : ''); };
+  // ---- shots in the desk's own frame, framed by width; the second set is for phones
+  const SHOTS = {desk:[[0.15, -5.0, 2.3], [0, 1.2, 1.7], 72, [0, -9.6, 2.05], [0, 1.2, 1.35], 42], main:[[0.9, -6.6, 2.0], [-2.7, -0.2, 1.6], 72, [-1.6, -10.2, 2.3], [-3.7, -0.2, 0.9], 41], back:[[-0.9, -6.6, 2.0], [2.7, -0.2, 1.6], 72, [1.2, -9.2, 2.3], [3.1, -0.2, 0.9], 40],
+    gate:[[0, -8.9, 3.5], [0, -0.6, 1.2], 80, [0.4, -11.5, 4.2], [0.6, -0.6, 0.6], 42], form:[[2.1, -1.5, 1.95], [2.42, 1.26, 1.62], 62, [2.42, -2.7, 1.95], [2.42, 1.26, 1.1], 38]};
+  const frameShot = k => { const asp = innerWidth / innerHeight, tall = asp < 0.8, fov = h => Math.min(72, Math.max(28, 2 * Math.atan(Math.tan(h * Math.PI / 360) / asp) * 180 / Math.PI));
+    if (k === 'end'){ const [x, y] = inv([P.pos.x, 0, P.pos.z]); return tall ? {pos:L(x - 1.0, y - 4.9, 1.6), tgt:L(x, y, -0.05), fov:52, k:1} : {pos:L(x - 1.3, y - 3.9, 1.5), tgt:L(x + 0.75, y, 0.75), fov:48, k:1}; }
+    const s = SHOTS[k]; return tall ? {pos:L(...s[3]), tgt:L(...s[4]), fov:fov(s[5]), k:1} : {pos:L(...s[0]), tgt:L(...s[1]), fov:fov(s[2]), k:1}; };
+  const outYaw = Math.atan2(L(0, -1)[0] - L(0, 0)[0], L(0, -1)[2] - L(0, 0)[2]), kp = V3();
+  AJ.update = dt => {
+    for (const j of [...AJ.q]){ j.t -= dt; if (j.t <= 0 && AJ.q.includes(j)){ AJ.q.splice(AJ.q.indexOf(j), 1); j.f(); } }
+    if (Math.hypot(P.pos.x - AI.at[0], P.pos.z - AI.at[1]) > 45 && !MAP.on) return;
+    V.t += dt; V.tick -= dt;
+    for (const c of all){ if (c.a){ const a = c.a; a.t += dt; const u = Math.min(1, a.t / a.dur), e = u * u * (3 - 2 * u); if (a.k === 'out') c.u.out.value = e; else c.u.back.value = 1 - e; if (u >= 1){ c.a = null; a.end && a.end(); } } else c.u.glow.value += (c.want - c.u.glow.value) * (1 - Math.exp(-dt * 2.5)); }
+    for (const s of S){ s.t += dt; if (['ask', 'done', 'draft', 'saved'].includes(s.k) && s.t < 4 || s.k === 'wait') s.dirty = true; }
+    if (V.tick <= 0){ V.tick = 0.07; for (const s of S) if (s.dirty){ s.dirty = false; drawS(s); } MD.forEach(drawM); }
+    MD.forEach((m, i) => { m.k += (((i ? V.back : V.main) ? 1 : 0) - m.k) * (1 - Math.exp(-dt * 9)); m.h.rotation.x = (1 - m.k) * 2.3; });
+    needle.rotation.z += (nd - needle.rotation.z) * (1 - Math.exp(-dt * 6));
+    AJ.pullT = Math.max(0, (AJ.pullT || 0) - dt); if (AJ.pullT > 0){ MD[0].h.updateWorldMatrix(true, false); AJ.pull = MD[0].h.localToWorld(kp.set(0, 0.35, 0.02)); } else AJ.pull = null;
+    if (AJ.on && AJ.shot){ P.locked = true; C.override = frameShot(AJ.shot); if (AJ.shot === 'end') P.yaw += angDiff(P.yaw, outYaw) * (1 - Math.exp(-dt * 6)); }
+  };
+  $('cardBody').addEventListener('click', e => { if (e.target.closest('[data-aijob]')){ closeCard(); if (tour.on) endTour(); if (!goTo(ST.x, ST.z, () => AJ.start(), false)) AJ.start(); } });
+  AJ.S = S; AJ.V = V; blank();
 }
 
 await STEP('tour');
@@ -2181,7 +2349,7 @@ document.addEventListener('click', e => { if (TIP.held && e.target.closest('[dat
 document.addEventListener('contextmenu', e => { if (e.target.closest('[data-tip]') && matchMedia('(pointer:coarse)').matches) e.preventDefault(); });
 addEventListener('resize', hideTip); addEventListener('blur', hideTip);
 
-const TOUR = ['gate', 'courses', 'notice', 'lecture', 'bridge', 'board', 'furnace', 'lever', 'desks', 'switchyard', 'tower', 'evidence', 'owl', 'chat', 'ai', 'award'];
+const TOUR = ['gate', 'courses', 'notice', 'lecture', 'bridge', 'award', 'exam', 'chat', 'ai'];
 const tour = {on:false, i:-1, wait:0};
 const stById = id => STATIONS.find(s => s.id === id);
 let fadeQ = null, fadeOut = 0;   // game-time fade so the tour never stalls on wall-clock timers
@@ -2194,16 +2362,16 @@ function tourStop(i){
   tour.wait = 0; tour.i = i; if (!tour.on) return; (tour.log ||= []).push([TOUR[i] || 'end', +time.toFixed(1)]);
   if (i >= TOUR.length){ endTour(); say('That’s the tour. Walk anywhere, or open the journal for the rest of the map.'); return; }
   const s = stById(TOUR[i]); $('tourTxt').textContent = `Tour · ${i + 1} / ${TOUR.length}`;
-  const arrive = () => { if (!tour.on) return; if (s.id === 'furnace') SIM.setMode('old', true); if (s.id === 'lever' || s.id === 'desks') SIM.setMode('new', true); P.faceYaw = Math.atan2(s.look[0] - P.pos.x, s.look[1] - P.pos.z); seen.add(s.id); markJournal(s.id);
+  const arrive = () => { if (!tour.on) return; if (s.id === 'exam') XJ.show(); if (s.id === 'ai') AJ.show(); P.faceYaw = Math.atan2(s.look[0] - P.pos.x, s.look[1] - P.pos.z); seen.add(s.id); markJournal(s.id);
     const d = say(s.say); react(s); openCard(s); tour.wait = d + 0.45; tour.log.push(['@' + s.id, +time.toFixed(1), +d.toFixed(1)]); };
   const far = Math.hypot(P.pos.x - s.x, P.pos.z - s.z) > 9;
   if (far){
     fadeCut(() => { let px = s.x, pz = s.z; if (!walkable(px, pz)){ const k = nearestWalkable(px, pz, 4); if (k >= 0) [px, pz] = cellC(k); }   // land at the stop, already facing it
-      P.pos.set(px, groundY(px, pz), pz); P.path = null; P.yaw = Math.atan2(s.look[0] - px, s.look[1] - pz); C.yaw = P.yaw + Math.PI; P.speed = 0; arrive(); });
+      P.pos.set(px, groundY(px, pz), pz); P.path = null; P.yaw = Math.atan2(s.look[0] - px, s.look[1] - pz); C.yaw = P.yaw + Math.PI; if (underDesk(px, pz)) C.pitch = 0.17; P.speed = 0; arrive(); });
   } else if (!goTo(s.x, s.z, arrive, false)) arrive();
 }
-function startTour(){ if (state !== 'play') return; resetEmote(); toggleJournal(false); tour.on = true; $('tourbar').classList.add('on'); $('hint').classList.remove('on'); $('btnTour').innerHTML = '■ <span class="lbl">Stop tour</span> <span class="k">T</span>'; tipCopy($('btnTour'), 'Stop the tour', 'Take the wheel back. You can walk anywhere.'); tourStop(0); }
-function endTour(){ if (!tour.on) return; tour.on = false; tour.wait = 0; $('tourbar').classList.remove('on'); $('btnTour').innerHTML = '▶ <span class="lbl">Take the tour</span> <span class="k">T</span>'; tipCopy($('btnTour'), 'Take the tour', 'Sit back. I walk you through all 16 stops, in order.'); P.path = null; }
+function startTour(){ if (state !== 'play') return; job()?.quit(); resetEmote(); toggleJournal(false); tour.on = true; $('tourbar').classList.add('on'); $('hint').classList.remove('on'); $('btnTour').innerHTML = '■ <span class="lbl">Stop tour</span> <span class="k">T</span>'; tipCopy($('btnTour'), 'Stop the tour', 'Take the wheel back. You can walk anywhere.'); tourStop(0); }
+function endTour(){ if (!tour.on) return; tour.on = false; tour.wait = 0; $('tourbar').classList.remove('on'); $('btnTour').innerHTML = '▶ <span class="lbl">Take the tour</span> <span class="k">T</span>'; tipCopy($('btnTour'), 'Take the tour', 'Sit back. I walk you through all 9 stops, in order.'); P.path = null; }
 $('btnTour').addEventListener('click', () => tour.on ? endTour() : startTour());
 $('tourNext').addEventListener('click', () => tourStop(tour.i + 1));
 $('tourExit').addEventListener('click', endTour);
@@ -2218,13 +2386,13 @@ const PAGES = [
     <ul><li>CGPA 8.45</li><li>Coursework: Data Structures &amp; Algorithms, Operating Systems, DBMS, Computer Networks</li><li>240+ LeetCode problems solved</li></ul>`},
   {id:'qspider', t:'Qspider Pier', built:false, h:`<span class="stamp soon">Islet · being built</span><h2>Qspider</h2><div class="when">Internship · Jun – Jul 2024</div>
     <p>Built Eventify, an event platform with Stripe payments and webhooks. You can see the pier off the mainland's north shore; it gets its own walkable islet next.</p><a class="pill" href="https://eventify.shashankdhiman.in/" target="_blank" rel="noopener">Eventify ↗</a>`},
-  {id:'exam', t:'Exam Hall', built:true, st:['board', 'furnace', 'lever', 'desks', 'switchyard', 'tower', 'evidence', 'owl', 'award'], h:`<span class="stamp">District · walk it</span><h2>AI Proctoring</h2><div class="when">Masters' Union · production</div>
-    <p>Online exams for 200+ students at once, watched live, without an invigilator in every room.</p><p><button class="pill dark follow" data-follow>▶ Follow one exam</button></p><ul><li>mediasoup SFU routing 200+ concurrent WebRTC streams, with a live admin preview</li><li>Python microservices removed: MediaPipe detection moved into the browser (eye gaze, tab switch, window state)</li><li>~35% throughput, ~50% faster event queries</li><li>DynamoDB event logs, S3 evidence, n8n orchestration</li><li>AI session summaries via OpenRouter</li><li>"Execution Expert" award, Aug 2026: about ₹1 lakh saved per 100 sessions</li></ul>
+  {id:'exam', t:'Exam Hall', built:true, st:['exam', 'award'], h:`<span class="stamp">District · walk it</span><h2>AI Proctoring</h2><div class="when">Masters' Union · production</div>
+    <p>Online exams for 200+ students at once, watched live, without an invigilator in every room.</p><ul><li>mediasoup SFU routing 200+ concurrent WebRTC streams, with a live admin preview</li><li>Python microservices removed: MediaPipe detection moved into the browser (eye gaze, tab switch, window state)</li><li>~35% throughput, ~50% faster event queries</li><li>DynamoDB event logs, S3 evidence, n8n orchestration</li><li>AI session summaries via OpenRouter</li><li>"Execution Expert" award, Aug 2026: about ₹1 lakh saved per 100 sessions</li></ul>
     <div class="links" style="display:flex;gap:8px;flex-wrap:wrap"><a class="pill dark" href="${LINKS.cs}" target="_blank" rel="noopener">Case study ↗</a><a class="pill" href="${LINKS.live}" target="_blank" rel="noopener">Live ↗</a></div>`},
   {id:'msg', t:'Post Office', built:true, st:['chat'], h:`<span class="stamp">District · walk it</span><h2>Real-time messaging</h2><div class="when">Masters' Union · production</div>
     <p>Four conversation types on one Socket.IO + Redis engine, with instant read receipts when you are already viewing a chat.</p><ul><li>Socket.IO DMs and groups, read receipts, Redis presence, keyset pagination</li><li>−70% server reply time, ~40% less DB load, −60% history round-trips, &lt;100ms delivery</li></ul>
     <div class="links" style="display:flex;gap:8px;flex-wrap:wrap"><a class="pill dark" href="https://shashankdhiman.in/work/messaging-system" target="_blank" rel="noopener">Chat case study ↗</a></div>`},
-  {id:'llm', t:'The Mill', built:true, st:['ai'], h:`<span class="stamp">District · walk it</span><h2>LLM features</h2><div class="when">Masters' Union · OpenRouter</div>
+  {id:'llm', t:'AI Desk', built:true, st:['ai'], h:`<span class="stamp">District · walk it</span><h2>LLM features</h2><div class="when">Masters' Union · OpenRouter</div>
     <p>Three daily-use AI features behind one shared gateway handling fallback models, retries, rate limits and cost budgets.</p><ul><li>Post-exam AI session summaries over structured flag timelines</li><li>Session-notes assistant with multi-turn context</li><li>Chat-based creation of assignments, sessions and jobs</li><li>Ask to Resubmit module</li></ul>
     <div class="links" style="display:flex;gap:8px;flex-wrap:wrap"><a class="pill dark" href="https://shashankdhiman.in/work/ai-features" target="_blank" rel="noopener">AI case study ↗</a></div>`},
   {id:'data', t:'Lighthouse', built:false, h:`<span class="stamp soon">District · being built</span><h2>Event analytics</h2><div class="when">Masters' Union</div><p>A Lambda to ClickHouse pipeline for event analytics.</p>`},
@@ -2324,7 +2492,7 @@ $('beginWork').addEventListener('click', () => {
   P.pos.set(x, groundY(x, z), z); P.yaw = yaw; C.yaw = yaw + Math.PI; P.speed = 0; C.init = false;
   enterPlay();
   CH.seen.add('mu'); chapter('Chapter two', "Masters' Union", 'January 2025 to now · proctoring, chat & AI', 4.6);
-  say("Welcome straight to Masters' Union — Exam Hall, Chat Post Office and AI Mill are right ahead.", 4.6);
+  say("Welcome straight to Masters' Union — the Exam Hall, the Chat Post Office and the AI Desk are right ahead.", 4.6);
 });
 addEventListener('keydown', e => { if (!EMBED && e.key === 'Enter' && $('cover').classList.contains('ready') && !$('cover').classList.contains('go')){ e.preventDefault(); beginWalk(); } });
 
@@ -2391,7 +2559,7 @@ function updateMood(dt){
     if (MOOD.expr === 'sleepy' && (P.speed > 0.12 || keys.size || EM.seat)) endFeel(); }
   else if (MOOD.outT > 0){ MOOD.outT -= dt; if (MOOD.outT <= 0) MOOD.el.classList.remove('on', 'out'); }
   // dozing off if left alone
-  if (state === 'play' && !MOOD.on && !EM.seat && !tour.on && !cardOpen && idleT > 26 && !nearSt) feel('sleepy', 'sleep', 0);
+  if (state === 'play' && !MOOD.on && !EM.seat && !tour.on && !cardOpen && !job() && idleT > 26 && !nearSt) feel('sleepy', 'sleep', 0);
   if (!MOOD.on && MOOD.outT <= 0) return;
   moodV.set(P.pos.x, P.pos.y + (EM.seat ? 1.2 : 1.78), P.pos.z).project(cam);
   const vis = moodV.z < 1 && Math.abs(moodV.x) < 1.05 && Math.abs(moodV.y) < 1.05;
@@ -2409,11 +2577,9 @@ function updateMood(dt){
 }
 // what he feels at each place
 const REACT = {gate:['happy', 'smile'], courses:['thinking', 'dots', {t:1.6, icon:'bulb', expr:'happy'}], notice:['focused', 'eye'], lecture:['content', 'content'], bridge:['happy', 'star'],
-  lever:['thinking', 'dots', {t:1.6, icon:'bulb', expr:'happy'}], desks:['focused', 'eye'], switchyard:['surprised', 'wow'], tower:['focused', 'eye'], evidence:['focused', 'eye'],
-  owl:['wink', 'wink'], chat:['happy', 'smile'], ai:['thinking', 'dots', {t:1.4, icon:'bulb', expr:'happy'}], board:['happy', 'smile'], award:['laugh', 'star']};
+  exam:['happy', 'smile'], chat:['happy', 'smile'], ai:['thinking', 'dots', {t:1.4, icon:'bulb', expr:'happy'}], award:['laugh', 'star']};
 function react(s){
   let r = REACT[s.id];
-  if (s.id === 'furnace') r = SIM.mode === 'old' ? ['surprised', 'hot'] : ['thinking', 'dots'];
   if (!r) return;
   feel(r[0], r[1], 3.2, r[2] || null);
   if (s.id === 'award'){ if (P.speed > 0.12) cheerQ = time + 8; else gesture('cheer', 2.6); }   // walking past: just the face; cheer if he stops while still at the trophy
@@ -2479,6 +2645,7 @@ await STEP('where to go');
 // ------------------------------------------------------------ where to go: beacons over every stop, a next-stop tracker, a pin, a glowing trail
 const WAY = {guide:true, beacons:{}, poly:null, pathT:0, from:new THREE.Vector3(1e9, 0, 0), target:null, ring:null, dots:null};
 const nextStop = () => {
+  if (job()) return job().target;
   const onMU = P.pos.x > 25;
   const local = TOUR.map(stById).find(s => s && !seen.has(s.id) && (onMU ? s.x > 25 : s.x <= 25));
   return local || TOUR.map(stById).find(s => s && !seen.has(s.id)) || null;
@@ -2492,7 +2659,7 @@ const nextStop = () => {
   g.fillStyle = rg; g.fillRect(0, 0, 64, 64); const haloTex = new THREE.CanvasTexture(cv); haloTex.colorSpace = THREE.SRGBColorSpace;
   const gemGeo = new THREE.OctahedronGeometry(0.22, 0).scale(1, 1.5, 1);
   const beamGeo = new THREE.CylinderGeometry(0.05, 0.2, 1, 16, 1, true).translate(0, 0.5, 0);
-  for (const s of STATIONS){
+  for (const s of [...STATIONS, ...JOBS]){
     // hover over the spot where you stand to press E, tucked under any roof above it
     const lx = s.x, lz = s.z, gy = groundY(lx, lz); rc.set(new THREE.Vector3(lx, gy + 1.2, lz), new THREE.Vector3(0, 1, 0)); const h = rc.intersectObjects(hit, false)[0];
     const y = h && h.distance < 2.0 ? gy + 1.2 + h.distance - 0.45 : gy + 2.75;
@@ -2519,8 +2686,8 @@ function updateWay(dt){
   const s = nextStop(), playing = state === 'play';
   WAY.target = s;
   // beacons
-  for (const st of STATIONS){ const b = WAY.beacons[st.id]; if (!b) continue;
-    const want = seen.has(st.id) ? 0 : st === s ? 1.25 : 0.7; b.k += (want - b.k) * (1 - Math.exp(-dt * 4));
+  for (const st of [...STATIONS, ...JOBS]){ const b = WAY.beacons[st.id]; if (!b) continue;
+    const want = (job() ? st !== s : seen.has(st.id) || JOBS.includes(st)) ? 0 : st === s ? 1.25 : 0.7; b.k += (want - b.k) * (1 - Math.exp(-dt * 4));
     b.grp.visible = b.k > 0.02; if (!b.grp.visible) continue;
     b.ph += dt; b.gem.position.y = Math.sin(b.ph * 2.1) * 0.12; b.gem.rotation.y += dt * 1.6; b.gem.scale.setScalar(b.k); b.halo.position.y = b.gem.position.y;
     b.halo.scale.setScalar(1.3 * b.k * (0.92 + 0.08 * Math.sin(b.ph * 3))); b.halo.material.opacity = st === s ? 0.8 : 0.45;
@@ -2539,8 +2706,9 @@ function updateWay(dt){
     $('qD').textContent = dist < s.r + 0.3 ? 'You’re here · press E' : `${Math.round(dist)} m · ${s.place.replace("Masters' Union · ", '')}`;
     $('quest').querySelector('.qa svg').style.transform = `rotate(${ang}rad)`;
   } else { $('qT').textContent = 'Everything found'; $('qD').textContent = 'Open the journal for the rest of the map'; }
+  PJ.card(dist); XJ.card(dist); AJ.card(dist);
   // pin over the next stop (or at the screen edge, pointing to it)
-  const b = s && WAY.beacons[s.id], pinOn = playing && s && !tour.on && !cardOpen && dist > s.r + 0.5;
+  const b = s && WAY.beacons[s.id], pinOn = playing && s && !tour.on && !cardOpen && !PJ.shot && !XJ.shot && !AJ.shot && !PJ.open && dist > s.r + 0.5;
   $('wp').style.opacity = pinOn ? 1 : 0;
   if (pinOn){
     wpV.copy(b.grp.position); wpV.y += 0.55; wpV.project(cam);
@@ -2579,70 +2747,6 @@ function updateWay(dt){
   }
   WAY.dots.count = n; WAY.dots.instanceMatrix.needsUpdate = true;
 }
-
-await STEP('follow one exam');
-// ------------------------------------------------------------ follow one exam: a one-minute story of a single desk, from sitting down to the reviewer's summary.
-// The camera moves between fixed shots (and rides along with the evidence crate); the visitor can step back and forth or leave at any point.
-{
-const ISH = info.islH, FL = info.pavilion.floor, DK = info.desks[SIM.follow.i], OW = info.owl, TW = info.tower, VA = info.vault, HB = info.switch.hub;
-const box = (n, fb) => { const o = world.getObjectByName(n); if (!o) return {c:fb}; const b = new THREE.Box3().setFromObject(o); return {c:b.getCenter(new THREE.Vector3()).toArray()}; };
-const LG = box('Ledger_Page', [VA[0] - 3.8, ISH + 1.3, VA[1] + 1.2]), SC = box('Tower_Screens', [TW[0] + 1.1, ISH + 5.3, TW[1]]), SR = box('Owl_Scroll', [OW[0] + 1.6, ISH + 1.5, OW[1]]);
-const deskShot = (dist, h, fov) => ({pos:[DK[0] - dist * 0.72, FL + h, DK[1] + dist * 0.7], tgt:[DK[0] + 0.3, FL + 0.45, DK[1] - 0.3], fov});   // aimed low: the panel covers the bottom of the screen
-FO.steps = [
-  {h:'One exam, start to finish', p:'Desk 06. A student sits down for an online exam on their own laptop. Let’s follow just this one desk.', tech:'WebRTC session opens', dur:7, shot:deskShot(5.2, 3.0, 42)},
-  {h:'The laptop checks itself', p:'Their browser watches for what matters: eyes on the screen, the exam tab still open. Nothing is sent to a server to be checked.', tech:'MediaPipe, in the browser', dur:8, shot:deskShot(3.2, 1.9, 36)},
-  {h:'A live feed for the proctor', p:'The camera feed still goes out, so a proctor can watch live. The video router passes it along without opening it, which is how it copes with 200+ students.', tech:'mediasoup SFU · WebRTC', dur:9,
-    shot:{pos:[HB[0] - 7, ISH + 6.5, HB[1] + 9], tgt:[HB[0] - 2, ISH + 0.6, HB[1]], fov:50}, stream:true},
-  {h:'10:42 · they look away', p:'The student looks away from the screen. The browser notices on the spot and raises a flag. Only that small event leaves the laptop.', tech:'Flag raised in the browser', dur:7, shot:deskShot(3.6, 2.2, 38), stream:true, flag:true},
-  {h:'Proof, kept automatically', p:'A short clip of that moment rides to the evidence store, and the event is written to the log. Nobody has to catch it live.', tech:'S3 · DynamoDB · n8n', dur:0, clip:true,
-    shot:{pos:[LG.c[0] - 0.2, LG.c[1] + 2.0, LG.c[2] + 2.3], tgt:[LG.c[0] - 0.05, LG.c[1] - 0.8, LG.c[2] + 0.7], fov:40}},
-  {h:'The proctor sees it too', p:'Meanwhile the proctor’s wall marks desk 06 the moment the flag goes up, alongside every other student.', tech:'Live admin preview', dur:7,
-    shot:{pos:[SC.c[0] - 6.5, SC.c[1] + 0.2, SC.c[2] + 3.2], tgt:[SC.c[0], SC.c[1] - 0.6, SC.c[2]], fov:40}},
-  {h:'A summary, not a recording', p:'After the exam, an AI model reads the log and writes the reviewer a short report. One clip to check, instead of the whole recording.', tech:'LLM via OpenRouter', dur:10, summary:true,
-    shot:{pos:[SR.c[0] - 2.3, SR.c[1] + 0.7, SR.c[2] - 2.2], tgt:[SR.c[0], SR.c[1] - 0.35, SR.c[2]], fov:40}},   // the summary board faces the owl
-  {h:'That’s one exam', p:'The hall runs this for 200+ students at once, live in production. Walk the hall to see each part up close.', tech:'', dur:0, end:true,
-    shot:{pos:[44, ISH + 10, 16], tgt:[57, ISH, 2], fov:50}},
-];
-}
-function foShow(i){
-  FO.i = Math.max(0, Math.min(FO.steps.length - 1, i)); const st = FO.steps[FO.i]; FO.t = 0;
-  FO.dur = st.clip ? SIM.followClip() && SIM.clipLeft() + 3.6 : st.dur;
-  SIM.follow.stream = !!st.stream;
-  if (FO.i >= 3 && SIM.follow.alert <= 0) SIM.followFlag();   // stepping back and forth keeps the story consistent
-  if (FO.i < 3) SIM.followUnflag();
-  if (st.summary) SIM.followSummary();
-  C.override = {...st.shot, k:1};
-  $('foStep').textContent = st.end ? '' : `${FO.i + 1} / ${FO.steps.length - 1}`; $('foH').textContent = st.h; $('foP').textContent = st.p;
-  $('foTech').textContent = st.tech; $('foTech').style.display = st.tech ? '' : 'none';
-  $('foBack').style.visibility = FO.i > 0 ? 'visible' : 'hidden';
-  $('foNext').outerHTML = st.end
-    ? `<span id="foNext"><a class="pill" href="${LINKS.cs}" target="_blank" rel="noopener">Case study ↗</a><button id="foAgain">Watch again</button> <button id="foDone">Walk the hall</button></span>`
-    : `<button id="foNext">Next ›</button>`;
-  if (st.end){ $('foAgain').onclick = () => foShow(0); $('foDone').onclick = endFollow; $('foExit').style.display = 'none'; }
-  else { $('foNext').onclick = () => foShow(FO.i + 1); $('foExit').style.display = ''; }
-}
-function startFollow(){
-  if (state !== 'play' || FO.on) return;
-  if (tour.on) endTour(); if (MAP.on) toggleMap(false); toggleJournal(false); closeCard(); resetEmote(); P.path = null;
-  const go = () => { FO.on = true; P.locked = true; P.speed = 0; document.body.classList.add('follow'); SIM.setMode('new', true); SIM.followSet(true); foShow(0); };
-  if (Math.hypot(P.pos.x - info.pavilion.c[0], P.pos.z - info.pavilion.c[1]) < 30) go();
-  else { const b = stById('board'); fadeCut(() => { P.pos.set(b.x, groundY(b.x, b.z), b.z); P.yaw = Math.atan2(b.look[0] - b.x, b.look[1] - b.z); C.yaw = P.yaw + Math.PI; go(); }); }
-}
-function endFollow(){
-  if (!FO.on) return; FO.on = false; document.body.classList.remove('follow'); SIM.followSet(false); P.locked = false; C.override = null;
-  say('That’s the whole path of one exam. Walk around: every part has its own stop.', 3.6);
-}
-function updateFollow(dt){
-  if (!FO.on) return; const st = FO.steps[FO.i];
-  if (st.clip && SIM.follow.crate && SIM.follow.crate.s >= 0){   // ride along with the crate
-    const g = SIM.follow.crate.g.position; C.override = {pos:[g.x - 3.2, g.y + 2.4, g.z + 3.6], tgt:[g.x + 0.6, g.y, g.z], fov:44, k:1}; }
-  else if (st.clip) C.override = {...st.shot, k:1};
-  if (!FO.dur) { $('foBar').style.width = '0'; return; }
-  FO.t += dt; $('foBar').style.width = `${Math.min(100, FO.t / FO.dur * 100)}%`;
-  if (FO.t >= FO.dur) foShow(FO.i + 1);
-}
-$('foBack').onclick = () => foShow(FO.i - 1); $('foExit').onclick = endFollow;
-document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-follow]')){ e.preventDefault(); startFollow(); } });
 
 await STEP('the day passing');
 // ------------------------------------------------------------ the day passes while you walk: morning → noon → golden hour → dusk (lamps on) → dawn → morning.
@@ -2723,6 +2827,7 @@ function mapView(){   // frame every island, a little tilted: from the south on 
 }
 function toggleMap(on = !MAP.on){
   if (on && state !== 'play') return;
+  if (on) job()?.quit();
   hideTip();
   MAP.on = on; document.body.classList.toggle('map', on); $('btnMap').classList.toggle('dark', on);
   $('isles').setAttribute('aria-hidden', on ? 'false' : 'true');
@@ -2807,9 +2912,10 @@ function frame(dt){
   if (state === 'intro') updateIntro(dt);
   updatePlayer(dt);
   av.update(dt, cam);
+  PJ.update(dt); XJ.update(dt); AJ.update(dt);
   updateCamera(dt);
   if (tour.on && tour.wait > 0){ tour.wait -= dt; if (tour.wait <= 0) tourStop(tour.i + 1); }
-  updateDay(dt); updateFollow(dt); updateStations(); updateCheer(); updateBubble(dt); updateEmote(dt); updateMood(dt); updateWay(dt); updateIsles(dt); SIM.update(dt); updateGold(dt); updateFade(dt); updateChapters(dt);
+  updateDay(dt); updateStations(); updateCheer(); updateBubble(dt); updateEmote(dt); updateMood(dt); updateWay(dt); updateIsles(dt); updateGold(dt); updateFade(dt); updateChapters(dt);
   // behind the opaque cover nobody sees the world: render it once (shaders compile), then wait for the reveal
   const hidden = state === 'ready' && !COVER.classList.contains('go') && !COVER.classList.contains('gone');
   if (!window.__noRender && !(hidden && drawn)){ composer.render(dt); drawn = true; }
@@ -2821,7 +2927,7 @@ function adapt(dt){   // drop AO, then resolution, if the machine struggles
     if (fps < 40 && qualityStep === 0 && gtao.enabled){ gtao.enabled = false; qualityStep = 1; }
     else if (fps < 34 && qualityStep <= 1){ PR = 1; r.setPixelRatio(PR); resize(); qualityStep = 2; } }
 }
-window.__w = {FO, foShow, startFollow, DAY, tour, sketchHTML, SIM, THREE, av, cam, scene, world, info, P, C, groundY, walkable, astar, goTo, gtao, composer, STATIONS, PROTO, PROP_MESH, ASSET_YAW,
+window.__w = {PJ, PI, XJ, XI, AJ, AI, DAY, tour, sketchHTML, SIM, THREE, av, cam, scene, world, info, P, C, groundY, walkable, astar, goTo, gtao, composer, STATIONS, PROTO, PROP_MESH, ASSET_YAW,
   step(secs, dt = 1 / 30){ for (let t = 0; t < secs; t += dt) frame(dt); },
   view(pos, tgt, fov){ C.override = pos ? {pos, tgt, fov, k:1} : null; C.init = false; },
   tele(x, z, yaw = P.yaw){ P.pos.set(x, groundY(x, z), z); P.yaw = yaw; P.path = null; C.yaw = yaw + Math.PI; C.init = false; },

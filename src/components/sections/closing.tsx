@@ -71,7 +71,7 @@ export function Closing({
                 Walk the 3D islands
               </p>
               <p className="mt-2 text-[14.5px] leading-relaxed text-ink-2 md:text-[15px]">
-                Two islands, sixteen stops — from college in Ludhiana to the proctoring furnace and AI mill.
+                Two islands, nine stops, from college in Ludhiana to the exam room, post office and AI desk at Masters’ Union.
               </p>
             </div>
             <span className="mt-5 inline-flex items-center gap-2 text-[14.5px] font-medium text-ink">

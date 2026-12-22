@@ -56,7 +56,7 @@ function getRouteTheme(pathname: string | null): RouteTheme {
       jeans: "Charcoal",
       shoes: "Clay",
       accessory: "Headphones",
-      ask: { text: "This one broke at *5 students* before holding 200+. Walk the furnace _in 3D?_", clip: "wave", expr: "happy", ask: true },
+      ask: { text: "This one broke at *5 students* before holding 200+. Ring the exam bell _in 3D?_", clip: "wave", expr: "happy", ask: true },
     };
   }
   if (p.startsWith("/work/messaging-system")) {
@@ -74,7 +74,7 @@ function getRouteTheme(pathname: string | null): RouteTheme {
       jeans: "Charcoal",
       shoes: "White",
       accessory: "Glasses",
-      ask: { text: "Three AI features with hard budgets. See the AI Mill _in 3D?_", clip: "wave", expr: "happy", ask: true },
+      ask: { text: "Three AI features with hard budgets. Switch the model off _in 3D?_", clip: "wave", expr: "happy", ask: true },
     };
   }
   if (p.startsWith("/work/tracklane")) {
@@ -122,7 +122,7 @@ const FIRST: Line[] = [
   { text: "Hi, I’m *Shashank.*", clip: "wave", expr: "happy", hold: 2.3 },
   { text: "You’re reading the short version.", expr: "content", hold: 2.5 },
   {
-    text: "The long one is a tiny world you can walk: two islands, sixteen stops and one very hot furnace.",
+    text: "The long one is a tiny world you can walk: two islands, nine stops and three systems you can run yourself.",
     expr: "thinking",
     hold: 4.6,
   },
