@@ -20,7 +20,7 @@ export function CaseHeader({ project, kicker }: { project: Project; kicker?: str
         <StatusTag status={p.status} />
         {kicker && <span className="text-[13px] text-ink-4">{kicker}</span>}
       </div>
-      <h1 className="display-xl mt-4 max-w-[16ch]">{p.title}</h1>
+      <h1 className="display-xl mt-4 max-w-[16ch]">{p.caseTitle ?? p.title}</h1>
       <p className="mt-5 max-w-[56ch] text-[19px] leading-relaxed text-ink-2 md:text-[21px]">{p.oneLiner}</p>
 
       {p.caseArt && (

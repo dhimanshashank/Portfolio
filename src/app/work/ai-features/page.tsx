@@ -51,7 +51,7 @@ export default function AiCase() {
         <InView className="mt-2 grid gap-4 md:grid-cols-3">
           {FEATURES.map((f, i) => (
             <div key={f.n} className="rise flex flex-col rounded-[20px] border border-line bg-card p-5" style={{ ["--d" as string]: i }}>
-              <span className="font-mono text-[11.5px] uppercase tracking-[0.06em] text-ink-4">{f.who}</span>
+              <span className="font-mono text-[12px] uppercase tracking-[0.06em] text-ink-4">{f.who}</span>
               <h3 className="mt-2.5 font-display text-[23px] font-medium leading-tight tracking-[-0.02em]">{f.title}</h3>
               <p className="mt-2 text-[15.5px] leading-relaxed text-ink-2">{f.plain}</p>
               <p className="mt-auto border-t border-line pt-3 text-[13.5px] leading-relaxed text-ink-3">

@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { CountUp } from "@/components/motion/count-up";
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import type { Receipt } from "@/lib/work-data";
@@ -176,7 +175,7 @@ export function ReceiptSlip({ receipt, onClose }: { receipt: Receipt; onClose?: 
     <div className="receipt-slip">
       <div className="flex items-start justify-between gap-3 border-b border-dashed border-ink/25 pb-2.5">
         <div>
-          <div className="text-[11px] tracking-[0.12em] text-ink-4">RECEIPT</div>
+          <div className="text-[12px] tracking-[0.12em] text-ink-4">RECEIPT</div>
           <div className="mt-1 font-sans text-[26px] font-semibold leading-none tracking-[-0.02em] text-ink">
             {receipt.value}
           </div>
@@ -206,7 +205,7 @@ export function ReceiptSlip({ receipt, onClose }: { receipt: Receipt; onClose?: 
       )}
 
       <div className="py-2.5">
-        <div className="text-[11px] tracking-[0.12em] text-ink-4">WHAT DID IT</div>
+        <div className="text-[12px] tracking-[0.12em] text-ink-4">WHAT DID IT</div>
         <p className="mt-1 font-sans text-[14px] leading-relaxed text-ink-2">{receipt.how}</p>
       </div>
 
@@ -241,7 +240,7 @@ export function ProofTile({ receipt, className }: { receipt: Receipt; className?
         receipt={receipt}
         className="font-display text-[40px] font-medium leading-none tracking-[-0.03em] md:text-[52px]"
       >
-        <CountUp value={receipt.value} />
+        {receipt.value}
       </ProofNumber>
       <p className="mt-2 text-[14px] leading-snug text-ink-3 md:text-[15px]">{receipt.label}</p>
     </div>

@@ -57,7 +57,7 @@ export default function WritingPage() {
               <div className="grid gap-6 md:grid-cols-[1.25fr_0.95fr] md:items-center md:gap-10">
                 <div>
                   <div className="flex flex-wrap items-center gap-3 text-[13px] text-ink-4">
-                    <span className="rounded-full bg-danger/10 px-2.5 py-1 font-mono text-[11px] text-danger">INCIDENT</span>
+                    <span className="rounded-full bg-danger/10 px-2.5 py-1 font-mono text-[12px] text-danger">INCIDENT</span>
                     <span>{n.date}</span>
                   </div>
                   <h3 className="mt-3 font-display text-[28px] font-medium leading-tight tracking-[-0.02em] md:text-[34px]">

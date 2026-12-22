@@ -62,7 +62,7 @@ export function TechStack({
                   {tech ? (
                     <TechMark tech={tech} className="h-[56%] w-[56%] text-ink-2" />
                   ) : (
-                    <span className="font-mono text-[10px] text-ink-3">{name.slice(0, 2)}</span>
+                    <span className="font-mono text-[12px] text-ink-3">{name.slice(0, 2)}</span>
                   )}
                 </button>
                 <span className="pointer-events-none absolute bottom-[calc(100%+8px)] left-1/2 flex w-0 justify-center">

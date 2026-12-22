@@ -25,7 +25,7 @@ const HABITS = [
   ],
   [
     "Check where the CPU burns before tuning code.",
-    "Micro-optimizing on the wrong tier buys you 20%. Moving video inference from Node.js into the browser took one server from 5 students to 200+.",
+    "Micro-optimizing on the wrong tier buys you 20%. Moving video checks from our Python service into the browser took one server from 5 students to 200+.",
   ],
   [
     "Keep hot presence reads off PostgreSQL.",

@@ -112,7 +112,6 @@ export function SiteHeader() {
             </button>
           </div>
         </div>
-        {/^\/work\/.+/.test(pathname) && <span aria-hidden className="scroll-progress" />}
       </header>
 
       {/* Phone menu: a sheet that wipes down from the bar, links rising in. */}

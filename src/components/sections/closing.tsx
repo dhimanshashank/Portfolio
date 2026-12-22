@@ -10,8 +10,8 @@ import { RollText, SwapArrow } from "@/components/motion/roll-text";
 
 /** End of most pages: direct contact card + painted 3D archipelago preview card. */
 export function Closing({
-  title = "Let's talk about your backend.",
-  line = "Building something with a tricky backend, or an AI feature that has to hold up? Tell me about it. I like comparing notes.",
+  title = "Hiring for backend or AI? Let's talk.",
+  line = "Tell me about the role, or the system you're stuck on. I reply within a day.",
 }: {
   title?: string;
   line?: string;
@@ -26,7 +26,7 @@ export function Closing({
           size={480}
         >
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-paper/45">
+            <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-paper/60">
               Start a conversation
             </p>
             <h2 className="display-lg mt-3 max-w-[15ch]">{title}</h2>
@@ -59,7 +59,7 @@ export function Closing({
               quality={85}
               className="object-cover object-[72%_55%] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]"
             />
-            <span className="absolute left-3.5 top-3.5 inline-flex items-center gap-1.5 rounded-full border border-ink/12 bg-paper/92 px-3 py-1 font-mono text-[10.5px] font-medium uppercase tracking-[0.08em] text-ink shadow-[0_6px_16px_-8px_rgba(18,17,16,0.35)] backdrop-blur-sm">
+            <span className="absolute left-3.5 top-3.5 inline-flex items-center gap-1.5 rounded-full border border-ink/12 bg-paper/92 px-3 py-1 font-mono text-[12px] font-medium uppercase tracking-[0.08em] text-ink shadow-[0_6px_16px_-8px_rgba(18,17,16,0.35)] backdrop-blur-sm">
               <CubeIcon className="h-4 w-4 text-ink" />
               Interactive 3D
             </span>

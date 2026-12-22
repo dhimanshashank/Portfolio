@@ -25,7 +25,7 @@ export const STRENGTHS: Strength[] = [
     tools: ["WebRTC", "Socket.IO", "Redis Pub/Sub", "Event-driven design"],
   },
   {
-    title: "Production AI plumbing",
+    title: "AI features that survive a model outage",
     line: "Centralized OpenRouter gateways with fallback models, token budgets, strict output validation, and browser-side MediaPipe inference.",
     tools: ["OpenRouter", "LLM APIs", "Prompt design", "MediaPipe"],
   },

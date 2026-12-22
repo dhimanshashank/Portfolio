@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# shashankdhiman.in
 
-## Getting Started
+My portfolio: case studies of systems I built that run in production, with interactive demos, plus a 3D world you can walk through.
 
-First, run the development server:
+**Live:** [shashankdhiman.in](https://shashankdhiman.in) · [3D world](https://shashankdhiman.in/world/index.html) · [proctoring demo](https://proctoring.shashankdhiman.in)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Start here
+
+| Case study | What it covers |
+| --- | --- |
+| [Online exam proctoring](https://shashankdhiman.in/work/proctoring-system) | Why the first design failed at 5 students, and the redesign that handles 200+ on one server |
+| [Three AI features, one gateway](https://shashankdhiman.in/work/ai-features) | Fallback models, retries, token limits and schema checks in one place |
+| [Chat for a learning platform](https://shashankdhiman.in/work/messaging-system) | Socket.IO rooms, Redis presence and keyset pagination |
+| [Tracklane](https://shashankdhiman.in/work/tracklane) | A work record for developers, being built in public ([repo](https://github.com/dhimanshashank/TrackLane)) |
+
+## Built with
+
+- **Site:** Next.js 16, React 19, TypeScript, Tailwind CSS 4, Framer Motion
+- **3D world:** three.js, served as a static page
+- **Contact form:** a Next.js route handler that sends through Resend
+
+## Where things are
+
+```
+src/app          pages and route handlers
+src/components   interface, diagrams and interactive demos
+src/lib          content: projects, numbers, career, contact details
+public/world     the 3D world
+apps/proctoring  the in-browser proctoring demo (its own Next.js app)
+scripts          3D model compression
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Run it
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Then open [localhost:3001](http://localhost:3001). The contact form needs `RESEND_API_KEY` in `.env.local`; everything else runs without it.
 
-## Learn More
+## Contact
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Shashank Dhiman, Gurugram, Haryana, India · [contact@shashankdhiman.in](mailto:contact@shashankdhiman.in) · [LinkedIn](https://www.linkedin.com/in/shashankdhiman-in/)

@@ -41,7 +41,7 @@ export function AwardCard() {
                 style={{ objectPosition: a.focus }}
               />
             </span>
-            <span className="mt-1.5 flex items-center justify-between px-0.5 font-mono text-[10.5px] text-ink-4">
+            <span className="mt-1.5 flex items-center justify-between px-0.5 font-mono text-[12px] text-ink-4">
               {i === 0 ? "Aug 2026 · the stage" : "The certificate"}
               <span aria-hidden className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
             </span>

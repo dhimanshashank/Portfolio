@@ -31,6 +31,8 @@ export type Project = {
   id: string;
   slug: string;
   title: string;
+  /** Longer heading for the case study page. Cards and menus keep `title`. */
+  caseTitle?: string;
   /** What it does for people, in plain words. Shown first everywhere. */
   oneLiner: string;
   /** Short paragraph, still plain. */
@@ -180,6 +182,7 @@ export const projects: Project[] = [
     caseArt: artUrl("/art/case-ai.webp"),
     slug: "ai-features",
     title: "AI features",
+    caseTitle: "Three AI features, one gateway",
     oneLiner:
       "Three AI features students and staff use every day: exam summaries, a notes assistant that remembers context, and creating work by chatting.",
     summary:

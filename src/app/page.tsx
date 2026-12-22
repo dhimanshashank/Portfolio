@@ -88,8 +88,8 @@ export default function Home() {
               <Words text="of people show up." from={8} />
             </h1>
             <p className="hero-after mt-5 max-w-[50ch] text-[18px] leading-relaxed text-ink-2 md:text-[20px]">
-              Two years in production at Masters&apos; Union: live exams, chat and three AI features that
-              students and staff use every day. Promoted to Executive Software Developer in 21 months.
+              At Masters&apos; Union I took the exam system from 5 students to 200+ on one server, made chat
+              replies 70% faster and shipped three AI features. Promoted in 21 months.
             </p>
 
             <div className="hero-after mt-8 flex flex-col gap-3 sm:flex-row sm:items-center" style={{ ["--i" as string]: 1 }}>
@@ -157,8 +157,8 @@ export default function Home() {
         </Reveal>
         <SectionHead
           kicker="Selected work"
-          title={<span id="work-h">Built for real people, then measured.</span>}
-          lede="Three systems running at Masters' Union, and the product I'm building in public."
+          title={<span id="work-h">Three systems in daily use, and one I&apos;m building.</span>}
+          lede="Open any card for the full story."
           ledeOnPhone={false}
           link={{ href: "/work", label: "All work" }}
         />
@@ -191,7 +191,7 @@ export default function Home() {
 
       {/* ─── Strengths (laptop; folded into Work on phones) ───────────── */}
       <section className="container-site mt-32 hidden md:block">
-        <SectionHead kicker="What I'm good at" title="Where I'm most useful on a team." />
+        <SectionHead kicker="What I'm good at" title="What I can take off your team's plate." />
         <StrengthBento />
       </section>
 

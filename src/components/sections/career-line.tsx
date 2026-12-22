@@ -145,7 +145,7 @@ export function CareerLine({ compact = false }: { compact?: boolean }) {
                 <p className="flex items-center gap-2 font-mono text-[12.5px] text-ink-4">
                   {c.date}
                   {now && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-signal-cta/10 px-2 py-[1px] text-[11px] text-accent">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-signal-cta/10 px-2 py-[1px] text-[12px] text-accent">
                       <span className="career-now-dot h-1.5 w-1.5 rounded-full bg-signal-cta" />
                       now
                     </span>
@@ -154,7 +154,7 @@ export function CareerLine({ compact = false }: { compact?: boolean }) {
                 <p className="mt-1 text-[17px] font-medium leading-snug">
                   {c.title}
                   {c.kind === "promotion" && (
-                    <span className="ml-2 rounded-full border border-signal-cta/40 px-2 py-[2px] align-middle font-mono text-[11px] text-accent">
+                    <span className="ml-2 rounded-full border border-signal-cta/40 px-2 py-[2px] align-middle font-mono text-[12px] text-accent">
                       promoted
                     </span>
                   )}

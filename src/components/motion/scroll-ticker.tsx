@@ -140,7 +140,7 @@ const ROW_B: StackChip[] = [
     id: "docker",
     tech: "Docker",
     label: "Docker",
-    metric: "Shipped in public",
+    metric: "Building in public",
     detail: "Reproducible local & production containers for backend services, queues, and self-hosted deployments.",
     href: "/work/tracklane",
     cta: "Tracklane build plan",
@@ -223,7 +223,7 @@ function LogoTrack({
               {mark ? (
                 <TechMark tech={mark} className="h-6 w-6 text-ink-2" />
               ) : (
-                <span className="font-mono text-[11px] font-medium text-ink-3">{item.label.slice(0, 2)}</span>
+                <span className="font-mono text-[12px] font-medium text-ink-3">{item.label.slice(0, 2)}</span>
               )}
             </span>
 
@@ -242,7 +242,7 @@ function LogoTrack({
               </span>
               <span
                 className={cn(
-                  "mt-0.5 font-mono text-[11.5px] leading-tight md:text-[12px]",
+                  "mt-0.5 font-mono text-[12px] leading-tight md:text-[12px]",
                   item.accent ? "font-medium text-accent" : "text-ink-3",
                 )}
               >
@@ -290,7 +290,7 @@ export function ScrollTicker({ className }: { className?: string }) {
         className,
       )}
     >
-      <div className="container-site mb-4 flex items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-4">
+      <div className="container-site mb-4 flex items-center justify-between gap-4 font-mono text-[12px] uppercase tracking-[0.12em] text-ink-4">
         <span>Stack in production</span>
         <span className="hidden sm:inline">Click any tool for context</span>
       </div>
@@ -327,7 +327,7 @@ export function ScrollTicker({ className }: { className?: string }) {
                 <div className="min-w-0">
                   <p className="flex flex-wrap items-center gap-2 text-[14px] font-semibold text-ink">
                     <span>{selected.label}</span>
-                    <span className="rounded-full bg-paper-soft px-2.5 py-0.5 font-mono text-[11px] font-medium text-accent">
+                    <span className="rounded-full bg-paper-soft px-2.5 py-0.5 font-mono text-[12px] font-medium text-accent">
                       {selected.metric}
                     </span>
                   </p>

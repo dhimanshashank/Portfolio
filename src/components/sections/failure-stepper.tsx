@@ -72,7 +72,7 @@ export function FailureStepper({ showLink = true }: { showLink?: boolean }) {
               n === i ? "text-ink" : "text-ink-4 hover:text-ink-2",
             )}
           >
-            <span className="font-mono text-[11px]">{String(n + 1).padStart(2, "0")}</span>
+            <span className="font-mono text-[12px]">{String(n + 1).padStart(2, "0")}</span>
             <span className="text-[13.5px] font-medium md:text-[15px]">{st.tab}</span>
           </button>
         ))}
@@ -126,7 +126,7 @@ export function FailureStepper({ showLink = true }: { showLink?: boolean }) {
               </Link>
             )}
           </div>
-          <p className="mt-4 font-mono text-[11.5px] text-ink-4 md:hidden">Swipe the panel to step through</p>
+          <p className="mt-4 font-mono text-[12px] text-ink-4 md:hidden">Swipe the panel to step through</p>
         </div>
 
         <div className="order-first rounded-2xl border border-line bg-paper p-2 md:order-none md:p-4">

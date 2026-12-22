@@ -79,11 +79,11 @@ export function SiteFooter() {
             </p>
 
             {/* Compact locale + live IST clock pill */}
-            <div className="mt-4 inline-flex flex-wrap items-center gap-2 rounded-xl border border-paper/10 bg-paper/[0.05] px-3 py-1.5 font-mono text-[11.5px] text-paper/75 sm:mt-5 sm:px-3.5 sm:py-2 sm:text-[12px]">
+            <div className="mt-4 inline-flex flex-wrap items-center gap-2 rounded-xl border border-paper/10 bg-paper/[0.05] px-3 py-1.5 font-mono text-[12px] text-paper/75 sm:mt-5 sm:px-3.5 sm:py-2">
               <span>{person.location}</span>
               <span aria-hidden className="text-paper/25">·</span>
               <LocalTime />
-              <span className="text-paper/45">IST</span>
+              <span className="text-paper/60">IST</span>
             </div>
 
             {/* Social icons + direct PDF download */}
@@ -119,7 +119,7 @@ export function SiteFooter() {
           {/* Right link columns (weighted 2-up on phones so "Exam Proctoring 200+" stays 1 line, 3-up on sm+) */}
           <div className="grid grid-cols-[0.78fr_1.22fr] gap-x-5 gap-y-8 sm:grid-cols-3 md:col-span-7 md:gap-8">
             <nav aria-label="Footer pages">
-              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-paper/45">
+              <p className="font-mono text-[12px] font-medium uppercase tracking-[0.14em] text-paper/60">
                 Explore
               </p>
               <ul className="mt-3.5 space-y-2 text-[14.5px] sm:mt-4 sm:space-y-2.5">
@@ -136,14 +136,14 @@ export function SiteFooter() {
                     data-cursor="Walk in"
                     className="inline-flex min-h-8 items-center gap-1 text-paper/75 transition-colors hover:text-paper hover:underline hover:underline-offset-4"
                   >
-                    3D World <span aria-hidden className="text-[11px] text-paper/40">↗</span>
+                    3D World <span aria-hidden className="text-[12px] text-paper/60">↗</span>
                   </a>
                 </li>
               </ul>
             </nav>
 
             <nav aria-label="Featured systems">
-              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-paper/45">
+              <p className="font-mono text-[12px] font-medium uppercase tracking-[0.14em] text-paper/60">
                 Systems
               </p>
               <ul className="mt-3.5 space-y-2 text-[14px] sm:mt-4 sm:space-y-2.5 sm:text-[14.5px]">
@@ -154,7 +154,7 @@ export function SiteFooter() {
                       className="group inline-flex min-h-8 items-center gap-2 whitespace-nowrap text-paper/75 transition-colors hover:text-paper"
                     >
                       <span className="group-hover:underline group-hover:underline-offset-4">{sys.label}</span>
-                      <span className="shrink-0 rounded bg-paper/[0.08] px-1.5 py-0.5 font-mono text-[10px] text-paper/50 group-hover:text-paper/80">
+                      <span className="shrink-0 rounded bg-paper/[0.08] px-1.5 py-0.5 font-mono text-[12px] text-paper/65 group-hover:text-paper/80">
                         {sys.tag}
                       </span>
                     </Link>
@@ -164,7 +164,7 @@ export function SiteFooter() {
             </nav>
 
             <div className="col-span-2 border-t border-paper/10 pt-6 sm:col-span-1 sm:border-t-0 sm:pt-0">
-              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-paper/45">
+              <p className="font-mono text-[12px] font-medium uppercase tracking-[0.14em] text-paper/60">
                 Resources
               </p>
               <ul className="mt-3.5 grid grid-cols-2 gap-x-4 gap-y-2 text-[14.5px] sm:mt-4 sm:block sm:space-y-2.5">
@@ -176,7 +176,7 @@ export function SiteFooter() {
                       rel="noopener noreferrer"
                       className="inline-flex min-h-8 items-center gap-1 text-paper/75 transition-colors hover:text-paper hover:underline hover:underline-offset-4"
                     >
-                      {s.label} <span aria-hidden className="text-[11px] text-paper/40">↗</span>
+                      {s.label} <span aria-hidden className="text-[12px] text-paper/60">↗</span>
                     </a>
                   </li>
                 ))}
@@ -197,7 +197,7 @@ export function SiteFooter() {
 
         {/* Clean divider utility bar */}
         <div className="flex flex-col items-start justify-between gap-3 border-t border-paper/10 py-5 sm:flex-row sm:items-center">
-          <div className="flex flex-col items-start gap-2.5 text-[12.5px] text-paper/50 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4 sm:text-[13px]">
+          <div className="flex flex-col items-start gap-2.5 text-[12.5px] text-paper/65 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4 sm:text-[13px]">
             <BackToTop dark />
             <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
               <span>© {BUILT.getFullYear()} {person.name}</span>
@@ -217,14 +217,14 @@ export function SiteFooter() {
         {/* Top architectural drafting rule with registration crosshairs & coordinates */}
         <div
           aria-hidden
-          className="mb-3 flex items-center gap-3 font-mono text-[10px] tracking-[0.14em] text-paper/40 sm:mb-4 sm:text-[10.5px]"
+          className="mb-3 flex items-center gap-3 font-mono text-[12px] tracking-[0.14em] text-paper/60 sm:mb-4"
         >
           <span className="inline-flex shrink-0 items-center gap-2">
-            <svg viewBox="0 0 12 12" className="h-3 w-3 text-paper/45" fill="none">
+            <svg viewBox="0 0 12 12" className="h-3 w-3 text-paper/60" fill="none">
               <path d="M6 1v10M1 6h10" stroke="currentColor" strokeWidth="1" />
               <circle cx="6" cy="6" r="2.2" stroke="currentColor" strokeWidth="0.9" />
             </svg>
-            <span>31.326° N · 75.576° E</span>
+            <span>28.459° N · 77.027° E</span>
           </span>
 
           <svg viewBox="0 0 600 12" preserveAspectRatio="none" className="h-3 min-w-0 flex-1 text-paper/20" fill="none">
@@ -235,7 +235,7 @@ export function SiteFooter() {
 
           <span className="hidden shrink-0 items-center gap-2 sm:inline-flex">
             <span>SHEET 01 / {BUILT.getFullYear()}</span>
-            <svg viewBox="0 0 12 12" className="h-3 w-3 text-paper/45" fill="none">
+            <svg viewBox="0 0 12 12" className="h-3 w-3 text-paper/60" fill="none">
               <path d="M6 1v10M1 6h10" stroke="currentColor" strokeWidth="1" />
               <circle cx="6" cy="6" r="2.2" stroke="currentColor" strokeWidth="0.9" />
             </svg>

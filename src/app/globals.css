@@ -649,31 +649,6 @@ body::-webkit-scrollbar {
   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Reading progress on case studies: a thin orange line under the header,
-   driven by the page scroll itself (no JS). Browsers without scroll
-   timelines simply don't show it. */
-.scroll-progress {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 2px;
-  background: var(--signal-cta);
-  transform-origin: left;
-  transform: scaleX(0);
-  display: none;
-}
-@supports (animation-timeline: scroll()) {
-  .scroll-progress {
-    display: block;
-    animation: grow-x linear both;
-    animation-timeline: scroll(root);
-  }
-}
-@keyframes grow-x {
-  to { transform: scaleX(1); }
-}
-
 /* Case-study header art settles in once on load. */
 @media (prefers-reduced-motion: no-preference) {
   .case-art img {
@@ -848,12 +823,6 @@ body::-webkit-scrollbar {
 }
 @keyframes hero-after {
   from { transform: translateY(18px); opacity: 0; }
-}
-
-/* Count-up numbers: hidden until the counter takes over (no end-number flash). */
-.count-up { font-variant-numeric: tabular-nums; }
-@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  .count-up:not([data-ready]) { opacity: 0; }
 }
 
 /* Rolling letters on call-to-action labels. */

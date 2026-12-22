@@ -12,7 +12,7 @@ export default function NotFound() {
     <section className="container-site grid min-h-[70vh] items-center gap-10 py-16 md:grid-cols-[1fr_1.1fr]">
       <div className="flex flex-col items-start">
       <div className="receipt-slip w-full max-w-[360px] -rotate-1">
-        <div className="text-[11px] tracking-[0.12em] text-ink-4">RECEIPT</div>
+        <div className="text-[12px] tracking-[0.12em] text-ink-4">RECEIPT</div>
         <div className="mt-1 font-sans text-[30px] font-semibold leading-none text-ink">404</div>
         <div className="mt-1 font-sans text-[14px] text-ink-2">page not found</div>
         <dl className="mt-3 border-t border-dashed border-ink/25 pt-2.5">

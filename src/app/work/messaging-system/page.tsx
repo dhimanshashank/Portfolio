@@ -67,7 +67,7 @@ export default function MessagingCase() {
         <ForEngineers>
           <p>
             Presence is a Redis sorted set: each heartbeat is a <code>ZADD</code> with the timestamp as the score, so
-            &ldquo;who&apos;s online&rdquo; is one range query and stale entries age out by score with no cleanup job.
+            &ldquo;who&apos;s online&rdquo; is one range query that skips stale entries by score, with no expiry key per user.
             Presence reads never touch PostgreSQL.
           </p>
           <CodeBlock
@@ -83,7 +83,7 @@ export async function getOnlineUserIds() {
   const cutoff = Date.now() - ACTIVE_WINDOW_MS;
   return redis.zrangebyscore(PRESENCE_KEY, cutoff, "+inf");
 }`}
-            note="Stale members are swept periodically with ZREMRANGEBYSCORE instead of managing per-user TTL keys."
+            note="Stale members are swept periodically with ZREMRANGEBYSCORE so the set stays small."
           />
         </ForEngineers>
       </DocSection>

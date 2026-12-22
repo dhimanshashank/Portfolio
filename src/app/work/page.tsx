@@ -27,10 +27,10 @@ export default function WorkPage() {
           as="h1"
           kicker="Work"
           title="Systems people use every day."
-          lede="Production systems from Masters' Union and side builds I ship in public. Click any underlined figure for before/after proof."
+          lede="Production systems from Masters' Union and a side project I'm building in public. Click any underlined figure to see what's behind it."
         />
         <div className="mt-8 flex flex-wrap items-center gap-2 border-y border-line py-4">
-          <span className="mr-1 font-mono text-[11.5px] uppercase tracking-[0.08em] text-ink-4">
+          <span className="mr-1 font-mono text-[12px] uppercase tracking-[0.08em] text-ink-4">
             View by team
           </span>
           <span className="inline-flex min-h-9 items-center rounded-full bg-ink px-3.5 text-[13.5px] font-medium text-paper">

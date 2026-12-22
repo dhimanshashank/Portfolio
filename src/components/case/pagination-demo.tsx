@@ -37,7 +37,7 @@ export function PaginationDemo() {
         onChange={(e) => setPage(Number(e.target.value))}
         className="mt-3 h-2 w-full cursor-pointer appearance-none rounded-full bg-line accent-signal-cta"
       />
-      <div className="mt-1.5 flex justify-between font-mono text-[11px] text-ink-4">
+      <div className="mt-1.5 flex justify-between font-mono text-[12px] text-ink-4">
         <button type="button" onClick={() => setPage(1)} className="hover:text-ink">Page 1</button>
         <button type="button" onClick={() => setPage(50)} className="hover:text-ink">Page 50</button>
         <button type="button" onClick={() => setPage(250)} className="hover:text-ink">Page 250</button>
