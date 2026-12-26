@@ -63,10 +63,23 @@ export function WorkCard({ project, className }: { project: Project; index?: num
         )}
 
         <TechStack items={p.stack.slice(0, 6)} className="relative z-10 mt-auto hidden pt-6 md:block" />
-        <span className="mt-4 inline-flex items-center gap-2 text-[15px] font-medium text-ink">
-          {p.status === "In development" ? "See the build plan" : "Read the case study"}
-          <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
-        </span>
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-x-5 gap-y-1">
+          <span className="inline-flex items-center gap-2 text-[15px] font-medium text-ink">
+            {p.status === "In development" ? "See the build plan" : "Read the case study"}
+            <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
+          </span>
+          {p.status === "Live, early version" && p.live && (
+            <a
+              href={p.live}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor="Open the app"
+              className="relative z-10 inline-flex min-h-11 items-center text-[15px] font-medium text-accent underline underline-offset-4"
+            >
+              {p.liveLabel ?? "Live demo"} ↗
+            </a>
+          )}
+        </div>
       </div>
     </InView>
   );

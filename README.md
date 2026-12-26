@@ -11,7 +11,7 @@ My portfolio: case studies of systems I built that run in production, with inter
 | [Online exam proctoring](https://shashankdhiman.in/work/proctoring-system) | Why the first design failed at 5 students, and the redesign that handles 200+ on one server |
 | [Three AI features, one gateway](https://shashankdhiman.in/work/ai-features) | Fallback models, retries, token limits and schema checks in one place |
 | [Chat for a learning platform](https://shashankdhiman.in/work/messaging-system) | Socket.IO rooms, Redis presence and keyset pagination |
-| [Tracklane](https://shashankdhiman.in/work/tracklane) | A work record for developers, being built in public ([repo](https://github.com/dhimanshashank/TrackLane)) |
+| [TrackLane](https://shashankdhiman.in/work/tracklane) | A work record for developers, [live as an early version](https://tracklane.shashankdhiman.in) ([repo](https://github.com/dhimanshashank/TrackLane)) |
 
 ## Built with
 

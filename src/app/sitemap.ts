@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { BASE_URL } from "@/lib/seo";
-import { projects } from "@/lib/work-data";
+import { projects, isBeingBuilt } from "@/lib/work-data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -10,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...projects.map((p) => ({
       url: `${BASE_URL}/work/${p.slug}`,
       lastModified: now,
-      changeFrequency: (p.status === "In development" ? "weekly" : "yearly") as "weekly" | "yearly",
+      changeFrequency: (isBeingBuilt(p.status) ? "weekly" : "yearly") as "weekly" | "yearly",
       priority: 0.8,
     })),
     { url: `${BASE_URL}/about`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },

@@ -9,7 +9,7 @@ The site serves three audiences with plain-English stories first and collapsible
 
 1. **Hiring managers / recruiters** — clear above-the-fold positioning, clickable `ProofNumber` receipts on every metric, in-site `/resume` viewer, and `/for/[area]` team lenses.
 2. **Senior engineers / tech leads** — interactive systems toys (`FailureStepper`, `RunAnExam`, `RoomsDemo`, `PaginationDemo`, `ModelCallDemo`), incident write-ups, `⌘K` REPL terminal, `/llms.txt`, and `/resume.json`.
-3. **Founders / freelance & advisory contacts** — direct contact form via Resend (`/api/contact`) plus live demos (`proctoring.shashankdhiman.in`, `eventify.shashankdhiman.in`) and the walkable 3D archipelago (`/world`).
+3. **Founders / freelance & advisory contacts** — direct contact form via Resend (`/api/contact`) plus live apps (`proctoring.shashankdhiman.in`, `eventify.shashankdhiman.in`, `tracklane.shashankdhiman.in`) and the walkable 3D archipelago (`/world`).
 
 ## 2. Tech Stack
 
@@ -29,12 +29,12 @@ The site serves three audiences with plain-English stories first and collapsible
 
 | Route | Purpose |
 |---|---|
-| `/` | Hero + clickable proof receipts, Selected Work, Strengths Bento, Failure Stepper, Career Line + Execution Expert Award Lightbox, Tracklane bar, Closing + 3D invite |
+| `/` | Hero + clickable proof receipts, Selected Work, Strengths Bento, Failure Stepper, Career Line + Execution Expert Award Lightbox, TrackLane bar, Closing + 3D invite |
 | `/work` | Work index with team lens strip (`/for/[area]`), main case studies, and smaller work |
 | `/work/proctoring-system` | Case study with `FailureStepper`, `RunAnExam` simulator, code blocks, `BeforeAfter`, and zoomable WebP architecture diagram |
 | `/work/ai-features` | 3 production AI features, interactive `ModelCallDemo`, and OpenRouter gateway snippet |
 | `/work/messaging-system` | Unified chat engine, `RoomsDemo`, `PaginationDemo` (`OFFSET` vs keyset cursor), Redis/SQL snippets, and zoomable WebP architecture diagram |
-| `/work/tracklane` | Public build plan & roadmap bar |
+| `/work/tracklane` | TrackLane case study: what works today, how the database protects the record, screenshots, and the build plan & roadmap bar |
 | `/for/[area]` | Tailored lenses (`payments`, `devtools`, `scale`, `ai`), `noindex` for sharing/filtering |
 | `/writing` | Long reads (external) + structured production incident notes |
 | `/about` | Story, Career Line, Award Card, Working Principles, `ToolGrid` |

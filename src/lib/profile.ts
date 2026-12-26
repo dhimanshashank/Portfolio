@@ -5,7 +5,7 @@
  */
 
 import { person } from "./person";
-import { projects, moreWork, tracklaneRoadmap } from "./work-data";
+import { projects, moreWork, tracklaneRoadmap, versionStatus, isLive, isBeingBuilt } from "./work-data";
 import { career, currentRole, educationLine, recognition } from "./experience-data";
 import { SKILL_GROUPS, STRENGTHS } from "./skills";
 import { articles, incidents } from "./writing";
@@ -82,7 +82,7 @@ export function jsonResume() {
         keywords: p.stack,
         url: `${SITE}/work/${p.slug}`,
         entity: p.org,
-        type: p.status === "In production" ? "application" : "in development",
+        type: !isLive(p.status) ? "in development" : isBeingBuilt(p.status) ? "application, early version" : "application",
       })),
       ...moreWork.map((w) => ({
         name: w.title,
@@ -137,14 +137,14 @@ export function fullMarkdown(): string {
       "",
       ...p.proof.map((r) => `- **${r.value} ${r.label}.** ${r.how}`),
       "",
-      `Stack: ${p.stack.join(", ")}. Case study: ${SITE}/work/${p.slug}${p.live ? `. Live: ${p.live}` : ""}`,
+      `Stack: ${p.stack.join(", ")}. Case study: ${SITE}/work/${p.slug}${p.live ? `. Live: ${p.live}` : ""}${p.repo ? `. Code: ${p.repo}` : ""}`,
     );
   }
   md.push("", "### Smaller pieces", "", ...moreWork.map((w) => `- **${w.title}** (${w.org}, ${w.year}): ${w.line} Stack: ${w.stack.join(", ")}.`), "");
   md.push(
-    "## Tracklane roadmap (side project, built in public)",
+    "## TrackLane roadmap (independent product, live as an early version, built in public)",
     "",
-    ...tracklaneRoadmap.map((v) => `- ${v.v} ${v.name} (${v.status}): ${v.teaches}`),
+    ...tracklaneRoadmap.map((v) => `- ${v.v} ${v.name} (${versionStatus(v)}): ${v.teaches}`),
     "",
   );
   md.push("## Career", "", ...career.map((c) => `- ${c.date}: ${c.title}, ${c.org}. ${c.line}`), "");

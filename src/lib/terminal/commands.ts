@@ -7,7 +7,7 @@
  */
 
 import { person } from "@/lib/person";
-import { projects as siteProjects, tracklaneRoadmap } from "@/lib/work-data";
+import { projects as siteProjects, tracklaneRoadmap, projectById, type ProjectStatus } from "@/lib/work-data";
 import { career, currentRole } from "@/lib/experience-data";
 import { SKILL_GROUPS } from "@/lib/skills";
 import { articles, incidents } from "@/lib/writing";
@@ -110,8 +110,18 @@ const CAT_FILES = ["about", "resume", "work", "contact"];
 
 /* ─── Fake API for `curl` — every value comes from the site's own data ─── */
 
-const live = siteProjects.filter((p) => p.status === "In production");
-const building = siteProjects.filter((p) => p.status === "In development");
+const countOf = (s: ProjectStatus) => siteProjects.filter((p) => p.status === s).length;
+const STATUS_WORD: Record<ProjectStatus, string> = {
+  "In production": "live",
+  "Live, early version": "live, early version",
+  "In development": "building",
+};
+const STATUS_LABEL: Record<ProjectStatus, string> = {
+  "In production": "● live      ",
+  "Live, early version": "● live early",
+  "In development": "◐ building  ",
+};
+const tracklane = projectById("tracklane")!;
 const nowBuilding = tracklaneRoadmap.find((v) => v.status === "building");
 
 const API: Record<string, () => unknown> = {
@@ -133,15 +143,18 @@ const API: Record<string, () => unknown> = {
     siteProjects.map((p) => ({
       id: p.id,
       title: p.title,
-      status: p.status === "In production" ? "live" : "building",
+      status: STATUS_WORD[p.status],
       result: p.proof[0] ? `${p.proof[0].value} ${p.proof[0].label}` : undefined,
       read: `/work/${p.slug}`,
     })),
   "/api/status": () => ({
-    project: "Tracklane",
+    project: tracklane.title,
+    status: STATUS_WORD[tracklane.status],
+    app: tracklane.live,
+    release: tracklane.nextRelease,
     building: nowBuilding ? `${nowBuilding.v} · ${nowBuilding.name}` : null,
     shipped: tracklaneRoadmap.filter((v) => v.status === "shipped").map((v) => v.v),
-    next: tracklaneRoadmap.filter((v) => v.status === "next").map((v) => `${v.v} · ${v.name}`),
+    planned: tracklaneRoadmap.filter((v) => v.status === "next").map((v) => `${v.v} · ${v.name}`),
   }),
 };
 const ENDPOINTS = Object.keys(API);
@@ -480,12 +493,20 @@ export const commands: Command[] = [
     group: "explore",
     run: ({ print }) =>
       print([
-        t(`${live.length} systems in use · ${building.length} being built`),
+        t(
+          [
+            `${countOf("In production")} systems in use`,
+            countOf("Live, early version") && `${countOf("Live, early version")} live as an early version`,
+            countOf("In development") && `${countOf("In development")} being built`,
+          ]
+            .filter(Boolean)
+            .join(" · ")
+        ),
         t(`at ${currentRole.org} since ${currentRole.since}`, "muted"),
         {
           kind: "list",
           items: siteProjects.map((p) => ({
-            label: p.status === "In production" ? "● live    " : "◐ building",
+            label: STATUS_LABEL[p.status],
             value: p.title,
           })),
         },
@@ -556,19 +577,20 @@ export const commands: Command[] = [
   {
     name: "status",
     aliases: ["tracklane", "building"],
-    summary: "what I'm building on the side",
+    summary: "what's live in TrackLane, and what's planned",
     group: "explore",
     run: ({ print }) =>
       print([
-        t("Tracklane, built in public, one version at a time", "signal"),
+        t("TrackLane, live as an early version, built in public", "signal"),
         {
           kind: "list",
           items: tracklaneRoadmap.map((v) => ({
             label: `${v.status === "shipped" ? "✓" : v.status === "building" ? "◐" : "○"} ${v.v.padEnd(5, " ")}`,
-            value: v.status === "building" ? `${v.name}  ← now` : v.name,
+            value: v.status === "building" ? `${v.name}  ← now` : v.status === "next" ? `${v.name} (planned)` : v.name,
           })),
         },
         { kind: "spacer" },
+        { kind: "link", label: "open the app", href: tracklane.live!, external: true },
         { kind: "link", label: "open /work/tracklane", href: "/work/tracklane" },
       ]),
   },

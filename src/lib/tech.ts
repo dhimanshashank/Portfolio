@@ -73,6 +73,7 @@ const NAMES: Record<string, Key> = {
   "tailwind css": "tailwind",
   "tanstack query": "tanstack",
   mcp: "mcp",
+  fastify: "g:api",
   "rest api design": "g:api",
   microservices: "g:services",
   "serverless (aws lambda)": "g:lambda",

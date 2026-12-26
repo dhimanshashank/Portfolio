@@ -16,7 +16,7 @@ export const dynamic = "force-static";
 function buildLlmsTxt(): string {
   const work = projects.map((p) => {
     const proof = p.proof.map((r) => `${r.value} ${r.label}`).join(", ");
-    return `- [${p.title}](${BASE_URL}/work/${p.slug}) (${p.org}, ${p.status.toLowerCase()}): ${p.oneLiner}${proof ? ` Proof: ${proof}.` : ""} Stack: ${p.stack.join(", ")}.`;
+    return `- [${p.title}](${BASE_URL}/work/${p.slug}) (${p.org}, ${p.status.toLowerCase()}): ${p.oneLiner}${proof ? ` Proof: ${proof}.` : ""} Stack: ${p.stack.join(", ")}.${p.live ? ` Live: ${p.live}` : ""}`;
   });
   const smaller = moreWork.map((w) => `- ${w.title} (${w.org}, ${w.year}): ${w.line}`);
   const careerLines = career.map((c) => `- ${c.date}: ${c.title}, ${c.org}. ${c.line}`);

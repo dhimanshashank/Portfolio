@@ -25,7 +25,12 @@ export type Receipt = {
   pending?: string;
 };
 
-export type ProjectStatus = "In production" | "In development";
+export type ProjectStatus = "In production" | "Live, early version" | "In development";
+
+/** Open to use today, whether finished or early. */
+export const isLive = (s: ProjectStatus) => s !== "In development";
+/** Still changing from week to week. An early version is both live and being built. */
+export const isBeingBuilt = (s: ProjectStatus) => s !== "In production";
 
 export type Project = {
   id: string;
@@ -44,7 +49,14 @@ export type Project = {
   /** Tech names, shown small, after the plain words. */
   stack: string[];
   live?: string;
+  /** Link text for `live` and `repo`, when "Live demo" / "Demo code" don't fit. */
+  liveLabel?: string;
   repo?: string;
+  repoLabel?: string;
+  /** What I did on it. Defaults to "Design to production". */
+  myPart?: string;
+  /** The next planned release, for products still being built. */
+  nextRelease?: string;
   diagram?: { src: string; alt: string; width: number; height: number };
   /**
    * Optional card illustration (2:1, e.g. /art/work-proctoring.webp in
@@ -147,6 +159,16 @@ export const R = {
     how: "ClickHouse tables partitioned by month and sorted by the columns dashboards filter on.",
     pending: "Short write-up planned.",
   },
+  tracklaneTests: {
+    value: "766",
+    label: "automated tests",
+    rows: [
+      ["API tests", "375"],
+      ["web tests", "391"],
+    ],
+    how: "The API route tests run against a real PostgreSQL, not a mock.",
+    source: { label: "Source code", href: "https://github.com/dhimanshashank/TrackLane" },
+  },
 } satisfies Record<string, Receipt>;
 
 /* ─── Main projects ───────────────────────────────────────────────────── */
@@ -220,16 +242,22 @@ export const projects: Project[] = [
     art: artUrl("/art/work-tracklane.webp"),
     caseArt: artUrl("/art/case-tracklane.webp"),
     slug: "tracklane",
-    title: "Tracklane",
+    title: "TrackLane",
     oneLiner:
-      "A work record for developers: what you did on each task, why, on which branch, and what is left. Built so coding agents can read and write it too.",
+      "A work record for developers. When finished work comes back, you start a new round with its own stages, branch and log, and the earlier rounds stay readable.",
     summary:
-      "Side project I'm building in public. Tasks sync from ClickUp while Tracklane tracks branch work, decisions, and handoff state.",
-    org: "Personal project",
+      "My own product, live as an early version and open to everyone. The v0.1 release is planned for 10 January 2027. ClickUp and GitLab sync, live updates, and agents reading and writing over MCP are planned for later versions.",
+    org: "Independent product",
     period: "2026 – now",
-    status: "In development",
-    proof: [],
-    stack: ["TypeScript", "Node.js", "PostgreSQL", "React", "TanStack Query", "Docker", "MCP"],
+    status: "Live, early version",
+    myPart: "Everything",
+    nextRelease: "v0.1, planned for 10 January 2027",
+    proof: [R.tracklaneTests],
+    stack: ["TypeScript", "Node.js", "Fastify", "PostgreSQL", "Redis", "React", "TanStack Query", "Docker"],
+    live: "https://tracklane.shashankdhiman.in",
+    liveLabel: "Open TrackLane",
+    repo: "https://github.com/dhimanshashank/TrackLane",
+    repoLabel: "Source code",
   },
 ];
 
@@ -287,10 +315,13 @@ export type Version = {
   status: "shipped" | "building" | "next";
 };
 
+/** The same status in words a reader understands: "next" reads as "planned". */
+export const versionStatus = (v: Version) => (v.status === "next" ? "planned" : v.status);
+
 export const tracklaneRoadmap: Version[] = [
-  { v: "v0.1", name: "Records and sign-in", teaches: "Auth with rotating refresh tokens, workspaces and roles, cursor pagination", status: "building" },
+  { v: "v0.1", name: "Records and sign-in", teaches: "Server-side sessions in an httpOnly cookie, Argon2id passwords, workspaces, cursor pagination", status: "building" },
   { v: "v0.2", name: "History and search", teaches: "Append-only event log, row-level security, full-text search, query plans before and after", status: "next" },
-  { v: "v0.3", name: "Background work and ClickUp sync", teaches: "Postgres job queue with an outbox, retries, webhooks", status: "next" },
+  { v: "v0.3", name: "Background work, ClickUp and GitLab sync", teaches: "Postgres job queue with an outbox, retries, webhooks", status: "next" },
   { v: "v0.4", name: "Live updates", teaches: "WebSockets with resume and backpressure, catching up after being offline", status: "next" },
   { v: "v0.5", name: "Agents can read and write", teaches: "An MCP server with scoped tokens and guardrails, retrieval with an accuracy score", status: "next" },
   { v: "v1.0", name: "Summaries and hardening", teaches: "Structured output, evaluating generated text, cost and latency budgets", status: "next" },

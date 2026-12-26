@@ -14,7 +14,7 @@ import { workGraph } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Online exam proctoring for 200+ students, three AI features in daily use, a chat system 70% faster, and Tracklane, built in public.",
+    "Online exam proctoring for 200+ students, three AI features in daily use, a chat system 70% faster, and TrackLane, a work record for developers that's live as an early version.",
   alternates: { canonical: "/work" },
 };
 
@@ -27,7 +27,7 @@ export default function WorkPage() {
           as="h1"
           kicker="Work"
           title="Systems people use every day."
-          lede="Production systems from Masters' Union and a side project I'm building in public. Click any underlined figure to see what's behind it."
+          lede="Production systems from Masters' Union and a product of my own, live as an early version. Click any underlined figure to see what's behind it."
         />
         <div className="mt-8 flex flex-wrap items-center gap-2 border-y border-line py-4">
           <span className="mr-1 font-mono text-[12px] uppercase tracking-[0.08em] text-ink-4">

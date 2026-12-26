@@ -2,15 +2,21 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Project, Receipt } from "@/lib/work-data";
 import { ProofTile, ProofNumber } from "@/components/receipt/receipt";
-import { StatusTag } from "@/components/sections/bits";
+import { Button, StatusTag } from "@/components/sections/bits";
 import { TechStack } from "@/components/sections/tech-stack";
 import { InView } from "@/components/sections/in-view";
 import { cn } from "@/lib/utils";
 import { Fold } from "./fold";
 
-/** Top of a case study: what it is in plain words, the facts, the proof. */
-export function CaseHeader({ project, kicker }: { project: Project; kicker?: string }) {
+/**
+ * Top of a case study: what it is in plain words, the facts, the proof.
+ * `actions` moves the live and code links up under the first line as buttons,
+ * for a product people can use right now.
+ */
+export function CaseHeader({ project, kicker, actions = false }: { project: Project; kicker?: string; actions?: boolean }) {
   const p = project;
+  const liveLabel = p.liveLabel ?? "Live demo";
+  const repoLabel = p.repoLabel ?? "Demo code";
   return (
     <header className="container-site pt-8 md:pt-14">
       <Link href="/work" className="inline-flex min-h-11 items-center gap-2 text-[15px] text-ink-3 hover:text-ink">
@@ -22,6 +28,16 @@ export function CaseHeader({ project, kicker }: { project: Project; kicker?: str
       </div>
       <h1 className="display-xl mt-4 max-w-[16ch]">{p.caseTitle ?? p.title}</h1>
       <p className="mt-5 max-w-[56ch] text-[19px] leading-relaxed text-ink-2 md:text-[21px]">{p.oneLiner}</p>
+      {actions && (
+        <div className="mt-7 flex flex-wrap gap-3">
+          {p.live && <Button href={p.live}>{liveLabel} ↗</Button>}
+          {p.repo && (
+            <Button href={p.repo} variant="secondary">
+              {repoLabel} ↗
+            </Button>
+          )}
+        </div>
+      )}
 
       {p.caseArt && (
         <div className="case-art relative mt-8 aspect-[2.2/1] overflow-hidden rounded-[22px] border border-line bg-paper-soft md:mt-10">
@@ -48,21 +64,23 @@ export function CaseHeader({ project, kicker }: { project: Project; kicker?: str
         </div>
         <div>
           <dt className="text-[13px] text-ink-4">My part</dt>
-          <dd className="mt-0.5">{p.org === "Personal project" ? "Everything" : "Design to production"}</dd>
+          <dd className="mt-0.5">{p.myPart ?? "Design to production"}</dd>
         </div>
         <div>
-          <dt className="text-[13px] text-ink-4">{p.live ? "Try it" : "Status"}</dt>
+          <dt className="text-[13px] text-ink-4">{actions && p.nextRelease ? "Next release" : p.live ? "Try it" : "Status"}</dt>
           <dd className="mt-0.5 flex flex-wrap items-center gap-x-4 gap-y-1">
-            {p.live ? (
+            {actions && p.nextRelease ? (
+              p.nextRelease
+            ) : p.live ? (
               <a href={p.live} target="_blank" rel="noopener noreferrer" className="font-medium text-accent underline underline-offset-4">
-                Live demo ↗
+                {liveLabel} ↗
               </a>
             ) : (
               p.status
             )}
-            {p.repo && (
+            {p.repo && !actions && (
               <a href={p.repo} target="_blank" rel="noopener noreferrer" className="text-ink-2 underline decoration-line-strong underline-offset-4 hover:text-ink hover:decoration-ink">
-                Demo code ↗
+                {repoLabel} ↗
               </a>
             )}
           </dd>

@@ -38,13 +38,13 @@ export const lenses: Lens[] = [
     label: "Developer tools",
     title: "For teams building tools developers rely on.",
     intro:
-      "Developer tools are judged by APIs that behave, clear errors, and things that just work. I build Tracklane, a developer tool, in public, and the platform APIs I work on serve several internal teams.",
+      "Developer tools are judged by APIs that behave, clear errors, and things that just work. I build TrackLane, a work record for developers that's live as an early version, and the platform APIs I work on serve several internal teams.",
     proof: [R.aiFeatures, R.chatLatency, R.roundTrips],
     order: ["tracklane", "ai", "messaging", "proctoring"],
     bring: [
       { title: "APIs other teams build on", line: "REST APIs serving 3+ internal services at Masters' Union." },
-      { title: "Agent-ready by design", line: "Tracklane is built so coding agents can read and write its record through an MCP server (planned for v0.5)." },
-      { title: "Shipping in public", line: "Each version tested, deployed, measured and written up." },
+      { title: "Context that travels", line: "TrackLane's “Copy for Claude Code” copies a round as plain text for an AI tool. Agent access over MCP is planned for v0.5." },
+      { title: "Shipping in public", line: "TrackLane's code, build plan and early version are open to everyone." },
     ],
   },
   {
@@ -72,7 +72,7 @@ export const lenses: Lens[] = [
     bring: [
       { title: "One gateway for every model call", line: "Provider fallbacks, retries, rate limits, and spend caps configured once instead of duplicated across routes." },
       { title: "Edge inference when servers shouldn't pay", line: "MediaPipe gaze and tab checks run inside the student's browser, requiring multiple agreeing signals before flagging." },
-      { title: "Agent-accessible backends", line: "Tracklane's planned MCP server exposes scoped read/write tools so coding agents can pick up task context safely." },
+      { title: "Work context for AI tools", line: "In TrackLane, one click copies a round as plain text for an AI tool. An MCP server for agents is planned for v0.5." },
     ],
   },
 ];

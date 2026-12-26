@@ -2396,13 +2396,14 @@ const PAGES = [
     <p>Three daily-use AI features behind one shared gateway handling fallback models, retries, rate limits and cost budgets.</p><ul><li>Post-exam AI session summaries over structured flag timelines</li><li>Session-notes assistant with multi-turn context</li><li>Chat-based creation of assignments, sessions and jobs</li><li>Ask to Resubmit module</li></ul>
     <div class="links" style="display:flex;gap:8px;flex-wrap:wrap"><a class="pill dark" href="https://shashankdhiman.in/work/ai-features" target="_blank" rel="noopener">AI case study ↗</a></div>`},
   {id:'data', t:'Lighthouse', built:false, h:`<span class="stamp soon">District · being built</span><h2>Event analytics</h2><div class="when">Masters' Union</div><p>A Lambda to ClickHouse pipeline for event analytics.</p>`},
-  {id:'tracklane', t:'Tracklane', built:false, h:`<span class="stamp soon">Islet · under construction</span><h2>Tracklane</h2><div class="when">2026 · in progress</div>
-    <p>ClickUp and Git brought together, with an MCP server. Honest status: it's still being built, so its islet is still scaffolding, east of the mainland.</p>`},
+  {id:'tracklane', t:'TrackLane', built:false, tag:'live', h:`<span class="stamp">Product · live, early version</span><h2>TrackLane</h2><div class="when">2026 · v0.1 release planned for 10 January 2027</div>
+    <p>A work record for developers. When finished work comes back, you start a new round with its own stages, branch and log, and the earlier rounds stay readable. Try the live demo without an account.</p><p>Still being built: ClickUp and GitLab sync, live updates, and agents over MCP are planned. Its islet here is still scaffolding, east of the mainland.</p>
+    <div class="links" style="display:flex;gap:8px;flex-wrap:wrap"><a class="pill dark" href="https://tracklane.shashankdhiman.in" target="_blank" rel="noopener">Open TrackLane ↗</a><a class="pill" href="https://shashankdhiman.in/work/tracklane" target="_blank" rel="noopener">Case study ↗</a></div>`},
 ];
 let jcur = 'me';
 function renderJournal(){
   $('jnav').innerHTML = '<div class="h">JOURNAL</div>' + PAGES.map(p => { const v = p.st ? p.st.filter(s => seen.has(s)).length : 0;
-    return `<button data-p="${p.id}" class="${p.id === jcur ? 'cur' : ''}">${p.t}<i class="${p.built ? '' : 'soon'}">${p.st ? `${v}/${p.st.length}` : p.built ? '' : 'soon'}</i></button>`; }).join('');
+    return `<button data-p="${p.id}" class="${p.id === jcur ? 'cur' : ''}">${p.t}<i class="${p.built || p.tag ? '' : 'soon'}">${p.st ? `${v}/${p.st.length}` : p.built ? '' : p.tag || 'soon'}</i></button>`; }).join('');
   $('jpage').innerHTML = `<button class="close" aria-label="Close">×</button>` + PAGES.find(p => p.id === jcur).h;
   rewriteSiteLinks($('jpage'));
   $('jpage').querySelector('.close').onclick = () => toggleJournal(false);
@@ -2803,7 +2804,7 @@ const ISLE_UI = info.islands.map((I, k) => {
     {name:'GNDEC', sub:'College · 2021 – 25', land:[info.spawn[0] + 1.7, info.spawn[1], Math.PI / 2], hello:'Back at college. The gate is right here.'},
     {name:"Masters' Union", sub:'Work · 2025 – now', land:[info.bridge.b[0] + 2.4, info.bridge.b[1], Math.PI / 2], hello:"Masters' Union. This is where I build now."},
     {name:'Qspider', sub:'Internship · 2024 · islet', page:'qspider', soon:true},
-    {name:'Tracklane', sub:'2026 · being built', page:'tracklane', soon:true},
+    {name:'TrackLane', sub:'2026 · live, early version', page:'tracklane', soon:true},
   ][k] || {name:I.name.replace(/^Isle_/, ''), sub:''};
   const el = document.createElement('button'); el.type = 'button'; el.className = 'isl' + (meta.soon ? ' soon' : '');
   el.setAttribute('aria-label', `${meta.name} (${meta.sub})`);

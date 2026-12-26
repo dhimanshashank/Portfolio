@@ -97,6 +97,6 @@ export const incidents: Incident[] = [
 
 /** Write-ups that are planned, shown honestly as "coming". */
 export const upcoming = [
-  "Tracklane v0.1: sign-in with rotating refresh tokens, and the number that shows it works",
-  "Tracklane v0.2: an append-only history, and what row-level security cost in query time",
+  "TrackLane v0.1: sign-in with server-side sessions, and why the database stores only a hash of each token",
+  "TrackLane v0.2: an append-only history, and what row-level security cost in query time",
 ];

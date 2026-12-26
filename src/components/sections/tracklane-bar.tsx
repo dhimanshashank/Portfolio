@@ -1,4 +1,4 @@
-import { tracklaneRoadmap } from "@/lib/work-data";
+import { tracklaneRoadmap, versionStatus } from "@/lib/work-data";
 import { cn } from "@/lib/utils";
 import { InView } from "./in-view";
 
@@ -40,7 +40,7 @@ export function TracklaneBar({ detail = false, compact = false }: { detail?: boo
                       v.status === "next" && "text-ink-4",
                     )}
                   >
-                    {v.status === "shipped" ? "shipped" : v.status === "building" ? "building" : "planned"}
+                    {versionStatus(v)}
                   </span>
                 )}
               </p>
@@ -73,7 +73,7 @@ export function TracklaneBar({ detail = false, compact = false }: { detail?: boo
       )}
       {compact && (
         <p className="sr-only">
-          Versions: {tracklaneRoadmap.map((v) => `${v.v} ${v.name} (${v.status})`).join(", ")}
+          Versions: {tracklaneRoadmap.map((v) => `${v.v} ${v.name} (${versionStatus(v)})`).join(", ")}
         </p>
       )}
     </InView>

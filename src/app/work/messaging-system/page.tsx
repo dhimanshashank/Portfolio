@@ -145,8 +145,8 @@ LIMIT 50;`}
 
       <NextCase
         href="/work/tracklane"
-        title="Tracklane"
-        line="The product I'm building in public, one tested and deployed version at a time."
+        title="TrackLane"
+        line="My own product: a work record for developers, live as an early version."
       />
     </article>
   );

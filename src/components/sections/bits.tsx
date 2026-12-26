@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Reveal } from "@/components/motion/reveal";
+import { isLive, type ProjectStatus } from "@/lib/work-data";
 import { cn } from "@/lib/utils";
 
 /** Section heading: small kicker, serif title, optional lede and link. */
@@ -116,10 +117,11 @@ export function Chip({ children, className }: { children: React.ReactNode; class
 /**
  * Project status as a signal, not a pill. Live work shows a small heartbeat
  * trace (the line an uptime monitor draws) that keeps travelling; work in
- * progress shows a short striped build bar. Text stays plain.
+ * progress shows a short striped build bar. An early version is live, so it
+ * gets the heartbeat, and the words say it isn't finished. Text stays plain.
  */
-export function StatusTag({ status }: { status: "In production" | "In development" }) {
-  const live = status === "In production";
+export function StatusTag({ status }: { status: ProjectStatus }) {
+  const live = isLive(status);
   return (
     <span className={cn("inline-flex items-center gap-2 text-[13px] font-medium", live ? "text-ok" : "text-[#8a5a08]")}>
       {live ? (
@@ -129,7 +131,7 @@ export function StatusTag({ status }: { status: "In production" | "In developmen
       ) : (
         <span aria-hidden className="build-mini relative block h-[6px] w-[30px] overflow-hidden rounded-[2px] bg-[#8a5a08]/15" />
       )}
-      {live ? "Live" : "Building"}
+      {status === "In production" ? "Live" : live ? status : "Building"}
     </span>
   );
 }

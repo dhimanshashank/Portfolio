@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import { MeArt } from "@/components/sections/me-art";
 import Image from "next/image";
 import { person } from "@/lib/person";
-import { projects, R } from "@/lib/work-data";
+import { projects, projectById, R } from "@/lib/work-data";
 import { STRENGTHS } from "@/lib/skills";
 import { WORLD_LINK } from "@/lib/world";
 import { artUrl } from "@/lib/assets";
 import { ProofTile } from "@/components/receipt/receipt";
-import { SectionHead, Button, ArrowLink } from "@/components/sections/bits";
+import { SectionHead, Button, ArrowLink, StatusTag } from "@/components/sections/bits";
 import { WorkCard } from "@/components/sections/work-card";
 import { FailureStepper } from "@/components/sections/failure-stepper";
 import { CareerLine } from "@/components/sections/career-line";
@@ -240,17 +240,21 @@ export default function Home() {
         <div className="group rounded-[26px] border border-line bg-card p-5 md:p-10">
           <div className="grid gap-6 md:grid-cols-[1.25fr_0.95fr] md:items-center md:gap-10">
             <div className="max-w-[44rem]">
-              <p className="kicker">
-                Now building
-              </p>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                <p className="kicker">
+                  Now building
+                </p>
+                <StatusTag status={projectById("tracklane")!.status} />
+              </div>
               <h2 className="display-md mt-3">
-                Tracklane: a work record that developers and coding agents can both use.
+                TrackLane: a work record for when finished work comes back.
               </h2>
               <p className="mt-3 hidden text-[16px] leading-relaxed text-ink-2 md:block">
-                A side project built in public: tickets sync from ClickUp while branch history, trade-offs, and
-                next steps stay in one log that both humans and coding agents can read.
+                Each return starts a new round with its own stages, branch and log, and the earlier rounds stay
+                readable. It&apos;s my own product, built in public. Open the live demo without an account, or sign up.
               </p>
-              <div className="mt-5">
+              <div className="mt-5 flex flex-wrap gap-x-7 gap-y-1">
+                <ArrowLink href={projectById("tracklane")!.live!}>Open TrackLane</ArrowLink>
                 <ArrowLink href="/work/tracklane">The build plan</ArrowLink>
               </div>
             </div>

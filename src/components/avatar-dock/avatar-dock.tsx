@@ -83,7 +83,7 @@ function getRouteTheme(pathname: string | null): RouteTheme {
       jeans: "Indigo",
       shoes: "White",
       accessory: "Glasses",
-      ask: { text: "Tracklane is still under scaffolding — walk the rest of my story _in 3D?_", clip: "wave", expr: "happy", ask: true },
+      ask: { text: "TrackLane is *live* as an early version. Walk the rest of my story _in 3D?_", clip: "wave", expr: "happy", ask: true },
     };
   }
   if (p.startsWith("/writing")) {

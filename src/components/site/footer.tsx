@@ -24,7 +24,7 @@ const SYSTEMS = [
   { href: "/work/proctoring-system", label: "Exam Proctoring", tag: "200+" },
   { href: "/work/messaging-system", label: "Platform Chat", tag: "−70%" },
   { href: "/work/ai-features", label: "AI Features", tag: "3 live" },
-  { href: "/work/tracklane", label: "Tracklane", tag: "WIP" },
+  { href: "/work/tracklane", label: "TrackLane", tag: "live, early" },
 ] as const;
 
 const SOCIALS = [
