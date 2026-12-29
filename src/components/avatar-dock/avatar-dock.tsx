@@ -122,7 +122,7 @@ const FIRST: Line[] = [
   { text: "Hi, I’m *Shashank.*", clip: "wave", expr: "happy", hold: 2.3 },
   { text: "You’re reading the short version.", expr: "content", hold: 2.5 },
   {
-    text: "The long one is a tiny world you can walk: two islands, nine stops and three systems you can run yourself.",
+    text: "The long one is a tiny world you can walk: four islands, ten stops and four systems you can run yourself.",
     expr: "thinking",
     hold: 4.6,
   },
@@ -686,7 +686,7 @@ export default function AvatarDock({ href }: { href: string }) {
 
       const isLocal = /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname);
       const av = await loadAvatar({
-        url: isLocal ? "/avatar/avatar.glb?v=1" : AVATAR_ASSETS.model,
+        url: isLocal ? "/avatar/avatar.glb?v=2" : AVATAR_ASSETS.model,
         maskUrl: isLocal ? "/avatar/clothmask.png?v=1" : AVATAR_ASSETS.mask,
       });
       if (disposed) return;

@@ -46,7 +46,10 @@ export const WORLD_PRELOAD = {
   light: [
     assetUrl("world/models/world.json?v=14"),
     "assets.js",
-    "look.js?v=1",
+    "look.js?v=2",
+    "moves.js?v=2",
+    "sound.js?v=1",
+    "wake.js?v=1",
     "../avatar/avatar.js",
     THREE_CDN + "build/three.module.js",
     THREE_CDN + "build/three.core.js",
@@ -82,7 +85,7 @@ export const STAGE_CAMERA = { fov: 28, pos: [0.06, 1.0, 4.1], look: [0, 0.93, 0]
 
 /** Avatar rig assets: the same files (and URLs) the world loads, so one download serves both. */
 export const AVATAR_ASSETS = {
-  model: assetUrl("avatar/avatar.glb?v=1"),
+  model: assetUrl("avatar/avatar.glb?v=2"),
   mask: assetUrl("avatar/clothmask.png?v=1"),
 };
 

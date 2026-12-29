@@ -100,7 +100,7 @@ const PALETTES = {
 const hex3 = h => new THREE.Vector3(parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255);
 const look = {uMask:{value:null}, uSat:{value:1.18}, uCon:{value:1.06}, uSkinSat:{value:0.72}, uSkinLift:{value:0.8},
   uHood:{value:hex3(PALETTES.hood.items.Cream)}, uJeans:{value:hex3(PALETTES.jeans.items.Charcoal)},
-  uShoes:{value:hex3(PALETTES.shoes.items.White)}, uScalp:{value:new THREE.Vector3(0.64, 0.44, 0.34)}, uHair:{value:hex3(PALETTES.hair.items.Black)}};
+  uShoes:{value:hex3(PALETTES.shoes.items.White)}, uScalp:{value:new THREE.Vector3(0.64, 0.44, 0.34)}, uHair:{value:hex3(PALETTES.hair.items.Black)}, uRim:{value:0.5}, uNape:{value:1.2}};
 const HAIR_FNS = /* glsl */`
 varying vec3 vBind;
 float hh(vec3 p){ return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
@@ -111,15 +111,21 @@ float strands(vec3 p){   // short hair growing downward: streaks around the head
   float az = atan(p.x, -(p.z + 0.01)) * 0.16;
   return 0.55 * vn(vec2(az * 260.0, p.y * 38.0)) + 0.3 * vn(vec2(az * 640.0, p.y * 90.0)) + 0.15 * vn(vec2(az * 1500.0, p.y * 160.0));
 }
-float hairStr = 0.0; float hairCap = 0.0;
+float hairStr = 0.0; float hairCap = 0.0; float beard = 0.0; float knit = 0.0; float knitW = 0.0;
 `;
+// a soft light along his edges, strongest on top: it lifts him off whatever is behind him
+const RIM = k => `
+{ vec3 rn = normalize(nonPerturbedNormal), rv = normalize(vViewPosition); float up = (vec4(rn, 0.0) * viewMatrix).y;
+  float rim = pow(1.0 - clamp(dot(rn, rv), 0.0, 1.0), 3.2) * (0.25 + 0.75 * smoothstep(-0.35, 0.65, up)) * uRim;
+  outgoingLight += vec3(1.0, 0.86, 0.66) * rim * (${k}); }
+#include <opaque_fragment>`;
 const LOOK_GLSL = /* glsl */`
 #include <map_fragment>
 vec4 mk = texture2D(uMask, vMapUv);
 vec3 sr = pow(max(diffuseColor.rgb, 0.0), vec3(1.0 / 2.2));
 float Ls = dot(sr, vec3(0.3, 0.59, 0.11));
 vec3 g = sr;
-g = mix(g, uHood  * pow(Ls / 0.674, 0.9),  mk.r);   // keep the painted folds, change the dye
+g = mix(g, uHood  * pow(clamp(Ls / 0.674, 0.62, 1.25), 1.35),  mk.r);   // keep the painted folds (a little deeper), change the dye
 g = mix(g, uJeans * pow(Ls / 0.120, 0.35) * 0.85, mk.g);
 g = mix(g, uShoes * pow(Ls / 0.758, 0.9),  mk.b);
 g = mix(g, uHair  * pow(Ls / 0.226, 0.62), mk.a);
@@ -127,16 +133,19 @@ float L2 = dot(g, vec3(0.3, 0.59, 0.11));
 float cloth = clamp(mk.r + mk.g + mk.b + mk.a, 0.0, 1.0);
 g = mix(vec3(L2), g, mix(1.0 + (uSat - 1.0) * 0.45, uSat, cloth));   // skin gets a gentler boost
 g = (g - 0.5) * uCon + 0.5;
-// fade haircut: behind the cheeks the hair thins to stubble, then skin, toward the nape and jaw line
+// no fade: the hair keeps its full colour down to a clean, slightly soft hairline at the nape
 float rearW = smoothstep(0.07, -0.01, vBind.z);
-float dens = smoothstep(1.255, 1.335, vBind.y);   // short fade at the nape, below the locks
-float fadeAmt = mk.a * rearW * (1.0 - dens);
-float stub = hh(floor(vBind * 1300.0));
-float cov = 1.0 - fadeAmt * (1.0 - 0.55 * step(0.6 + 0.35 * fadeAmt, stub));
-g = mix(uScalp, g, clamp(cov, 0.0, 1.0));
+float nape = mk.a * rearW * (1.0 - smoothstep(uNape - 0.012, uNape + 0.006, vBind.y + 0.006 * sin(vBind.x * 90.0)));
+g = mix(g, uScalp, nape);
 // strand texture on the short back and sides (below the sculpted curls)
-hairCap = mk.a * rearW * smoothstep(1.67, 1.58, vBind.y) * (1.0 - fadeAmt);
+hairCap = mk.a * rearW * smoothstep(1.67, 1.58, vBind.y) * (1.0 - nape);
 hairStr = strands(vBind);
+beard = mk.a * smoothstep(0.0, 0.05, vBind.z) * smoothstep(1.36, 1.29, vBind.y);   // moustache and beard: single hairs instead of flat black
+g = mix(g, g * (0.62 + 0.95 * hairStr) + vec3(0.085, 0.062, 0.05) * smoothstep(0.42, 0.8, hairStr), beard);
+float kf = fwidth(vBind.y) + fwidth(vBind.x);   // knitted ribs on the hoodie: only as close as the eye could see them
+knitW = mk.r * (1.0 - smoothstep(0.0012, 0.0042, kf));
+knit = 0.5 + 0.5 * sin((vBind.x + vBind.z) * 900.0 + sin(vBind.y * 420.0) * 0.35);
+g *= 1.0 - 0.05 * knitW * (1.0 - knit);
 g *= mix(1.0, 0.7 + 0.7 * hairStr, hairCap);
 // skin (wherever no clothing or hair is painted): a little fairer and calmer than the painted texture —
 // less saturated, mid-tones lifted while the beard and brows stay dark
@@ -147,8 +156,8 @@ diffuseColor.rgb = pow(max(g, 0.0), vec3(2.2));
 `;
 const HAIR_BUMP = /* glsl */`
 #include <normal_fragment_maps>
-if (hairCap > 0.001){   // bump the strands so the rim lights pick them out
-  float hb = hairStr * 0.0011 * hairCap;
+if (hairCap + beard + knitW > 0.001){   // bump the strands and the knit so the light picks them out
+  float hb = hairStr * 0.0011 * (hairCap + beard * 0.8) + knit * 0.00013 * knitW;
   vec3 dpx = dFdx(-vViewPosition), dpy = dFdy(-vViewPosition);
   vec2 dh = vec2(dFdx(hb), dFdy(hb));
   vec3 r1 = cross(dpy, normal), r2 = cross(normal, dpx);
@@ -157,37 +166,16 @@ if (hairCap > 0.001){   // bump the strands so the rim lights pick them out
   normal = normalize(abs(det) * normal - grad);
 }
 `;
-// thin hair locks over the back/sides: uv.x = lock index + position around the strand, uv.y = root -> tip
-function lockMaterial(m){
-  m.roughness = 0.5; m.metalness = 0; m.map = null; m.color.set(0xffffff);
-  m.defines = {...(m.defines || {}), USE_UV: ''};
-  m.onBeforeCompile = sh => {
-    sh.uniforms.uHair = look.uHair; sh.uniforms.uCon = look.uCon;
-    sh.fragmentShader = 'uniform vec3 uHair; uniform float uCon;\n' + HAIR_FNS.replace('varying vec3 vBind;', '') +
-      sh.fragmentShader.replace('#include <map_fragment>', `
-float lid = floor(vUv.x), ar = fract(vUv.x), lv = vUv.y;
-float lr = hh(vec3(lid, 3.1, 7.7));
-float across = cos(6.2832 * ar);                                 // -1..1 across the strand (top and underside)
-float str = 0.6 * vn(vec2(across * 7.0 + lr * 40.0, lv * 2.5)) + 0.4 * vn(vec2(across * 19.0 + lr * 17.0, lv * 6.0));
-vec3 hc = uHair * (0.62 + 0.62 * str) * (0.88 + 0.24 * lr);
-hc *= mix(0.55, 1.0, smoothstep(0.0, 0.25, lv));                // darker where it tucks under the curls
-hc *= 1.0 - 0.35 * smoothstep(0.55, 1.0, abs(across));          // soft edges so neighbours separate
-hc = (hc - 0.5) * uCon + 0.5;
-diffuseColor.rgb = pow(max(hc, 0.0), vec3(2.2));
-float lockStr = str;`)
-        .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = 0.62 - 0.24 * lockStr;');
-  };
-  m.needsUpdate = true;
-}
 function lookMaterial(m){
   m.roughness = 0.55; m.metalness = 0;
   m.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, look);
     sh.vertexShader = 'varying vec3 vBind;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvBind = position;');
-    sh.fragmentShader = 'uniform sampler2D uMask; uniform float uSat; uniform float uCon; uniform float uSkinSat; uniform float uSkinLift; uniform vec3 uHood; uniform vec3 uJeans; uniform vec3 uShoes; uniform vec3 uHair; uniform vec3 uScalp;\n' + HAIR_FNS +
+    sh.fragmentShader = 'uniform sampler2D uMask; uniform float uSat; uniform float uCon; uniform float uSkinSat; uniform float uSkinLift; uniform vec3 uHood; uniform vec3 uJeans; uniform vec3 uShoes; uniform vec3 uHair; uniform vec3 uScalp; uniform float uRim; uniform float uNape;\n' + HAIR_FNS +
       sh.fragmentShader.replace('#include <map_fragment>', LOOK_GLSL)
         .replace('#include <normal_fragment_maps>', HAIR_BUMP)
-        .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, 0.9, mk.r); roughnessFactor = mix(roughnessFactor, 0.78, mk.g); roughnessFactor = mix(roughnessFactor, 0.62, mk.b); roughnessFactor = mix(roughnessFactor, 0.5, mk.a); roughnessFactor = mix(roughnessFactor, 0.66 - 0.26 * hairStr, hairCap);');
+        .replace('#include <opaque_fragment>', RIM('(0.3 + 0.45 * mk.g + 0.25 * mk.r + 0.5 * mk.a) * (1.0 - hairCap)'))
+        .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, 0.9, mk.r); roughnessFactor = mix(roughnessFactor, 0.78, mk.g); roughnessFactor = mix(roughnessFactor, 0.62, mk.b); roughnessFactor = mix(roughnessFactor, 0.6, mk.a); roughnessFactor = mix(roughnessFactor, 0.66 - 0.26 * hairStr, hairCap);');
   };
   m.needsUpdate = true;
 }
@@ -226,7 +214,7 @@ try {
 } catch {}   // no config (a plain static host): stay on this site's files
 export const ASSET_ROOT = root;
 // The same files the site's avatar dock uses (avatar/avatar.glb, clothmask.png), so one download serves both.
-export const AVATAR_FILES = {model:ASSET_ROOT + 'avatar/avatar.glb?v=1', mask:ASSET_ROOT + 'avatar/clothmask.png?v=1'};
+export const AVATAR_FILES = {model:ASSET_ROOT + 'avatar/avatar.glb?v=2', mask:ASSET_ROOT + 'avatar/clothmask.png?v=1'};
 export async function loadAvatar({url = AVATAR_FILES.model, maskUrl = AVATAR_FILES.mask, onProgress} = {}){
   const mask = await new THREE.TextureLoader().loadAsync(maskUrl);
   mask.flipY = false; mask.colorSpace = THREE.NoColorSpace; look.uMask.value = mask;
@@ -241,9 +229,8 @@ export async function loadAvatar({url = AVATAR_FILES.model, maskUrl = AVATAR_FIL
   const lid = model.getObjectByName('LaptopLid'), head = model.getObjectByName('mixamorigHead');
   root.add(model); model.updateMatrixWorld(true);
   const body = model.getObjectByName('AvatarBody');
-  lookMaterial(body.material);
-  const locks = model.getObjectByName('HairLocks');
-  if (locks) locks.traverse(o => { if (o.isMesh){ o.material = o.material.clone(); lockMaterial(o.material); } });
+  if (body.material.map) body.material.map.anisotropy = 8;
+  lookMaterial(body.material); body.material.shadowSide = THREE.BackSide;   // his own far side casts the shadow: no fine stripes on his face
   const box = new THREE.Box3().setFromObject(body, true), size = box.getSize(new THREE.Vector3());
   const fitScale = 1.75 / size.y; model.scale.multiplyScalar(fitScale);
   model.updateMatrixWorld(true); const b2 = new THREE.Box3().setFromObject(body, true);

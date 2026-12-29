@@ -26,7 +26,7 @@ const canDraw = () =>
   "transferControlToOffscreen" in HTMLCanvasElement.prototype &&
   !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const newWorker = () => new Worker(`${WAY}draw-worker.js?v=1`);
+const newWorker = () => new Worker(`${WAY}draw-worker.js?v=2`);
 
 /** Someone is about to click: fetch the drawing (under 400 KB) and start its thread. */
 export function warmUp() {

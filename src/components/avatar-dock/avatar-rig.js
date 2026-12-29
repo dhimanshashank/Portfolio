@@ -130,15 +130,12 @@ float L2 = dot(g, vec3(0.3, 0.59, 0.11));
 float cloth = clamp(mk.r + mk.g + mk.b + mk.a, 0.0, 1.0);
 g = mix(vec3(L2), g, mix(1.0 + (uSat - 1.0) * 0.45, uSat, cloth));   // skin gets a gentler boost
 g = (g - 0.5) * uCon + 0.5;
-// fade haircut: behind the cheeks the hair thins to stubble, then skin, toward the nape and jaw line
+// no fade: the hair keeps its full colour down to a clean, slightly soft hairline at the nape
 float rearW = smoothstep(0.07, -0.01, vBind.z);
-float dens = smoothstep(1.255, 1.335, vBind.y);   // short fade at the nape, below the locks
-float fadeAmt = mk.a * rearW * (1.0 - dens);
-float stub = hh(floor(vBind * 1300.0));
-float cov = 1.0 - fadeAmt * (1.0 - 0.55 * step(0.6 + 0.35 * fadeAmt, stub));
-g = mix(uScalp, g, clamp(cov, 0.0, 1.0));
+float nape = mk.a * rearW * (1.0 - smoothstep(1.188, 1.206, vBind.y + 0.006 * sin(vBind.x * 90.0)));
+g = mix(g, uScalp, nape);
 // strand texture on the short back and sides (below the sculpted curls)
-hairCap = mk.a * rearW * smoothstep(1.67, 1.58, vBind.y) * (1.0 - fadeAmt);
+hairCap = mk.a * rearW * smoothstep(1.67, 1.58, vBind.y) * (1.0 - nape);
 hairStr = strands(vBind);
 g *= mix(1.0, 0.7 + 0.7 * hairStr, hairCap);
 // skin (wherever no clothing or hair is painted): a little fairer and calmer than the painted texture —
@@ -160,28 +157,6 @@ if (hairCap > 0.001){   // bump the strands so the rim lights pick them out
   normal = normalize(abs(det) * normal - grad);
 }
 `;
-// thin hair locks over the back/sides: uv.x = lock index + position around the strand, uv.y = root -> tip
-function lockMaterial(m){
-  m.roughness = 0.5; m.metalness = 0; m.map = null; m.color.set(0xffffff);
-  m.defines = {...(m.defines || {}), USE_UV: ''};
-  m.onBeforeCompile = sh => {
-    sh.uniforms.uHair = look.uHair; sh.uniforms.uCon = look.uCon;
-    sh.fragmentShader = 'uniform vec3 uHair; uniform float uCon;\n' + HAIR_FNS.replace('varying vec3 vBind;', '') +
-      sh.fragmentShader.replace('#include <map_fragment>', `
-float lid = floor(vUv.x), ar = fract(vUv.x), lv = vUv.y;
-float lr = hh(vec3(lid, 3.1, 7.7));
-float across = cos(6.2832 * ar);                                 // -1..1 across the strand (top and underside)
-float str = 0.6 * vn(vec2(across * 7.0 + lr * 40.0, lv * 2.5)) + 0.4 * vn(vec2(across * 19.0 + lr * 17.0, lv * 6.0));
-vec3 hc = uHair * (0.62 + 0.62 * str) * (0.88 + 0.24 * lr);
-hc *= mix(0.55, 1.0, smoothstep(0.0, 0.25, lv));                // darker where it tucks under the curls
-hc *= 1.0 - 0.35 * smoothstep(0.55, 1.0, abs(across));          // soft edges so neighbours separate
-hc = (hc - 0.5) * uCon + 0.5;
-diffuseColor.rgb = pow(max(hc, 0.0), vec3(2.2));
-float lockStr = str;`)
-        .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = 0.62 - 0.24 * lockStr;');
-  };
-  m.needsUpdate = true;
-}
 function lookMaterial(m){
   m.roughness = 0.55; m.metalness = 0;
   m.onBeforeCompile = sh => {
@@ -229,8 +204,6 @@ export async function loadAvatar({url, maskUrl, onProgress}){
   root.add(model); model.updateMatrixWorld(true);
   const body = model.getObjectByName('AvatarBody');
   lookMaterial(body.material);
-  const locks = model.getObjectByName('HairLocks');
-  if (locks) locks.traverse(o => { if (o.isMesh){ o.material = o.material.clone(); lockMaterial(o.material); } });
   const box = new THREE.Box3().setFromObject(body, true), size = box.getSize(new THREE.Vector3());
   const fitScale = 1.75 / size.y; model.scale.multiplyScalar(fitScale);
   model.updateMatrixWorld(true); const b2 = new THREE.Box3().setFromObject(body, true);
@@ -243,7 +216,7 @@ export async function loadAvatar({url, maskUrl, onProgress}){
   // ── procedural head accessories (measured from the live rig bounds, zero extra GLB bytes)
   const eyeBoxL = new THREE.Box3().setFromObject(eyes.EyeL, true);
   const eyeBoxR = new THREE.Box3().setFromObject(eyes.EyeR, true);
-  const hairBox = locks ? new THREE.Box3().setFromObject(locks, true) : b2;
+  const hairBox = new THREE.Box3(new THREE.Vector3(-0.2417, 1.2921, -0.2648), new THREE.Vector3(0.2328, 1.7009, 0.1354)).applyMatrix4(model.matrixWorld);   // the hair's own extent, for sizing the glasses and hats
   const eyeCL = eyeBoxL.getCenter(new THREE.Vector3());
   const eyeCR = eyeBoxR.getCenter(new THREE.Vector3());
   const eyeMid = eyeCL.clone().add(eyeCR).multiplyScalar(0.5);

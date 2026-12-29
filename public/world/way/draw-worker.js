@@ -85,7 +85,7 @@ function sheet(k){                                // the paper opens from (or cl
   const far = Math.hypot(Math.max(from[0], W - from[0]), Math.max(from[1], H - from[1])), r = Math.max(1, k * far * 1.15), g = ctx.createRadialGradient(...from, r * 0.86, ...from, r);
   g.addColorStop(0, '#000'); g.addColorStop(1, 'transparent'); ctx.globalCompositeOperation = 'destination-in'; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = 'source-over';
 }
-let lineFrom, said = 0, himAt = 0, doneAt = 0;
+let lineFrom, said = 0, himAt = 0, doneAt = 0, builtFrom = 0, lvFrom = 0;
 function loop(){
   const t = now(), dt = Math.min(0.05, t - last), s = t - tp; last = t;
   if (phase === 'gone') return;
@@ -99,11 +99,14 @@ function loop(){
     pen.x = (1 - k) ** 2 * lineFrom[0] + 2 * k * (1 - k) * mx + k * k * to[0]; pen.y = (1 - k) ** 2 * lineFrom[1] + 2 * k * (1 - k) * my + k * k * to[1] + Math.sin(k * 21) * 1.2 * q; pen.lift = 0; line.push([pen.x, pen.y]);
     ctx.putImageData(img, 0, 0); drawLine(1); drawPencil(); if (k >= 1 && art0){ phase = 'draw'; tp = t; }
   } else if (phase === 'draw'){
-    // The drawing is the loading bar: three quarters of it follows the real download, the rest the building of the world. It never quite finishes before the world is ready, and hurries home once it is.
-    const total = Math.max(1.9, est - (tp - t0) - 0.6), cap = ready ? 200 : fetched ? 194 : 16 + 134 * clamp(got / 0.95);
+    // The drawing is the loading bar: it follows the real download, then the building of the world. When neither has news
+    // (a slow start, a long build) the limit still creeps on, slower and slower, so there is always a line being drawn.
+    // It never quite finishes before the world is ready, and hurries home once it is.
+    if (fetched && !builtFrom){ builtFrom = t; lvFrom = lv; }
+    const total = Math.max(1.9, est - (tp - t0) - 0.6), cap = ready ? 200 : fetched ? 195 - (195 - lvFrom) * Math.exp(-(t - builtFrom) / 6) : Math.max(16 + 134 * clamp(got / 0.95), 130 - 114 * Math.exp(-s / 11));
     const want = Math.min(cap, 196 * (1 - Math.exp(-1.8 * s / total)));   // slows down as it nears the end, so it never just stops and waits
-    const speed = ready || skip ? (skip ? 420 : 210) : 90; lv = ready ? Math.min(200, lv + speed * dt) : Math.max(lv, Math.min(want, lv + speed * dt));
-    ink(lv); const [x1, y1] = onScreen(pathAt(lv)), busy = lv < cap - 0.5, w = busy ? 1 : 0.35, kk = 1 - Math.exp(-dt * 14);
+    const was = lv, speed = ready || skip ? (skip ? 420 : 210) : 90; lv = ready ? Math.min(200, lv + speed * dt) : Math.max(lv, Math.min(want, lv + speed * dt));
+    ink(lv); const [x1, y1] = onScreen(pathAt(lv)), busy = ready || (lv - was) / Math.max(dt, 1e-3) > 1.2, w = busy ? 1 : 0.35, kk = 1 - Math.exp(-dt * 14);
     pen.lift += ((busy ? 0 : 0.45) - pen.lift) * kk; pen.x += (x1 - pen.x) * kk + Math.sin(t * 41) * 5 * S * w; pen.y += (y1 - pen.y) * kk + Math.cos(t * 36) * 4 * S * w; pen.a = 0.66 + Math.sin(t * 7) * 0.1;
     ctx.putImageData(img, 0, 0); drawLine(1 - ease(20, 90, lv)); drawPencil();
     if (t - said > 0.2){ said = t; postMessage({type: 'level', p: lv / 200}); }

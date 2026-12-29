@@ -5,11 +5,37 @@ import {mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js';
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 
 let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-const WIND = /* glsl */`
-uniform float uTime; attribute float aFlex;
-vec3 sway(vec3 p, vec3 o){ float g = sin(uTime * 0.7 + o.x * 0.21 + o.z * 0.17) * 0.6 + sin(uTime * 1.9 + o.x * 0.5) * 0.25;
-  p.x += aFlex * (0.05 * g + 0.012 * sin(uTime * 5.0 + p.y * 9.0 + p.z * 13.0 + o.x)); p.z += aFlex * (0.03 * g + 0.012 * cos(uTime * 4.3 + p.x * 11.0 + o.z)); return p; }
+// Wind: gust fronts, long across the wind and narrow along it, roll over the islands with lulls in between. Everything that sways reads the same field, so a gust passes through grass, bushes and trees in turn.
+const GUST = /* glsl */`
+uniform float uTime;
+float wh(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+float wn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(wh(i), wh(i + vec2(1.0, 0.0)), f.x), mix(wh(i + vec2(0.0, 1.0)), wh(i + vec2(1.0, 1.0)), f.x), f.y); }
+const vec2 WD = vec2(0.83, 0.56);
+float gust(vec2 o){ float a = dot(o, WD), c = dot(o, vec2(-WD.y, WD.x)); float w = wn(vec2(a * 0.16 - uTime * 0.5, c * 0.055 + uTime * 0.03)), m = wn(vec2(a * 0.46 - uTime * 1.2, c * 0.2 + 9.0));
+  return smoothstep(0.34, 0.8, w * 0.74 + m * 0.32) * (0.68 + 0.32 * sin(uTime * 0.23 + a * 0.02)); }
 `;
+const WIND = GUST + /* glsl */`
+attribute float aFlex;
+vec3 sway(vec3 p, vec3 o){ float u = gust(o.xz), g = u * 1.55 - 0.25 + (0.12 + 0.3 * u) * sin(uTime * 1.7 + o.x * 0.5), fl = 0.007 + 0.013 * u;
+  p.x += aFlex * (0.055 * g + fl * sin(uTime * 5.0 + p.y * 9.0 + p.z * 13.0 + o.x)); p.z += aFlex * (0.036 * g + fl * cos(uTime * 4.3 + p.x * 11.0 + o.z)); return p; }
+`;
+
+// Grass bends along an arc and keeps its length (sliding the tips sideways is what makes grass look like rubber). Each tuft has its own stiffness, phase and lean;
+// he pushes blades away and forward, they lie down underfoot and spring back past upright (uStep: x, z, strength, reach; uGo: which way he's moving).
+const BLADE = /* glsl */`
+uniform vec4 uStep[5]; uniform vec2 uGo;
+vec3 blade(vec3 p, vec3 o, mat4 im, float f, out float gu){
+  float r = wh(o.xz), ph = r * 6.283, g = gust(o.xz + (r - 0.5) * 0.9), fl = uTime * (2.7 + 2.1 * r) + ph + p.x * 9.0 + p.z * 11.0, an = atan(WD.y, WD.x) + (r - 0.5) * 1.0 + 0.22 * sin(uTime * 0.6 + ph); gu = g;
+  vec2 dn = vec2(cos(an), sin(an)), B = dn * ((0.05 + 0.92 * g) * (0.75 + 0.5 * fract(r * 7.3)) + 0.12 * (0.3 + g) * sin(fl)) + vec2(-dn.y, dn.x) * 0.09 * (0.35 + g) * sin(fl * 0.73 + 1.3);
+  if (abs(o.x - uStep[0].x) + abs(o.z - uStep[0].y) < 5.0){ vec2 push = vec2(0.0); float lie = 0.0;
+    for (int i = 0; i < 5; i++){ vec2 d = o.xz - uStep[i].xy; float l = length(d), k = uStep[i].z * (1.0 - smoothstep(0.1, uStep[i].w * (0.85 + 0.3 * r), l)); push += d / max(l, 0.05) * k; lie = max(lie, k); }
+    B = B * (1.0 - 0.8 * lie) + push * 1.3 + uGo * lie * 0.55; }
+  float th = min(length(B), 1.45) * f; if (th < 0.002) return p; vec2 dir = normalize(B); float x = p.y * length(im[1].xyz) * (1.0 - cos(th)) / th; vec3 w = vec3(dir.x * x, 0.0, dir.y * x), a = im[0].xyz, c = im[2].xyz;
+  p.x += dot(a, w) / dot(a, a); p.z += dot(c, w) / dot(c, c); p.y *= sin(th) / th; return p; }
+`;
+export function partGrass(m, {T, STEPS, GO}, f, decl = ''){ const was = m.onBeforeCompile; m.customProgramCacheKey = () => 'grass ' + f;
+  m.onBeforeCompile = (sh, r) => { was && was.call(m, sh, r); Object.assign(sh.uniforms, {uTime:T, uStep:STEPS, uGo:GO});
+    sh.vertexShader = GUST + decl + BLADE + sh.vertexShader.replace('#include <begin_vertex>', `float gu = 0.0, bf = ${f}; vec3 transformed = blade(position, instanceMatrix[3].xyz, instanceMatrix, bf, gu); vColor.rgb *= mix(vec3(0.6, 0.72, 0.55), vec3(0.94, 0.96, 0.93), smoothstep(0.0, 0.75, bf)) * mix(vec3(1.0), vec3(1.26, 1.22, 1.08), bf * gu);`); }; }   // bent blades catch the light: that's the sheen that runs with a gust
 
 // a spray of leaves on a card, drawn once: white-ish leaves (tinted per tree), dark gaps between them
 function sprayTexture(narrow){
@@ -67,7 +93,7 @@ function rockGeo(k, detail){
   g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); return g;
 }
 // split a merged mesh into its separate lumps: [centre x, y, z, half width, half height, half depth]
-function pieces(mesh){
+export function pieces(mesh){
   mesh.updateWorldMatrix(true, false); const src = mesh.geometry, g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(Array.from({length:src.attributes.position.count}, (_, i) => new THREE.Vector3().fromBufferAttribute(src.attributes.position, i).applyMatrix4(mesh.matrixWorld).toArray()).flat(), 3)); if (src.index) g.setIndex(src.index.clone());
   const w = mergeVertices(g, 2e-3), P = w.attributes.position, I = w.index.array, up = [...Array(P.count).keys()], find = i => { while (up[i] !== i) i = up[i] = up[up[i]]; return i; };
   for (let i = 0; i < I.length; i += 3){ const a = find(I[i]); up[find(I[i + 1])] = a; up[find(I[i + 2])] = a; }
@@ -76,7 +102,7 @@ function pieces(mesh){
 }
 
 export function applyLook(ctx){
-  const {scene, r, info, placements, groundY, groundBase, maskAt, blocked, T, SUN_DIR, composer, grade, seeThrough, detailMat, TX, N, COARSE, STATIONS} = ctx;
+  const {scene, r, info, placements, groundY, groundBase, maskAt, blocked, T, SUN_DIR, composer, grade, seeThrough, detailMat, TX, N, COARSE, STATIONS, STEPS, GO, SHORE} = ctx;
   const NEW = new THREE.Group(); NEW.name = 'Nature'; scene.add(NEW); const soft = [];   // leaves and grass: the ambient-occlusion pass skips them (it would redraw them all, as solid cards)
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), v = new THREE.Vector3(), sc = new THREE.Vector3(), c = new THREE.Color();
   // ---------------------------------------------------------- trees + bushes
@@ -122,8 +148,8 @@ export function applyLook(ctx){
       for (const [x, y, z, f] of P){ pos.push(x, y, z); nor.push(0, 1, 0); flex.push(f * f * 0.75); const k = 0.5 + 0.62 * f; col.push(k * (1 + 0.12 * f), k, k * (1 - 0.25 * f)); } }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setAttribute('aFlex', new THREE.Float32BufferAttribute(flex, 1));
     const m = new THREE.MeshStandardMaterial({vertexColors:true, side:THREE.DoubleSide, roughness:0.85, envMapIntensity:0.6});
-    m.onBeforeCompile = sh => { sh.uniforms.uTime = T; sh.vertexShader = WIND + sh.vertexShader.replace('#include <begin_vertex>', 'vec3 transformed = sway(position, instanceMatrix[3].xyz);');
-      sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal); vec3 nonPerturbedNormal = normal;'); };
+    m.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal); vec3 nonPerturbedNormal = normal;'); };
+    partGrass(m, {T, STEPS, GO}, 'min(1.0, sqrt(aFlex * 1.3334))', 'attribute float aFlex;\n');
     const hash = (x, z) => { const s = Math.sin(x * 12.9898 + z * 78.233) * 43758.5453; return s - Math.floor(s); }, vn = (x, z) => { const ix = Math.floor(x), iz = Math.floor(z), fx = x - ix, fz = z - iz, sx = fx * fx * (3 - 2 * fx), sz = fz * fz * (3 - 2 * fz), a = hash(ix, iz), b = hash(ix + 1, iz), cc = hash(ix, iz + 1), d = hash(ix + 1, iz + 1); return a + (b - a) * sx + (cc - a) * sz + (a - b - cc + d) * sx * sz; };
     const per2 = COARSE ? 9 : 26;
     for (const I of info.islands){ const want = Math.round(I.a * I.b * Math.PI * per2), im = new THREE.InstancedMesh(g, m, want); let n = 0;
@@ -139,7 +165,7 @@ export function applyLook(ctx){
     for (const p of placements.rocks || []){ const s = p.h * 0.62, y = (x, z) => groundY(x, z);   // one lead stone, two leaning in, inside the same collision circle
       add(p.x, y(p.x, p.z) + s * 0.42, p.z, s * 0.86, s * 0.95, s * 0.78, p.yaw);
       for (const [a, d, k] of [[p.yaw + 1.1, 0.78, 0.5], [p.yaw + 3.4, 0.74, 0.38]]){ const x = p.x + Math.sin(a) * s * d, z = p.z + Math.cos(a) * s * d; add(x, y(x, z) + s * k * 0.4, z, s * k * 1.1, s * k, s * k, a * 2.3); } }
-    const shore = N('ShoreRocks'); if (shore){ for (const [x, y, z, sx, sy, sz] of pieces(shore)) add(x, y, z, sx * 1.08, sy * 1.05, sz * 1.08, rnd() < 0.5 ? 0 : Math.PI); shore.visible = false; }
+    const shore = N('ShoreRocks'); if (shore){ for (const [x, y, z, sx, sy, sz] of SHORE) add(x, y, z, sx * 1.08, sy * 1.05, sz * 1.08, rnd() < 0.5 ? 0 : Math.PI); shore.visible = false; }
     put.forEach((by, k) => { for (const list of by.values()){ const im = new THREE.InstancedMesh(kinds[k], mat, list.length);
       list.forEach(([x, y, z, sx, sy, sz, yaw], i) => { m4.compose(v.set(x, y, z), q.setFromEuler(e.set(0, yaw, 0)), sc.set(sx, sy, sz)); im.setMatrixAt(i, m4); im.setColorAt(i, c.set(tint[Math.floor(rnd() * tint.length)])); });
       im.castShadow = im.receiveShadow = true; im.computeBoundingSphere(); NEW.add(im); } }); }
