@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>if (/[?&]embed=1/.test(location.search) && parent !== window) ['error', 'unhandledrejection'].forEach(k => addEventListener(k, () => parent.postMessage({type:'world:failed'}, location.origin)));   // tell the site, so it never waits for a world that isn't coming</script>
 <script>if (/[?&]handoff=1/.test(location.search)) document.documentElement.classList.add("handoff");
 if (/[?&]embed=1/.test(location.search) && window.parent !== window) document.documentElement.classList.add("embed");</script>
 <meta charset="utf-8">
@@ -179,14 +180,6 @@ html.handoff #cover .box,html.handoff #cover .plate{opacity:0;animation:fadeIn 1
 @keyframes dt{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-4px)}}
 #mood .cl .zz{animation:zz 2s ease-in-out infinite}
 @keyframes zz{0%,100%{opacity:.55;transform:translateY(1px)}50%{opacity:1;transform:translateY(-2px)}}
-/* emote bar */
-#emotes{position:fixed;left:18px;bottom:18px;display:flex;gap:7px;z-index:5;opacity:0;transition:opacity .8s;pointer-events:none}
-#emotes.on{pointer-events:auto}
-#emotes button{position:relative;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(248,241,227,.94);box-shadow:0 4px 12px rgba(50,35,20,.14);display:grid;place-items:center;padding:0;transition:transform .15s,background .15s}
-#emotes button:hover{transform:translateY(-2px);background:#fffaf0}
-#emotes button.cur{background:#2b2219;border-color:#2b2219}#emotes button.cur svg{filter:invert(1) brightness(1.6)}
-#emotes button svg{width:26px;height:26px}
-#emotes button kbd{position:absolute;right:-3px;top:-4px;min-width:15px;height:15px;border-radius:4px;background:#2b2219;color:#f8f1e3;font:700 9.5px/15px var(--ui);text-align:center}
 #tip{position:fixed;left:0;top:0;z-index:40;max-width:236px;padding:9px 12px 10px;border-radius:10px;background:#2b2219;color:#f8f1e3;box-shadow:0 10px 26px rgba(40,26,14,.28),0 0 0 1px rgba(255,255,255,.06) inset;pointer-events:none;opacity:0;transition:opacity .16s ease-out;display:grid;grid-template-columns:1fr auto;column-gap:10px;row-gap:2px;align-items:baseline;-webkit-user-select:none;user-select:none}
 #tip.on{opacity:1}
 #tip b{font:700 13px/1.25 var(--ui);letter-spacing:.005em}
@@ -198,7 +191,7 @@ html.handoff #cover .box,html.handoff #cover .plate{opacity:0;animation:fadeIn 1
 #tip[data-side="below"]:after{top:-4px;left:calc(var(--ax) - 4.5px)}
 #tip[data-side="above"]:after{bottom:-4px;left:calc(var(--ax) - 4.5px)}
 #tip[data-side="left"]:after{right:-4px;top:calc(var(--ay) - 4.5px)}
-#emotes button,#top .pill,#quest{-webkit-touch-callout:none}
+#top .pill,#quest{-webkit-touch-callout:none}
 @media (prefers-reduced-motion:reduce){#tip{transition:none}}
 /* where to go: the next-stop tracker, a pin over the next stop */
 #quest{position:fixed;left:18px;top:86px;z-index:5;opacity:0;transition:opacity .8s;min-width:236px;max-width:270px;padding:10px 14px 11px;border-radius:12px;cursor:pointer;text-align:left;font:inherit;color:inherit}
@@ -239,14 +232,13 @@ html.handoff #cover .box,html.handoff #cover .plate{opacity:0;animation:fadeIn 1
 #isles .you .stem{height:18px;background:linear-gradient(#c4573a,rgba(196,87,58,0))}
 body.map #isles .tag{padding:9px 17px 10px 14px}
 body.map #isles .tag b{font-size:17px}
-body.map :is(#quest,#emotes,#wp,#prompt,#hint,#bubble,#mood,#joy,#jumpBtn,#chapter){opacity:0!important;pointer-events:none!important}
+body.map :is(#quest,#wp,#prompt,#hint,#bubble,#mood,#joy,#jumpBtn,#chapter){opacity:0!important;pointer-events:none!important}
 #mapbar{position:fixed;left:50%;bottom:22px;transform:translate(-50%,8px);display:flex;align-items:center;gap:12px;padding:8px 8px 8px 18px;border-radius:999px;background:rgba(43,34,25,.86);color:#f8f1e3;font:500 13px var(--ui);z-index:6;opacity:0;pointer-events:none;transition:opacity .4s,transform .4s;white-space:nowrap}
 #mapbar b{font:500 10px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:#e9c98f}
 #mapbar button{border:0;border-radius:999px;padding:7px 14px;background:#f8f1e3;color:var(--ink);font:600 12.5px var(--ui);cursor:pointer}
 body.map #mapbar{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
 @media (max-width:640px){#isles .tag small{display:none}#mapbar span{display:none}}
-@media (max-width:760px){#quest{left:10px;top:60px;min-width:0;max-width:62vw;padding:8px 11px 9px}#quest .go{display:none}#emotes{left:auto;right:10px;bottom:auto;top:62px;flex-direction:column}#emotes button{width:44px;height:44px}#emotes button kbd{display:none}#emotes button span{display:none}#hint{display:none}#top .k{display:none}}
-@media (pointer:coarse){#emotes{left:auto;right:12px;bottom:auto;top:64px;flex-direction:column}}
+@media (max-width:760px){#quest{left:10px;top:60px;min-width:0;max-width:62vw;padding:8px 11px 9px}#quest .go{display:none}#hint{display:none}#top .k{display:none}}
 /* station card: a field-survey sheet (terracotta band per type, wax-seal counter, fold crease, ruled grid) */
 #card{--tc:#b8553a;position:fixed;right:18px;top:50%;width:min(430px,calc(100vw - 36px));max-height:calc(100vh - 130px);overflow:auto;padding:14px;border-radius:7px;z-index:7;
   background:linear-gradient(90deg,transparent 49.6%,rgba(120,90,50,.07) 50%,rgba(255,255,255,.35) 50.4%,transparent 51.5%),
@@ -328,7 +320,7 @@ body.map #mapbar{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
 #job h4{margin:0 0 5px;font:800 21px/1.2 var(--display);color:#241c15}#job p{margin:0;font:500 15px/1.5 var(--ui);color:#3a2e22;text-wrap:pretty}
 #job dl{margin:12px 0 0}#job dl:empty{display:none}#job dl div{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-top:1px solid rgba(90,62,34,.16);font:500 14px var(--ui);color:#5b4c3b}#job dd{margin:0;font-weight:700;color:#241c15;font-variant-numeric:tabular-nums}
 #job .jb{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}#job .jb .pill{cursor:pointer;padding:10px 16px}
-#quest .qh em{font-style:normal}#quest .qh{gap:10px}@media (max-width:560px){body.jobend #quest{opacity:0!important;pointer-events:none}}#qJ{display:none}body.job #qP,body.job #quest .go{display:none}body.job #qJ{display:flex}body.job #emotes,body.job #isles{opacity:0!important;pointer-events:none}
+#quest .qh em{font-style:normal}#quest .qh{gap:10px}@media (max-width:560px){body.jobend #quest{opacity:0!important;pointer-events:none}}#qJ{display:none}body.job #qP,body.job #quest .go{display:none}body.job #qJ{display:flex}body.job #isles{opacity:0!important;pointer-events:none}
 @media (max-width:560px){#job .jb .pill{flex:1 1 100%;justify-content:center}}
 #tourbar{position:fixed;left:50%;bottom:16px;transform:translate(-50%,20px);display:flex;align-items:center;gap:8px;padding:6px 6px 6px 16px;border-radius:999px;background:rgba(43,34,25,.88);color:#f8f1e3;font:600 13px var(--ui);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:6}
 #tourbar.on{transform:translate(-50%,0);pointer-events:auto}
@@ -443,11 +435,10 @@ body.map #mapbar{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
   <a class="pill" href="https://shashankdhiman.in" id="btnHome" aria-label="Back to the classic site" data-tip="Back to the classic site" data-sub="Same story, written down. The islands will wait." data-key="H"><span class="ar">←</span> <span class="lbl">Classic site</span> <span class="k">H</span></a>
   <a class="pill" id="btnCv" data-cv href="/Shashank_Resume.pdf" target="_blank" rel="noopener" aria-label="Download my CV" data-tip="Download my CV" data-sub="The one-page version · PDF, opens in a new tab"><span class="lbl">CV</span> <span class="ar">↓</span></a>
 </div>
-<div id="hint"><kbd>W</kbd> walk, hold to run · <kbd>A D</kbd> turn · <kbd>S</kbd> back · <kbd>Space</kbd> jump · <kbd>E</kbd> open · <kbd>1–5</kbd> emotes · <kbd>G</kbd> trail · <kbd>M</kbd> map · <kbd>H</kbd> classic site</div>
+<div id="hint"><kbd>W</kbd> walk, hold to run · <kbd>A D</kbd> turn · <kbd>S</kbd> back · <kbd>Space</kbd> jump · <kbd>E</kbd> open · <kbd>G</kbd> trail · <kbd>M</kbd> map · <kbd>H</kbd> classic site</div>
 <button id="prompt"><span class="key">E</span><span id="promptTxt">Look</span></button>
 <div id="bubble"><div class="bw"><div class="t" id="bubbleTxt"></div></div><i class="d1"></i><i class="d2"></i></div>
 <div id="mood"><i class="d1"></i><i class="d2"></i><i class="d3"></i><div class="cl" id="moodCl"></div></div>
-<div id="emotes" aria-label="Emotes"></div>
 <button id="quest" class="paper" data-tip="Walk me there" data-sub="Click and I walk to the next stop myself."><div class="qh"><em id="qH">Next stop</em><span id="qN"></span></div><div class="qt"><span class="qa"><svg viewBox="0 0 16 16"><path d="M8 1.5 L13.5 13 L8 10.2 L2.5 13 Z" fill="#fbf3e4"/></svg></span><div><b id="qT"></b><small id="qD"></small></div></div><div class="pips" id="qJ"></div><div class="pips" id="qP"></div><span class="go">Follow the glowing trail, or click to walk there</span></button>
 <div id="tip" role="tooltip" aria-hidden="true"><b></b><small></small><kbd></kbd></div>
 <div id="isles" aria-hidden="true"></div>
@@ -474,17 +465,19 @@ import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 import {GTAOPass} from 'three/addons/postprocessing/GTAOPass.js';
 import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
+import {applyLook} from './look.js?v=1';
 import {loadAvatar, AVATAR_FILES, ASSET_ROOT} from '../avatar/avatar.js';
 const A = p => ASSET_ROOT + p;   // heavy files: this site's public/ or the assets domain (see avatar.js)
 
 const V = 14;   // bump after rebuilding the kit (then run scripts/optimize-world.mjs)
 const $ = id => document.getElementById(id);
 const COARSE = matchMedia('(pointer:coarse)').matches;
+const CAPTURE = /[?&]capture=1/.test(location.search);
 const canvas = $('gl');
-const r = new THREE.WebGLRenderer({canvas, antialias:true, powerPreference:'high-performance'});
-let PR = Math.min(devicePixelRatio, COARSE ? 1.5 : 1.75); r.setPixelRatio(PR);
+const r = new THREE.WebGLRenderer({canvas, antialias:true, preserveDrawingBuffer:CAPTURE, powerPreference:'high-performance'});
+let PR = CAPTURE ? 1 : Math.min(devicePixelRatio, COARSE ? 1.5 : 1.75); r.setPixelRatio(PR);
 r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.NeutralToneMapping;
-r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
+r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap;
 const HANDOFF = document.documentElement.classList.contains('handoff');
 // Embedded: the classic site loads this page in a full-screen frame behind its own avatar. We download everything
 // while its avatar walks (downloading doesn't stall its page), build only once it says its clouds cover the screen
@@ -559,13 +552,19 @@ scene.fog = new THREE.Fog(HAZE, FOG.near, FOG.far);
 const MAP = {on:false, c:new THREE.Vector3(), half:80, w:100, d:60, dist:200};   // the archipelago overview (see 'island flags + map')
 const SUN_DIR = new THREE.Vector3(0.47, 0.42, 0.78).normalize();
 const skyMat = new THREE.ShaderMaterial({side:THREE.BackSide, depthWrite:false, fog:false,
-  uniforms:{uSun:{value:SUN_DIR}, uTop:{value:new THREE.Color('#79a9d6')}, uHor:{value:new THREE.Color('#ece6da')}, uGlow:{value:new THREE.Color('#fff0d6')}},
+  uniforms:{uSun:{value:SUN_DIR}, uTop:{value:new THREE.Color('#79a9d6')}, uHor:{value:new THREE.Color('#ece6da')}, uGlow:{value:new THREE.Color('#fff0d6')}, uClock:{value:0}, uDeep:{value:1}},
   vertexShader:`varying vec3 vD; void main(){ vD = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_Position.z = gl_Position.w; }`,
-  fragmentShader:`uniform vec3 uSun, uTop, uHor, uGlow; varying vec3 vD;
-    void main(){ float h = max(vD.y, 0.0); vec3 c = mix(uHor, uTop, pow(h, 0.55));
-      c = mix(c, uHor * 0.96, smoothstep(0.0, -0.08, vD.y));
-      float sd = max(dot(normalize(vD), uSun), 0.0); c += uGlow * (pow(sd, 18.0) * 0.55 + pow(sd, 400.0) * 1.2);
-      gl_FragColor = vec4(c, 1.0); }`});
+  fragmentShader:`uniform vec3 uSun, uTop, uHor, uGlow; uniform float uClock, uDeep; varying vec3 vD;
+    float ch(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+    float cn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(ch(i), ch(i + vec2(1, 0)), f.x), mix(ch(i + vec2(0, 1)), ch(i + vec2(1, 1)), f.x), f.y); }
+    float cf(vec2 p){ float a = 0.5, s = 0.0; for (int i = 0; i < 4; i++){ s += a * cn(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p; a *= 0.5; } return s; }
+    void main(){ float h = max(vD.y, 0.0), sd = max(dot(normalize(vD), uSun), 0.0);
+      vec3 up = uTop * mix(vec3(0.86, 0.90, 1.0), vec3(0.40, 0.66, 1.0), uDeep); vec3 g = mix(uHor * vec3(0.97, 0.97, 1.0), mix(uTop * vec3(0.92, 1.0, 1.06), up, smoothstep(0.12, 0.7, h)), pow(smoothstep(0.0, 0.3, h), 0.7)); g = mix(g, uHor * 0.96, smoothstep(0.0, -0.08, vD.y));
+      g += uGlow * (pow(sd, 6.0) * 0.16 + pow(sd, 40.0) * 0.35 + pow(sd, 900.0) * 7.0);
+      if (vD.y > 0.01){ vec2 p = vD.xz / (vD.y + 0.16) * 0.95 + vec2(uClock * 0.006, uClock * 0.002); float n = cf(p), n2 = cf(p + normalize(uSun.xz) * 0.16);
+        float cov = smoothstep(0.5, 0.68, n) * smoothstep(0.02, 0.12, vD.y), lit = clamp(0.62 + (n - n2) * 2.6, 0.0, 1.0);
+        vec3 cl = mix(mix(uTop, uHor, 0.55) * 0.92, uGlow * 1.12, lit); cl += uGlow * pow(sd, 5.0) * 0.35 * (1.0 - cov); g = mix(g, cl, cov * 0.88); }
+      gl_FragColor = vec4(g, 1.0); }`});
 const sky = new THREE.Mesh(new THREE.SphereGeometry(600, 32, 16), skyMat); sky.frustumCulled = false; scene.add(sky);
 { const envScene = new THREE.Scene(); envScene.add(new THREE.Mesh(new THREE.SphereGeometry(10, 32, 16), skyMat.clone()));
   envScene.add(new THREE.Mesh(new THREE.CircleGeometry(9, 32).rotateX(-Math.PI / 2).translate(0, -0.5, 0), new THREE.MeshBasicMaterial({color:0xa59372})));
@@ -592,6 +591,10 @@ float islE(vec2 p){ float e = -1e3;
     float R = base * (1.0 + 0.05 * sin(3.0 * th + sd) + 0.03 * sin(5.0 * th + 2.3 * sd) + 0.02 * sin(9.0 * th + 0.4 + sd));
     e = max(e, R - length(d)); }
   return e; }
+// the same distance with the creases between islands melted away: for the colour of open water only
+float islSoft(vec2 p){ float s = 0.0;
+  for (int i = 0; i < 4; i++){ vec2 d = (p - uIsl[i].xy); s += exp((min(uIsl[i].z, uIsl[i].w) * (1.0 - length(d / uIsl[i].zw))) / 9.0); }
+  return 9.0 * log(max(s, 1e-6)); }
 `;
 const T = {value:0};
 const TL = new THREE.TextureLoader();
@@ -810,7 +813,6 @@ function bakeSigns(quatOf){
   for (const n of Object.keys(info.text)) if (/^Sign_.*_[fb]$/.test(n)){ const r = signRight(n, quatOf(n)); if (r !== null) bakeRoadSign(n, r); }
   const PT = {t:'EXAM HALL', font:'800 168px Archivo', sp:'26px', max:0.62};
   textPlane('Pavilion_Sign', {w:1792, h:308, bg:creamBg('#efe1c3'), finish:'ink', lines:[{...PT, y:0.56}, {flank:PT, y:0.56, len:0.07}]});
-  textPlane('Sign_Future', {w:1024, h:320, bg:creamBg('#e8d9bb'), finish:'ink', lines:[{t:'More districts', font:'800 104px Archivo', y:0.37, sp:'5px', max:0.84}, {t:'are being built', font:'700 80px Figtree', y:0.72, max:0.8}]});
   textPlane('Award_Plaque', {w:1024, h:1152, bg:brassBg, finish:'enamel', inner:'#b8913f', wear:0.02, metal:0.8, rough:0.34, lines:[
     {border:12, inset:30}, {border:4, inset:56},
     {t:'EXECUTION', font:'800 150px Archivo', y:0.2, sp:'10px', max:0.78}, {t:'EXPERT', font:'800 150px Archivo', y:0.34, sp:'18px', max:0.7},
@@ -850,7 +852,7 @@ if (COVER_ART){ const art = new Image(); art.onload = () => { $('cover').style.s
   art.src = COVER_ART.wide;
   const artM = new Image(); artM.onload = () => $('cover').style.setProperty('--art-m', `url(${artM.src})`); artM.src = COVER_ART.narrow; }
 await Promise.all(['800 120px Archivo', '700 120px Archivo', '900 120px Archivo', '600 80px Figtree', '500 40px Figtree', '700 40px Figtree'].map(f => document.fonts.load(f))).catch(() => {});
-const ASSETS = ['tree_green', 'tree_orange', 'tree_yellow', 'bush', 'rocks', 'lamp_post', 'notice_board', 'bench', 'lecture_block', 'crate', 'signpost'];
+const ASSETS = ['lamp_post', 'notice_board', 'bench', 'lecture_block', 'crate', 'signpost'];
 const URLS = {info:A(`world/models/world.json?v=${V}`), world:A(`world/models/world.glb?v=${V}`), props:ASSETS.map(n => A(`world/models/props/${n}.glb?v=${V}`)),
   places:Object.fromEntries(['post', 'hall', 'ai'].map(n => [n, [A(`world/models/${n}.json?v=${V}`), A(`world/models/${n}.glb?v=${V}`)]]))};   // Masters' Union: the post office, the exam room, the AI Desk
 // a file missing from the assets domain (not uploaded yet) comes from this site's own public/ copy instead
@@ -860,9 +862,9 @@ const getFile = async u => { let res = null; try { res = await fetch(u); } catch
 const PRE = new Map();   // embedded: bytes downloaded ahead of the build
 if (EMBED){
   const all = [URLS.info, URLS.world, ...Object.values(URLS.places).flat(), ...URLS.props, AVATAR_FILES.model, AVATAR_FILES.mask];
-  const got = new Map(), size = new Map();
+  const got = new Map(), size = new Map(), ABOUT = 12.8e6;   // roughly what it all weighs, for honest progress before every file has said its size
   const tick = () => { let L = 0, T = 0; for (const u of all){ const t = size.get(u); if (t){ L += got.get(u) || 0; T += t; } }
-    if (size.size === all.length && T) setLoad(0.95 * L / T); };
+    setLoad(0.95 * Math.min(1, L / (size.size === all.length ? T : Math.max(T, ABOUT)))); };
   await Promise.all(all.map(async u => {
     const res = await getFile(u);
     size.set(u, +res.headers.get('content-length') || 1); const rd = res.body.getReader(), parts = []; let n = 0;
@@ -911,6 +913,9 @@ const [XI, XI_GLB] = await getPlace('hall');
     return Math.abs(x - 56.5) < 5 && Math.abs(z - 1.5) < 5 && o.c?.[2] === 0.45 || o.low || [[52, -9], [65, 1.5], [72.5, 2.4], [66.6, -0.4], [65.6, 3.4], [67.6, 3.4], [71.4, -7], [71.4, -5], [70.4, -7], [70.4, -5], [72.4, -7], [72.4, -5], [67.2, 10.2], [63.4, 11.4], [61, 9.4], [47.2, 8.2], [48.9, 8.2], [46.6, -1.6], [41.4, -4.4]].some(q => Math.hypot(q[0] - x, q[1] - z) < 0.06) || z > 7.6 && z < 10 && x > 58 && x < 65.5 && o.c?.[2] === 0.4; };
   info.obstacles = info.obstacles.filter(o => !dead(o)).concat(XI.obstacles); info.props = info.props.filter(q => !['vault', 'owl_scribe', 'desk_eye'].includes(q.asset));
   for (const [asset, x, z, yaw, h, r] of [['tree_green', 53.6, -8.0, 0.6, 4.3, 0.45], ['bush', 51.6, -7.3, 1.2, 0.9, 0.5], ['tree_orange', 68.6, -3.4, 2.1, 4.1, 0.45], ['bush', 67.0, -5.0, 0.4, 0.9, 0.5], ['tree_green', 68.8, 5.6, 1.1, 4.5, 0.45], ['bench', 67.2, 2.2, -1.57, 0.9, 0.6], ['tree_yellow', 63.2, 9.9, 0.2, 3.9, 0.45], ['bush', 47.6, 8.4, 2.2, 0.85, 0.5], ['rocks', 65.9, 9.4, 0.7, 0.6, 0.5]]){ info.props.push({asset, x, z, yaw, h}); info.obstacles.push({c:[x, z, r]}); } }
+// the empty "more districts" blocks and their fence: gone until there is something to say there
+{ for (const n of ['Future', 'Sign_Future', 'Sign_Future_Board']) N(n)?.removeFromParent();
+  info.obstacles = info.obstacles.filter(o => !o.b || !(o.b[0] === 75 && o.b[2] === 0.08 || [[84, -9], [86.5, 6.5], [76.5, 16.5]].some(q => q[0] === o.b[0] && q[1] === o.b[1]))); }
 const inBox = (x, z, b, hw, hd, oz = 0) => { const dx = x - b.x, dz = z - b.z, c = Math.cos(b.yaw), s = Math.sin(b.yaw), lx = dx * c - dz * s, lz = dx * s + dz * c - oz; return Math.max(Math.abs(lx) - hw, Math.abs(lz) - hd); };
 const segD = (x, z, a, b) => { const vx = b[0] - a[0], vz = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * vx + (z - a[1]) * vz) / (vx * vx + vz * vz))); return Math.hypot(x - a[0] - vx * t, z - a[1] - vz * t); };
 { const m = N('Isle_MU'), p = m.geometry.attributes.position, c = m.geometry.attributes.color, sm = (a, b, v) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -952,6 +957,12 @@ const water = new THREE.Mesh(new THREE.PlaneGeometry(1600, 1600).rotateX(-Math.P
         c = mix(c, vec3(0.10, 0.33, 0.45), smoothstep(8.0, 46.0, -e));
         float ripple = fbm(vW.xz * 0.9 + vec2(uTime * 0.05, uTime * 0.03));
         c *= 0.92 + 0.16 * ripple;
+        { float dist = length(cameraPosition - vW), near = exp(-dist * 0.012);
+          float es = mix(e, islSoft(vW.xz), smoothstep(1.0, 7.0, -e)); c = mix(vec3(0.46, 0.83, 0.74), vec3(0.09, 0.50, 0.58), smoothstep(0.2, 6.0, -es)); c = mix(c, vec3(0.055, 0.29, 0.43), smoothstep(6.0, 34.0, -es)); c *= mix(1.0, 0.9 + 0.2 * ripple, near);
+          vec2 cp = vW.xz * 0.75 + (vec2(vn2(vW.xz * 0.6 + uTime * 0.2), vn2(vW.xz * 0.6 + 7.0 - uTime * 0.17)) - 0.5) * 1.5; float ca = 1.0 - abs(vn2(cp + uTime * 0.12) - vn2(cp * 1.13 + 4.0 - uTime * 0.1)) * 2.4; ca = pow(clamp(ca, 0.0, 1.0), 9.0);
+          c += vec3(0.30, 0.32, 0.22) * ca * smoothstep(7.0, 0.4, -e) * near;
+          float band = -e - 0.55 - 0.35 * sin(uTime * 0.55 + vn2(vW.xz * 0.3) * 6.0); float fo = smoothstep(0.26, 0.0, abs(band)) * smoothstep(0.42, 0.7, fbm(vW.xz * 2.2 + uTime * 0.12)); fo += smoothstep(0.16, 0.0, abs(band - 1.25)) * smoothstep(0.52, 0.75, fbm(vW.xz * 2.8 - uTime * 0.1)) * 0.6;
+          c = mix(c, vec3(0.97, 0.98, 0.95), clamp(fo, 0.0, 1.0) * 0.85 * step(0.0, -e)); }
         diffuseColor.rgb = toLin(c);
         diffuseColor.a = mix(0.3, 1.0, smoothstep(0.3, 4.5, -e));`)
       .replace('#include <normal_fragment_maps>', `
@@ -959,6 +970,7 @@ const water = new THREE.Mesh(new THREE.PlaneGeometry(1600, 1600).rotateX(-Math.P
         float n0 = fbm(q + t2), nx = fbm(q + vec2(ee, 0.0) + t2), nz = fbm(q + vec2(0.0, ee) + t2);
         float n1 = fbm(q * 2.7 - t2 * 1.3), nx1 = fbm(q * 2.7 + vec2(ee, 0.0) - t2 * 1.3), nz1 = fbm(q * 2.7 + vec2(0.0, ee) - t2 * 1.3);
         vec3 gw = vec3((n0 - nx) + 0.5 * (n1 - nx1), 0.0, (n0 - nz) + 0.5 * (n1 - nz1)) * 0.9;
+        { float dd = length(cameraPosition - vW); float sw = vn2(vW.xz * 0.22 + uTime * 0.18), swx = vn2((vW.xz + vec2(0.4, 0.0)) * 0.22 + uTime * 0.18), swz = vn2((vW.xz + vec2(0.0, 0.4)) * 0.22 + uTime * 0.18); gw = gw * 0.55 * exp(-dd * 0.028) + vec3(sw - swx, 0.0, sw - swz) * 0.8 * exp(-dd * 0.011); }
         normal = normalize(normal + (viewMatrix * vec4(gw, 0.0)).xyz);`);
   };
   return m; })());
@@ -1004,6 +1016,7 @@ function groundMaterial(){
       float pk = smoothstep(0.42 + wob, 0.6 + wob, vMask.g);
       float mossN = fbm(p * 0.85 + 4.0) * 0.75 + vn2(p * 3.1) * 0.25;
       float moss = smoothstep(0.52, 0.61, mossN + edge * 0.25 - vMask.b * 0.25);
+      { float lush = smoothstep(0.26, 0.5, mossN + edge * 0.2 - vMask.b * 0.16); moss = max(moss, lush); grass = mix(grass, vec3(dot(grass, Lw)) * vec3(1.02, 1.12, 0.62), 0.55) * vec3(0.98, 0.94, 0.9); soil *= vec3(0.93, 0.86, 0.78); }
       vec3 c = mix(soil, grass, moss);
       c = mix(c, dirt, smoothstep(0.2, 0.7, vMask.b) * 0.8 * (1.0 - moss * 0.6));
       c = mix(c, road, rk);
@@ -1039,7 +1052,7 @@ world.traverse(o => {
   }
 });
 await STEP('the award trophy');
-// ------------------------------------------------------------ the award trophy: polished gold with its own studio reflections, a spotlight and glints
+// ------------------------------------------------------------ the award trophy: satin gold with its own studio reflections, a soft lamp and a rare glint
 const GOLD = {sparks:[], t:0};
 {
   const es = new THREE.Scene(); es.add(new THREE.Mesh(new THREE.SphereGeometry(10, 32, 16), skyMat.clone()));
@@ -1049,18 +1062,19 @@ const GOLD = {sparks:[], t:0};
   const env = new THREE.PMREMGenerator(r).fromScene(es, 0.015).texture;
   const tro = N('Award_Trophy');
   if (tro){
-    tro.material = new THREE.MeshPhysicalMaterial({color:new THREE.Color('#f2b93b'), metalness:1, roughness:0.17, envMap:env, envMapIntensity:1.7,
-      clearcoat:0.5, clearcoatRoughness:0.08, emissive:new THREE.Color('#3a2306'), emissiveIntensity:0.35});
+    tro.material = new THREE.MeshPhysicalMaterial({color:new THREE.Color('#f2b93b'), metalness:1, roughness:0.42, envMap:env, envMapIntensity:0.8,
+      emissive:new THREE.Color('#3a2306'), emissiveIntensity:0.25});
     tro.castShadow = true;
     const [ax, az] = info.award, top = info.islH + 1.64;
-    const spot = new THREE.SpotLight(0xffe2a8, 26, 7, 0.42, 0.6, 1.6); spot.position.set(ax - 1.4, top + 4.2, az + 0.9); spot.target.position.set(ax, top + 0.6, az); scene.add(spot, spot.target);
+    const spot = new THREE.SpotLight(0xffe2a8, 7, 7, 0.42, 0.6, 1.6); spot.position.set(ax - 1.4, top + 4.2, az + 0.9); spot.target.position.set(ax, top + 0.6, az); scene.add(spot, spot.target);
+    GOLD.spot = spot; GOLD.tro = tro;
     const cv = document.createElement('canvas'); cv.width = cv.height = 64; const g = cv.getContext('2d');
     const rg = g.createRadialGradient(32, 32, 0, 32, 32, 32); rg.addColorStop(0, 'rgba(255,255,240,1)'); rg.addColorStop(0.18, 'rgba(255,236,170,.75)'); rg.addColorStop(1, 'rgba(255,220,120,0)');
     g.fillStyle = rg; g.fillRect(0, 0, 64, 64); g.fillStyle = 'rgba(255,255,245,.95)';
     for (const [w, h] of [[2.2, 30], [30, 2.2]]){ g.beginPath(); g.ellipse(32, 32, w, h, 0, 0, Math.PI * 2); g.fill(); }
     const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
     const spots = [[0.3, 0.95, 0.05], [-0.22, 0.82, 0.18], [0.12, 1.1, -0.28], [0.34, 0.6, 0.2], [-0.05, 1.21, 0.02], [0.1, 0.36, 0.09], [-0.3, 1.02, -0.12]];
-    for (let i = 0; i < 4; i++){
+    for (let i = 0; i < 1; i++){
       const sp = new THREE.Sprite(new THREE.SpriteMaterial({map:tex, blending:THREE.AdditiveBlending, depthWrite:false, transparent:true, opacity:0, fog:false}));
       sp.renderOrder = 5; scene.add(sp); GOLD.sparks.push({sp, t:-i * 0.9 - Math.random(), spots, ax, az, top});
     }
@@ -1069,9 +1083,9 @@ const GOLD = {sparks:[], t:0};
 function updateGold(dt){
   for (const k of GOLD.sparks){
     k.t += dt; const life = 0.75;
-    if (k.t > life){ k.t = -(0.6 + Math.random() * 2.2); const p = k.spots[(Math.random() * k.spots.length) | 0]; k.sp.position.set(k.ax + p[0], k.top + p[1], k.az + p[2]); k.rot = Math.random() * 0.8; }
-    const u = k.t > 0 ? k.t / life : 0, a = Math.sin(Math.PI * u), sz = 0.05 + 0.32 * a;
-    k.sp.material.opacity = a; k.sp.material.rotation = (k.rot || 0) + u * 0.9; k.sp.scale.set(sz, sz, 1);
+    if (k.t > life){ k.t = -(4 + Math.random() * 4); const p = k.spots[(Math.random() * k.spots.length) | 0]; k.sp.position.set(k.ax + p[0], k.top + p[1], k.az + p[2]); k.rot = Math.random() * 0.8; }
+    const u = k.t > 0 ? k.t / life : 0, a = Math.sin(Math.PI * u), sz = 0.04 + 0.16 * a;
+    k.sp.material.opacity = a * 0.55; k.sp.material.rotation = (k.rot || 0) + u * 0.9; k.sp.scale.set(sz, sz, 1);
   }
 }
 await STEP('islands + signs');
@@ -1193,16 +1207,14 @@ const PROP_MESH = {};
     for (const p of list){ let best = 0, bd = Infinity;
       info.islands.forEach((I, k) => { const d = Math.hypot((p.x - I.cen[0]) / I.a, (p.z - I.cen[1]) / I.b); if (d < bd){ bd = d; best = k; } });
       if (!byIsle.has(best)) byIsle.set(best, []); byIsle.get(best).push(p); }
-    const cast = !/bush|rocks/.test(name);   // low clutter: its shadow is barely visible, its cost isn't
     PROP_MESH[name] = P.parts.flatMap(({geo, m}) => [...byIsle.values()].map(group => {
       const im = new THREE.InstancedMesh(geo, m, group.length);
       group.forEach((p, i) => {
         let s = p.h; if (name === 'lecture_block') s = 11.2 / P.aspect;
-        const sink = /tree|bush|rocks/.test(name) ? 0.06 : 0.02;
-        m4.compose(v.set(p.x, groundY(p.x, p.z) - sink, p.z), q.setFromAxisAngle(up, p.yaw + (ASSET_YAW[name] || 0)), sc.setScalar(s));
+        m4.compose(v.set(p.x, groundY(p.x, p.z) - 0.02, p.z), q.setFromAxisAngle(up, p.yaw + (ASSET_YAW[name] || 0)), sc.setScalar(s));
         im.setMatrixAt(i, m4);
       });
-      im.castShadow = cast; im.receiveShadow = true; im.computeBoundingSphere(); scene.add(im); return im;
+      im.castShadow = im.receiveShadow = true; im.computeBoundingSphere(); scene.add(im); return im;
     }));
   }
 }
@@ -1522,7 +1534,7 @@ function seeThrough(m){
 for (const m of new Set(Object.values(PROP_MESH).flat().map(im => im.material))) seeThrough(m);   // batches share materials: patch each once
 world.traverse(o => { if (!o.isMesh || /^Isle_|^Bridge$|^Gateway|^Ai_Cable|^Ai_Screen|^Crate|^Letter|^Rope_|^Checker|^Exam_Flag|^Lap_|^Bell$/.test(o.name)) return; for (const m of Array.isArray(o.material) ? o.material : [o.material]) if (!m.transparent) seeThrough(m); });
 const tmpA = new THREE.Vector3(), tmpB = new THREE.Vector3(), occRay = new THREE.Raycaster();
-const OCC = [...['Pavilion', 'Pavilion_Roof', 'Gate', 'Award_Plinth', 'Future', 'Wall_Body', 'Server_Body'].map(N).filter(Boolean), ...(() => { const m = new THREE.MeshBasicMaterial(), a = new THREE.Mesh(new THREE.BoxGeometry(6.4, 4.6, 4.8), m), b = new THREE.Mesh(new THREE.CylinderGeometry(2.3, 2.3, 5.6, 16), m);   // cheap stand-ins, never drawn
+const OCC = [...['Pavilion', 'Pavilion_Roof', 'Gate', 'Award_Plinth', 'Wall_Body', 'Server_Body'].map(N).filter(Boolean), ...(() => { const m = new THREE.MeshBasicMaterial(), a = new THREE.Mesh(new THREE.BoxGeometry(6.4, 4.6, 4.8), m), b = new THREE.Mesh(new THREE.CylinderGeometry(2.3, 2.3, 5.6, 16), m);   // cheap stand-ins, never drawn
     a.position.set(PI.post.x, 2.7, PI.post.z); a.rotation.y = PI.post.yaw; b.position.set(PI.archive.x, 3.2, PI.archive.z); for (const o of [a, b]){ o.visible = false; o.updateMatrixWorld(true); } return [a, b]; })(), ...(PROP_MESH.lecture_block || [])];
 function updateCamera(dt){
   // auto-follow behind him while walking a path (click / tour), never fighting the user's own look
@@ -1566,7 +1578,7 @@ addEventListener('keydown', e => {
   if (k === ' ' && state === 'play' && !e.repeat){ if (EM.seat) standUp(); else P.wantJump = true; }
   if (k === 't' && state === 'play') tour.on ? endTour() : startTour();
   if (k === 'j' && state === 'play') toggleJournal();
-  if (state === 'play' && !e.repeat && k >= '1' && k <= String(EMOTES.length)) emote(EMOTES[+k - 1].id);
+  if (state === 'play' && !e.repeat && k >= '1' && k <= String(EMOTES.length)) emote(EMOTES[+k - 1]);
   if (k === 'g' && state === 'play') WAY.guide = !WAY.guide;
   if (MAP.on && ['escape', 'm', 'w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)){ toggleMap(false); return; }
   if (k === 'm' && state === 'play' && !e.repeat){ toggleMap(true); return; }
@@ -2303,13 +2315,12 @@ await STEP('tour');
 const TIP = {el:$('tip'), on:null, timer:0, pressT:0, held:false};
 function tipCopy(el, t, sub){ el.dataset.tip = t; el.dataset.sub = sub; el.setAttribute('aria-label', t); if (TIP.on === el) showTip(el); }
 function showTip(el){
-  const box = el.closest('#top, #emotes, #quest') || el; // no tips for controls still faded out behind the cover
+  const box = el.closest('#top, #quest') || el; // no tips for controls still faded out behind the cover
   if (+getComputedStyle(box).opacity < 0.5) return;
   const t = TIP.el, r = el.getBoundingClientRect(), touch = matchMedia('(pointer:coarse)').matches;
   t.querySelector('b').textContent = el.dataset.tip; t.querySelector('small').textContent = el.dataset.sub || '';
   const k = t.querySelector('kbd'); k.textContent = el.dataset.key || ''; k.hidden = touch || !el.dataset.key;
-  const col = el.parentElement.id === 'emotes' && getComputedStyle(el.parentElement).flexDirection === 'column';
-  const side = col ? 'left' : r.top < innerHeight * 0.45 ? 'below' : 'above';
+  const side = r.top < innerHeight * 0.45 ? 'below' : 'above';
   t.dataset.side = side; t.classList.add('on'); t.setAttribute('aria-hidden', 'false'); TIP.on = el;
   const w = t.offsetWidth, h = t.offsetHeight, gap = 10, pad = 8;
   let x, y;
@@ -2418,6 +2429,13 @@ await STEP('opening');
 // ------------------------------------------------------------ opening: at the gate, he turns, the camera swings behind him
 let state = 'ready', introT = 0, reportReady = null;
 const INTRO_CAM = {pos:[info.spawn[0] - 4.6, 1.55, info.spawn[1] + 1.5], tgt:[info.spawn[0] + 1.6, 2.15, info.spawn[1] - 0.2], fov:40};
+// Arriving through the drawing (?enter=gate): stand exactly where the pencil drawing of the gate was made from, cropped the
+// way the site crops the drawing (1920x1080, "cover"), so the lines sit on the real gate when the colour comes in.
+const GATE_IN = EMBED && new URLSearchParams(location.search).get('enter') === 'gate';
+if (GATE_IN){ INTRO_CAM.pos = [-22.6, 2.28, 4.15]; INTRO_CAM.tgt = [-11.8, 2.38, 1.38];
+  const fit = () => { const s = Math.max(innerWidth / 1920, innerHeight / 1080); INTRO_CAM.fov = 2 * Math.atan(Math.tan(20 * Math.PI / 180) * innerHeight / s / 1080) * 180 / Math.PI; if (C.override && state !== 'play') C.override.fov = INTRO_CAM.fov; };
+  setTimeout(fit); INTRO_CAM.fov = 2 * Math.atan(Math.tan(20 * Math.PI / 180) * innerHeight / Math.max(innerWidth / 1920, innerHeight / 1080) / 1080) * 180 / Math.PI; addEventListener('resize', fit);
+  P.pos.set(-15.65, 0, 2.02); P.yaw = Math.PI / 2 - 0.08; }
 C.override = {...INTRO_CAM, k:1};
 // chapter titles: shown over the scene, timed in game time
 const CH = {t:0, seen:new Set()};
@@ -2437,6 +2455,12 @@ const introEvents = [
   [INTRO_GO + 0.4, () => { C.swing = {t:0, from:C.override}; }],
   [INTRO_GO + 3.1, () => enterPlay()],
 ];
+if (GATE_IN && matchMedia('(prefers-reduced-motion: reduce)').matches) introEvents.splice(0, Infinity, [0.4, () => { C.yaw = Math.PI / 2 + Math.PI; C.init = false; enterPlay(); }]);
+else if (GATE_IN) introEvents.splice(0, Infinity,   // he was just drawn: one step, the camera comes in behind him, and it's yours
+  [0.30, () => { goTo(info.spawn[0] + 1.7, info.spawn[1], null, false); C.yaw = Math.PI / 2 + Math.PI; }],
+  [1.20, () => { C.swing = {t:0, from:C.override}; chapter('Chapter one', 'The Gate', 'GNDEC, Ludhiana · 2021', 1.7); }],
+  [3.20, () => enterPlay()]);
+if (GATE_IN) addEventListener('keydown', e => { if (state === 'intro' && /^(Key[WASD]|Arrow)/.test(e.code)) enterPlay(); }, true);   // already walking? then it's yours now
 let introI = 0;
 function updateIntro(dt){
   introT += dt;
@@ -2450,7 +2474,7 @@ function enterPlay(){
   $('top').classList.add('on'); $('plate').classList.add('on'); $('hint').classList.add('on'); if (COARSE) showTouch();
   setTimeout(() => $('hint').classList.remove('on'), 9000);
   say('Follow the glowing trail to the lights. Press E at anything you find, or T for the tour.', 4.2);
-  $('quest').classList.add('on'); $('emotes').classList.add('on');
+  $('quest').classList.add('on');
 }
 av.play('idle', 0); P.pos.y = groundY(P.pos.x, P.pos.z); av.root.position.copy(P.pos); av.root.rotation.y = P.yaw;
 setLoad(1, HANDOFF ? 'Here we go' : 'Begin the walk');
@@ -2465,7 +2489,7 @@ if (EMBED){
   addEventListener('message', e => {
     if (e.origin !== PARENT || !e.data || landed) return;
     if (e.data.type === 'site:where') report();
-    if (e.data.type === 'site:landed'){ landed = true; av.root.visible = true; $('cover').classList.add('go', 'gone'); state = 'intro'; introT = 0; }
+    if (e.data.type === 'site:landed'){ landed = true; av.root.visible = true; $('cover').classList.add('go', 'gone'); state = 'intro'; introT = 0; C.init = false; }
   });
   reportReady = () => { PRE.clear(); report(); };   // sent once the first frame has rendered (end of the build)
 } else { // he looks up from the laptop: stands, and either waves you in (direct visit) or walks you straight in (hand-off)
@@ -2504,12 +2528,13 @@ composer.addPass(new RenderPass(scene, cam));
 const gtao = new GTAOPass(scene, cam, innerWidth, innerHeight);
 gtao.updateGtaoMaterial({radius:0.4, distanceExponent:1.4, thickness:1.0, scale:1.0, samples:12}); gtao.blendIntensity = 0.8;
 composer.addPass(gtao); gtao.enabled = !COARSE;
+{ const size = gtao.setSize.bind(gtao); gtao.setSize = (w, h) => size(Math.round(w * 0.65), Math.round(h * 0.65)); }   // it's a soft shade: two thirds of the pixels each way looks the same and costs half
 { const render = gtao.render.bind(gtao);   // keep glow sprites / smoke out of the AO depth pass (else they darken as solid quads)
   gtao.render = (...args) => { const fx = SIM.fx, was = fx.map(o => o.visible); fx.forEach(o => o.visible = false); render(...args); fx.forEach((o, i) => o.visible = was[i]); }; }
-const grade = new ShaderPass({uniforms:{tDiffuse:{value:null}, uTint:{value:new THREE.Vector3(1.04, 1.0, 0.92)}}, vertexShader:'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-  fragmentShader:`uniform sampler2D tDiffuse; uniform vec3 uTint; varying vec2 vUv;
+const grade = new ShaderPass({uniforms:{tDiffuse:{value:null}, uSat:{value:1.28}, uTint:{value:new THREE.Vector3(1.04, 1.0, 0.92)}}, vertexShader:'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+  fragmentShader:`uniform sampler2D tDiffuse; uniform float uSat; uniform vec3 uTint; varying vec2 vUv;
     void main(){ vec4 c = texture2D(tDiffuse, vUv); vec3 col = c.rgb; float l = dot(col, vec3(0.299, 0.587, 0.114));
-      col = mix(vec3(l), col, 0.9) * uTint;
+      col = mix(vec3(l), col, uSat) * mix(vec3(1.0), uTint, 0.6); col = 0.18 * pow(max(col, 0.0) / 0.18, vec3(1.34)); float hi = smoothstep(0.03, 0.75, l); col *= mix(vec3(0.93, 0.99, 1.10), vec3(1.05, 1.0, 0.94), hi);
       vec2 d = vUv - 0.5; col *= 1.0 - dot(d, d) * 0.5;
       gl_FragColor = vec4(col, c.a); }`});
 composer.addPass(grade); composer.addPass(new OutputPass());
@@ -2593,15 +2618,9 @@ function updateCheer(){
 }
 
 await STEP('emotes');
-// ------------------------------------------------------------ emotes: 1–5 (standing ones turn him to face you; the seated ones bring the crate or laptop)
-const EMOTES = [{id:'wave', label:'Wave', icon:'hand', sub:'Say hi to whoever is watching.'},
-  {id:'cheer', label:'Cheer', icon:'star', sub:'For small wins and green builds.'},
-  {id:'think', label:'Think', icon:'bulb', sub:'The face before every good idea.'},
-  {id:'sit', label:'Sit down', icon:'crate', sub:'Pull up a crate. Press again to stand.'},
-  {id:'code', label:'Open the laptop', icon:'code', sub:'Ship something, right here. Press again to close it.'}];
+// ------------------------------------------------------------ emotes: keys 1–5, no buttons on screen (standing ones turn him to face you; the seated ones bring the crate or laptop)
+const EMOTES = ['wave', 'cheer', 'think', 'sit', 'code'];
 const EM = {seat:null, q:null};
-$('emotes').innerHTML = EMOTES.map((e, i) => `<button data-e="${e.id}" aria-label="${e.label}" data-tip="${e.label}" data-sub="${e.sub}" data-key="${i + 1}">${iconSVG(e.icon)}<kbd>${i + 1}</kbd></button>`).join('');
-$('emotes').querySelectorAll('button').forEach(b => b.addEventListener('click', () => { emote(b.dataset.e); b.blur(); }));
 function faceCamera(){ P.faceYaw = Math.atan2(cam.position.x - P.pos.x, cam.position.z - P.pos.z); }
 function seq(clip, cb){ const a = av.actions[clip]; av.play(clip, 0.3); EM.q = {t:a ? a.getClip().duration - 0.06 : 0.5, cb}; }
 function emote(id){
@@ -2614,14 +2633,13 @@ function emote(id){
     if (id === 'wave'){ gesture('wave', 2.4); feel('happy', 'smile', 2.4); }
     if (id === 'cheer'){ gesture('cheer', 2.6); feel('laugh', 'star', 2.6); }
     if (id === 'think'){ if (gestureOn) endGesture(); feel('thinking', 'dots', 3.4, {t:1.9, icon:'bulb', expr:'happy'}); }
-    markEmotes(id); return;
+    return;
   }
   const want = {sit:'sit-idle', code:'type', coffee:'sip'}[id];
   if (EM.seat === 'up' || EM.seat === 'down') return;
   if (EM.seat === want){ standUp(); return; }
   if (!EM.seat){ if (gestureOn) endGesture(); P.speed = 0; faceCamera(); P.locked = true; EM.seat = 'down'; seq('stand-to-sit', () => toSeat(want)); }
   else toSeat(want);
-  markEmotes(id);
 }
 function toSeat(want){
   if (want === 'type'){ EM.seat = 'down'; seq('sit-to-type', () => { av.play('type', 0.25); EM.seat = 'type'; }); feel('focused', 'code', 3.0); return; }
@@ -2629,11 +2647,10 @@ function toSeat(want){
   if (want === 'sip') feel('content', 'cup', 3.0); else feel('content', 'content', 2.4);
 }
 function standUp(after = null){
-  if (!EM.seat || EM.seat === 'up') return; EM.seat = 'up'; endFeel(); markEmotes(null);
+  if (!EM.seat || EM.seat === 'up') return; EM.seat = 'up'; endFeel();
   seq('sit-to-stand', () => { EM.seat = null; P.locked = false; av.play('idle', 0.3); if (after) after(); });
 }
-function resetEmote(){ if (EM.seat){ EM.seat = null; EM.q = null; P.locked = false; av.play('idle', 0.25); } markEmotes(null); }
-function markEmotes(id){ $('emotes').querySelectorAll('button').forEach(b => b.classList.toggle('cur', b.dataset.e === id && ['sit', 'code', 'coffee'].includes(id))); }
+function resetEmote(){ if (EM.seat){ EM.seat = null; EM.q = null; P.locked = false; av.play('idle', 0.25); } }
 function updateEmote(dt){
   if (EM.q){ EM.q.t -= dt; if (EM.q.t <= 0){ const cb = EM.q.cb; EM.q = null; cb(); } }
   if (EM.seat && EM.seat !== 'up' && EM.seat !== 'down'){
@@ -2754,15 +2771,15 @@ await STEP('the day passing');
 // Only colours and light levels move: no new lights, no shader rebuilds, nothing to download. It never gets darker than blue hour,
 // so every sign stays readable. ?time=morning|noon|golden|dusk|dawn holds one look (for screenshots); the clock runs only while you play.
 const DAY_KEYS = (() => {
-  const k = (t, sun, sp, el, az, top, hor, glow, hs, hg, hp, haze, env, lamp, tint) => ({t, sun:new THREE.Color(sun), sp, el, az, top:new THREE.Color(top), hor:new THREE.Color(hor), glow:new THREE.Color(glow),
-    hs:new THREE.Color(hs), hg:new THREE.Color(hg), hp, haze:new THREE.Color(haze), env, lamp, tint:new THREE.Vector3(...tint)});
-  const morning = [0x0, '#ffd6a0', 3.3, 24.8, 31, '#79a9d6', '#ece6da', '#fff0d6', '#c9dcff', '#8a7352', 0.6, '#e5e3da', 0.55, 0, [1.04, 1.0, 0.92]];
-  const dusk = ['#ff7e5c', 0.95, 9, -58, '#2c3f6c', '#c98a80', '#ff9a70', '#6c7cbc', '#463c4a', 0.95, '#7f86a6', 0.28, 1, [0.92, 0.96, 1.09]];
+  const k = (t, sun, sp, el, az, top, hor, glow, hs, hg, hp, haze, env, lamp, tint, sat) => ({t, sun:new THREE.Color(sun), sp, el, az, top:new THREE.Color(top), hor:new THREE.Color(hor), glow:new THREE.Color(glow),
+    hs:new THREE.Color(hs), hg:new THREE.Color(hg), hp, haze:new THREE.Color(haze), env, lamp, tint:new THREE.Vector3(...tint), sat});
+  const morning = [0x0, '#ffd6a0', 3.3, 24.8, 31, '#79a9d6', '#ece6da', '#fff0d6', '#c9dcff', '#8a7352', 0.6, '#e5e3da', 0.55, 0, [1.04, 1.0, 0.92], 1.28];
+  const dusk = ['#ff9678', 0.95, 9, -58, '#2c3f6c', '#c98a80', '#ff9a70', '#6c7cbc', '#463c4a', 0.95, '#7f86a6', 0.28, 1, [0.92, 0.96, 1.09], 0.98];
   return [k(...morning),
-    k(75, '#fff0da', 3.6, 48, 5, '#5f9edb', '#e4eaeb', '#fffaf0', '#d2e2ff', '#8a7352', 0.68, '#e0e6e7', 0.6, 0, [1.02, 1.0, 0.95]),
-    k(165, '#ffb06a', 3.0, 15, -38, '#86a3c6', '#f2cd9c', '#ffc27a', '#e6caa8', '#7a5a3e', 0.55, '#edd5b3', 0.45, 0.25, [1.08, 0.99, 0.86]),
+    k(75, '#fff0da', 3.6, 48, 5, '#5f9edb', '#e4eaeb', '#fffaf0', '#d2e2ff', '#8a7352', 0.68, '#e0e6e7', 0.6, 0, [1.02, 1.0, 0.95], 1.26),
+    k(165, '#ffb06a', 3.0, 15, -38, '#86a3c6', '#f2cd9c', '#ffc27a', '#e6caa8', '#7a5a3e', 0.55, '#edd5b3', 0.45, 0.25, [1.08, 0.99, 0.86], 1.02),
     k(225, ...dusk), k(285, ...dusk),
-    k(345, '#ffc6a8', 1.9, 10, 52, '#6c87b8', '#efc7bd', '#ffd0b8', '#aab5dc', '#6e5a4c', 0.65, '#d8cfd3', 0.4, 0.5, [1.03, 0.98, 0.97]),
+    k(345, '#ffc6a8', 1.9, 10, 52, '#6c87b8', '#efc7bd', '#ffd0b8', '#aab5dc', '#6e5a4c', 0.65, '#d8cfd3', 0.4, 0.5, [1.03, 0.98, 0.97], 1.1),
     k(400, ...morning.slice(1))];
 })();
 const DAY = {t:0, len:400, hold:{morning:0, noon:75, golden:165, dusk:255, dawn:345}[new URLSearchParams(location.search).get('time')] ?? null, lamp:0};
@@ -2786,9 +2803,9 @@ function updateDay(dt){
   SUN_DIR.set(Math.cos(el) * Math.sin(az), Math.sin(el), Math.cos(el) * Math.cos(az));   // the sky's sun glow and the shadow direction both read this
   const U = skyMat.uniforms; U.uTop.value.lerpColors(A.top, B.top, f); U.uHor.value.lerpColors(A.hor, B.hor, f); U.uGlow.value.lerpColors(A.glow, B.glow, f);
   hemi.color.lerpColors(A.hs, B.hs, f); hemi.groundColor.lerpColors(A.hg, B.hg, f); hemi.intensity = L(A.hp, B.hp);
-  scene.fog.color.lerpColors(A.haze, B.haze, f); scene.environmentIntensity = L(A.env, B.env);
-  grade.uniforms.uTint.value.lerpVectors(A.tint, B.tint, f);
-  const lamp = DAY.lamp = L(A.lamp, B.lamp);
+  scene.fog.color.lerpColors(A.haze, B.haze, f).lerp(U.uHor.value, 0.55); scene.environmentIntensity = L(A.env, B.env);
+  grade.uniforms.uTint.value.lerpVectors(A.tint, B.tint, f); grade.uniforms.uSat.value = L(A.sat, B.sat);
+  const lamp = DAY.lamp = L(A.lamp, B.lamp); U.uDeep.value = 1 - 0.75 * lamp;
   for (const m of LAMP_MATS) m.emissiveIntensity = 1.3 + lamp * 2.4;
   for (const h of HALOS){ h.visible = lamp > 0.02; h.material.opacity = lamp * (0.9 + 0.08 * Math.sin(time * 2.3 + h.position.x)); }
 }
@@ -2911,6 +2928,7 @@ function updateIsles(dt){
 function frame(dt){
   time += dt; T.value = time;
   if (state === 'intro') updateIntro(dt);
+  LK.update(dt, time, cam); skyMat.uniforms.uClock.value = time;
   updatePlayer(dt);
   av.update(dt, cam);
   PJ.update(dt); XJ.update(dt); AJ.update(dt);
@@ -2928,19 +2946,45 @@ function adapt(dt){   // drop AO, then resolution, if the machine struggles
     if (fps < 40 && qualityStep === 0 && gtao.enabled){ gtao.enabled = false; qualityStep = 1; }
     else if (fps < 34 && qualityStep <= 1){ PR = 1; r.setPixelRatio(PR); resize(); qualityStep = 2; } }
 }
-window.__w = {PJ, PI, XJ, XI, AJ, AI, DAY, tour, sketchHTML, SIM, THREE, av, cam, scene, world, info, P, C, groundY, walkable, astar, goTo, gtao, composer, STATIONS, PROTO, PROP_MESH, ASSET_YAW,
+await STEP('trees, meadow, rocks');
+const LK = applyLook({scene, r, info, placements, groundY, groundBase, maskAt, blocked, T, SUN_DIR, composer, grade, seeThrough, detailMat, TX, N, COARSE, STATIONS});
+SIM.fx.push(...LK.soft);
+window.__w = {LK, PJ, PI, XJ, XI, AJ, AI, DAY, tour, sketchHTML, SIM, THREE, av, cam, scene, world, info, P, C, groundY, groundBase, walkable, astar, goTo, gtao, composer, STATIONS, PROTO, PROP_MESH, ASSET_YAW,
+  HALOS, LAMP_MATS, GOLD, WAY, SEE, r, skyMat, grade, sun, hemi, haloTexD, SUN_DIR, updateDay, frame,
   step(secs, dt = 1 / 30){ for (let t = 0; t < secs; t += dt) frame(dt); },
   view(pos, tgt, fov){ C.override = pos ? {pos, tgt, fov, k:1} : null; C.init = false; },
+  snapView(pos, tgt, fov = 38){
+    C.override = {pos:[...pos], tgt:[...tgt], fov, k:1}; C.pos.set(...pos); C.tgt.set(...tgt); C.init = true;
+    cam.position.set(...pos); cam.lookAt(...tgt); if (Math.abs(cam.fov - fov) > 0.001){ cam.fov = fov; cam.updateProjectionMatrix(); }
+    sky.position.copy(cam.position);
+  },
+  setCinema(on = true, w = 1920, h = 1080){
+    const hideIds = ['cover','stage','leave','plate','top','hint','prompt','bubble','mood','quest','tip','isles','mapbar','wp','card','job','tourbar','fade','bars','chapter','skipIntro','journal','joy','jumpBtn'];
+    for (const id of hideIds){ const el = $(id); if (el) el.style.display = on ? 'none' : ''; }
+    if (on){
+      state = 'play'; WAY.guide = false;
+      for (const b of Object.values(WAY.beacons)) b.grp.visible = false;
+      if (WAY.dots) WAY.dots.visible = false; if (WAY.ring) WAY.ring.visible = false;
+      SEE.on.value = 0;
+      PR = 1; r.setPixelRatio(1); r.setSize(w, h, false);
+      composer.setSize(w, h); gtao.setSize(w, h); LK.bloom.setSize(w, h);
+      cam.aspect = w / h; cam.updateProjectionMatrix();
+      canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
+      gtao.enabled = true; LK.bloom.enabled = true;
+    }
+  },
   tele(x, z, yaw = P.yaw){ P.pos.set(x, groundY(x, z), z); P.yaw = yaw; P.path = null; C.yaw = yaw + Math.PI; C.init = false; },
   begin(){ $('cover').classList.add('gone'); state = 'intro'; introT = 0; }, play(){ $('cover').classList.add('gone'); state = 'intro'; introT = INTRO_GO - 0.1; introI = introEvents.findIndex(e => e[0] >= INTRO_GO - 0.1); },
-  get state(){ return state; }, set state(v){ state = v; }};
+  get state(){ return state; }, set state(v){ state = v; }, get time(){ return time; }, set time(v){ time = v; T.value = v; }};
 const clock = new THREE.Clock();
 // Embedded, the frame is nearly invisible until the site shows it, so it gets no animation frames: render the first
 // one ourselves, here behind the site's clouds, so every shader (shadows and post passes too) is compiled before we're seen.
-if (EMBED){ await STEP('compile'); try { await r.compileAsync(scene, cam); } catch {}
+if (EMBED){ await STEP('compile'); // the passes draw into a buffer, not the screen, and that changes every shader: prepare them for the buffer, or the first frame builds them all again
+  try { r.setRenderTarget(composer.readBuffer); const ready = r.compileAsync(scene, cam); r.setRenderTarget(null); await ready; } catch { r.setRenderTarget(null); }
   await STEP('first frame'); cam.position.set(...INTRO_CAM.pos); cam.lookAt(...INTRO_CAM.tgt); cam.fov = INTRO_CAM.fov; cam.updateProjectionMatrix();
   composer.render(1 / 60); await STEP('ready'); reportReady && reportReady(); }
-(function loop(){ const dt = Math.min(clock.getDelta(), 0.05); frame(dt); if (state !== 'ready') adapt(dt); requestAnimationFrame(loop); })();
+if (!CAPTURE) (function loop(){ const dt = Math.min(clock.getDelta(), 0.05); frame(dt); if (state !== 'ready') adapt(dt); requestAnimationFrame(loop); })();
+else { window.__cinemaReady = true; }
 </script>
 </body>
 </html>

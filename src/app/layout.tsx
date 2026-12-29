@@ -10,6 +10,7 @@ import { SiteHeader } from "@/components/site/header";
 import { SiteFooter } from "@/components/site/footer";
 import { TerminalMount } from "@/components/terminal/terminal-mount";
 import { AvatarDockMount } from "@/components/avatar-dock/avatar-dock-mount";
+import { WorldWayMount } from "@/components/world-way/world-way-mount";
 import { JsonLd } from "@/components/seo/json-ld";
 import { siteGraph, BASE_URL } from "@/lib/seo";
 
@@ -136,6 +137,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {/* Waving avatar that invites desktop visitors into the 3D version.
             Phones get the header link and an in-page invite instead. */}
         <AvatarDockMount />
+
+        {/* Links to the 3D version open through a pencil drawing of the gate. */}
+        <WorldWayMount />
       </body>
     </html>
   );

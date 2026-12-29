@@ -29,6 +29,7 @@ export function HeroPortrait() {
 
   return (
     <div
+      data-pencil-pocket // the pencil that draws the way into the 3D version comes out of this pocket
       className="relative aspect-[3/4] overflow-hidden rounded-[26px] border border-line bg-paper-soft"
       onPointerEnter={(e) => e.pointerType !== "touch" && setHover(true)}
       onPointerLeave={() => setHover(false)}

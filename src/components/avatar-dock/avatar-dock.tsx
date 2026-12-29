@@ -735,7 +735,7 @@ export default function AvatarDock({ href }: { href: string }) {
       let acc = 0;
       const loop = (now: number) => {
         raf = requestAnimationFrame(loop);
-        if (document.hidden || modeRef.current === "away" || modeRef.current === "dismissed") {
+        if (document.hidden || document.documentElement.classList.contains("world-way") || modeRef.current === "away" || modeRef.current === "dismissed") {
           last = now;
           return;
         }

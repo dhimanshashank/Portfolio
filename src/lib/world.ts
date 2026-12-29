@@ -46,6 +46,7 @@ export const WORLD_PRELOAD = {
   light: [
     assetUrl("world/models/world.json?v=14"),
     "assets.js",
+    "look.js?v=1",
     "../avatar/avatar.js",
     THREE_CDN + "build/three.module.js",
     THREE_CDN + "build/three.core.js",
