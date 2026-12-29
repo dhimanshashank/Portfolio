@@ -43,6 +43,9 @@ next-env.d.ts
 # AI asset-generation masters & local 3D/avatar prototypes (heavy .mp4/.png/.glb/.fbx sources;
 # shipped assets live in /public — these are local archives only)
 /design/avatar
+/design/video
+/scripts/build-world-journey-video.py
+/scripts/capture-world-journey.mjs
 /prototypes
 
 # local agent logs
