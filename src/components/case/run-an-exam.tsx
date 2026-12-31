@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { cn } from "@/lib/utils";
-import { useReducedMotion } from "@/components/diagrams/exam-flow";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 type Mode = "before" | "after";
 
@@ -58,7 +58,7 @@ function sentence(mode: Mode, n: number) {
  * click a laptop to flag that student, and watch where the work piles up.
  */
 export function RunAnExam() {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotion(true);
   const [mode, setMode] = useState<Mode>("before");
   const [n, setN] = useState(3);
   const tiles = useMemo(() => tileGrid(n), [n]);

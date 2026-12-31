@@ -3,12 +3,12 @@
 import {
   motion,
   useMotionTemplate,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
   type MotionValue,
 } from "framer-motion";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { Fragment, useRef } from "react";
 import { cn } from "@/lib/utils";
 
@@ -48,7 +48,7 @@ export function ScrollInk({
         className="absolute bottom-1 left-0 top-1.5 w-[2px] overflow-hidden rounded-full bg-line"
       >
         <motion.span
-          style={reduce ? undefined : { transform: railScale, transformOrigin: "top" }}
+          style={{ transform: reduce ? "none" : railScale, transformOrigin: "top" }}
           className="block h-full w-full bg-signal-cta will-change-transform"
         />
       </span>

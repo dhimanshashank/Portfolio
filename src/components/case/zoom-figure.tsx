@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { ImageLightbox } from "@/components/ui/image-lightbox";
 
 /** An architecture diagram that opens full size on tap (phones can't read it inline). */
@@ -19,12 +19,15 @@ export function ZoomFigure({
   caption: string;
 }) {
   const [open, setOpen] = useState<number | null>(null);
+  const btnRef = useRef<HTMLButtonElement>(null);
+  const origin = useCallback(() => btnRef.current, []);
   return (
     <figure className="mt-6">
       <button
+        ref={btnRef}
         type="button"
         onClick={() => setOpen(0)}
-        data-cursor="Zoom"
+        data-cursor="See it bigger"
         className="group relative block w-full overflow-hidden rounded-[18px] border border-line bg-white"
         aria-label={`Open full size: ${alt}`}
       >
@@ -47,6 +50,7 @@ export function ZoomFigure({
         onIndex={setOpen}
         onClose={() => setOpen(null)}
         label={caption}
+        originFor={origin}
       />
     </figure>
   );

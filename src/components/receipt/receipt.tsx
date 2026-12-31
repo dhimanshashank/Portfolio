@@ -18,11 +18,27 @@ function subscribeWide(cb: () => void) {
 const getWide = () => window.matchMedia(WIDE).matches;
 const subscribeNoop = () => () => {};
 
+/** A loose pencil loop, a little different each time, sized to what it circles. */
+function sketchRing(el: HTMLElement) {
+  const em = parseFloat(getComputedStyle(el).fontSize);
+  const px = 5 + em * 0.24;
+  const py = 3 + em * 0.15;
+  const w = el.offsetWidth + 2 * px;
+  const h = el.offsetHeight + 2 * py;
+  const j = (n: number) => n + (Math.random() - 0.5) * Math.min(5, h * 0.09);
+  const d =
+    `M${j(w * 0.7)} ${j(4)} C${w * 0.3} ${j(-3)} ${j(1)} ${h * 0.12} ${j(2)} ${j(h / 2)} ` +
+    `S${w * 0.3} ${j(h + 1)} ${j(w / 2 + 6)} ${j(h - 2)} S${j(w + 1)} ${h * 0.82} ${j(w - 3)} ${h / 2 - 3} ` +
+    `S${w * 0.74} ${j(2)} ${j(w * 0.44)} ${j(6)}`;
+  return { d, w, h, px, py };
+}
+
 /**
  * <ProofNumber>
  *
  * Any figure on the site that can show its proof. The number itself is the
- * button (solid orange underline). Opening it prints a receipt:
+ * button (solid orange underline). Pointing at it draws a pencil circle
+ * around it, and opening it prints a receipt:
  *   laptop → a slip that unrolls just under the number
  *   phone  → a sheet that slides up from the bottom of the screen
  * Escape, the scrim, or the close button put it away.
@@ -38,10 +54,13 @@ export function ProofNumber({
   children?: React.ReactNode;
 }) {
   const [open, setOpen] = useState(false);
+  const [ring, setRing] = useState<ReturnType<typeof sketchRing> | null>(null);
   const btnRef = useRef<HTMLButtonElement>(null);
   const id = useId();
+  const circle = () => setRing((cur) => cur ?? (btnRef.current ? sketchRing(btnRef.current) : null));
   const close = useCallback(() => {
     setOpen(false);
+    if (!btnRef.current?.matches(":hover")) setRing(null);
     btnRef.current?.focus({ preventScroll: true });
   }, []);
 
@@ -52,18 +71,26 @@ export function ProofNumber({
         type="button"
         onClick={() => {
           if (!open) emitAvatarReaction({ kind: "receipt", label: receipt.value });
+          circle();
           setOpen((v) => !v);
         }}
+        onPointerEnter={(e) => e.pointerType === "mouse" && circle()}
+        onPointerLeave={() => !open && setRing(null)}
+        onFocus={(e) => e.currentTarget.matches(":focus-visible") && circle()}
+        onBlur={() => !open && setRing(null)}
+        data-circle={ring ? "on" : ""}
+        data-cursor={open ? "Close" : "Open proof"}
         aria-expanded={open}
         aria-controls={open ? id : undefined}
         aria-label={`${receipt.value} ${receipt.label}. Show the proof`}
-        className={cn(
-          "proof-number cursor-pointer rounded-sm text-left transition-colors hover:text-signal-cta",
-          open && "text-signal-cta",
-          className,
-        )}
+        className={cn("proof-number relative cursor-pointer rounded-sm text-left", className)}
       >
         {children ?? receipt.value}
+        {ring && (
+          <svg aria-hidden className="proof-ring" width={ring.w} height={ring.h} style={{ left: -ring.px, top: -ring.py }}>
+            <path pathLength={1} d={ring.d} />
+          </svg>
+        )}
       </button>
       {open && <ReceiptLayer id={id} receipt={receipt} anchor={btnRef} onClose={close} />}
     </>

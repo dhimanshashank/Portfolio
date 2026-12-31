@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useMotionTemplate, useReducedMotion, useScroll, useSpring } from "framer-motion";
+import { motion, useMotionTemplate, useScroll, useSpring } from "framer-motion";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 /**
  * <ScrollProgress>

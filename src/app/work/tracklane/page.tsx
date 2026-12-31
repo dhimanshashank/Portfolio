@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { CaseHeader, DocSection, ForEngineers, NextCase } from "@/components/case/case-parts";
 import { ZoomFigure } from "@/components/case/zoom-figure";
 import { ProofNumber } from "@/components/receipt/receipt";
-import { TracklaneBar } from "@/components/sections/tracklane-bar";
+import { RoadmapRail } from "@/components/sections/roadmap-rail";
 
 export const metadata: Metadata = {
   title: "TrackLane: a work record for developers",
@@ -122,9 +122,7 @@ export default function TracklaneCase() {
           still a plan. I&apos;m building in small releases so each piece is deployed and measured before the next one
           starts.
         </p>
-        <div className="mt-8 rounded-[22px] border border-line bg-card p-5 md:p-8">
-          <TracklaneBar detail />
-        </div>
+        <RoadmapRail />
       </DocSection>
 
       <DocSection n="05" label="Release bar" title="What counts as shipped.">

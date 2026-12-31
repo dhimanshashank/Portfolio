@@ -42,7 +42,7 @@ const SOCIALS = [
  */
 export function SiteFooter() {
   return (
-    <footer className="relative mt-16 overflow-hidden rounded-t-[24px] border-t border-paper/10 bg-ink text-paper sm:rounded-t-[32px] md:mt-24 md:rounded-t-[40px]">
+    <footer className="grain relative mt-16 overflow-hidden rounded-t-[24px] border-t border-paper/10 bg-ink text-paper sm:rounded-t-[32px] md:mt-24 md:rounded-t-[40px]">
       <div className="container-site pt-10 md:pt-16">
         {/* Upper structured grid */}
         <div className="grid gap-10 pb-10 md:grid-cols-12 md:gap-8 md:pb-14">

@@ -3,7 +3,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useRouter, usePathname } from "next/navigation";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { LiquidPill } from "@/components/motion/liquid-pill";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import {
   commands,
   resolve,
@@ -83,6 +85,7 @@ export function CommandTerminal({
     hasChattedBefore() ? [] : [{ kind: "output", lines: BANNER }]
   );
   const [value, setValue] = useState("");
+  const [chip, setChip] = useState<number | null>(null);
   // Current working "directory" — a project id, or null at ~ (root). Drives the
   // Linux-style prompt path and cd/open/pwd behaviour.
   const [cwd, setCwd] = useState<string | null>(null);
@@ -216,11 +219,15 @@ export function CommandTerminal({
     return () => document.removeEventListener("focusin", onFocusIn);
   }, [open]);
 
-  // Auto-scroll to newest output.
-  useEffect(() => {
+  // Follow new output, but stop with its command at the top: a long answer
+  // reads from its first line instead of scrolling past it.
+  const follow = useCallback(() => {
     const el = scrollRef.current;
-    if (el) el.scrollTop = el.scrollHeight;
-  }, [entries, open]);
+    if (!el) return;
+    const last = [...el.querySelectorAll<HTMLElement>("[data-cmd]")].pop();
+    el.scrollTop = Math.min(el.scrollHeight - el.clientHeight, last ? last.offsetTop - 14 : Infinity);
+  }, []);
+  useEffect(() => follow(), [entries, open, follow]);
 
   // Keep following stdout while the typewriter mutates text nodes.
   useEffect(() => {
@@ -228,26 +235,24 @@ export function CommandTerminal({
     if (!open || !el) return;
 
     let frame = 0;
-    const scrollToBottom = () => {
+    const onType = () => {
       cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        el.scrollTop = el.scrollHeight;
-      });
+      frame = requestAnimationFrame(follow);
     };
-    const observer = new MutationObserver(scrollToBottom);
+    const observer = new MutationObserver(onType);
 
     observer.observe(el, {
       characterData: true,
       childList: true,
       subtree: true,
     });
-    scrollToBottom();
+    onType();
 
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
     };
-  }, [open]);
+  }, [open, follow]);
 
   const run = (line: string) => {
     skipTyping();
@@ -338,13 +343,16 @@ export function CommandTerminal({
           exit={{ opacity: 0 }}
           transition={{ duration: dur ?? 0.18 }}
           onMouseDown={onClose}
+          data-cursor="Close"
         >
           <motion.div
             ref={panelRef}
             role="dialog"
             aria-modal="true"
             aria-label="Command terminal"
-            className="term-panel mt-[8svh] flex max-h-[78svh] w-[92vw] max-w-[700px] flex-col overflow-hidden rounded-[20px] text-[var(--bone)] md:mt-[11vh]"
+            data-cursor=""
+            data-cursor-theme="dark"
+            className="term-panel grain relative mt-[8svh] flex max-h-[78svh] w-[92vw] max-w-[740px] flex-col overflow-hidden rounded-[20px] text-[var(--bone)] md:mt-[11vh]"
             style={{ fontFamily: "var(--font-jetbrains), ui-monospace, monospace" }}
             initial={{ opacity: 0, transform: "translateY(10px) scale(0.98)" }}
             animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
@@ -360,7 +368,7 @@ export function CommandTerminal({
                 </span>
                 <span className="truncate text-[var(--bone-3)]">
                   {PROMPT_HOST}
-                  <span className="text-[var(--bone-4)]">:</span>
+                  <span className="text-[var(--bone-3)]">:</span>
                   <span className="text-[var(--bone-2)]">{cwdPath(cwd)}</span>
                 </span>
               </span>
@@ -374,11 +382,11 @@ export function CommandTerminal({
               ref={scrollRef}
               onMouseDown={skipTyping}
               data-lenis-prevent
-              className="min-h-0 flex-1 overflow-y-auto px-4 py-3 text-[13px] leading-[1.7]"
+              className="relative min-h-0 flex-1 overflow-y-auto px-4 py-4 text-[13px] leading-[1.7] md:px-5 md:text-[14px]"
             >
               {entries.map((entry, i) =>
                 entry.kind === "input" ? (
-                  <p key={i} className="mt-3 break-words first:mt-0">
+                  <p key={i} data-cmd className="mt-5 break-words first:mt-0">
                     <span className="text-[var(--bone-3)]">{entry.path}</span>
                     <span className="text-[var(--signal)]"> ❯ </span>
                     <span className="text-[var(--bone)]">{entry.text}</span>
@@ -411,20 +419,35 @@ export function CommandTerminal({
             </div>
 
             {/* One-tap starters */}
-            <div className="flex shrink-0 gap-1.5 overflow-x-auto border-t border-white/[0.07] px-4 pb-1 pt-3 [scrollbar-width:none]">
-              {QUICK.map((q) => (
-                <button key={q} type="button" onClick={() => run(q)} className="term-chip">
-                  {q}
-                </button>
-              ))}
+            <div className="shrink-0 overflow-x-auto border-t border-white/[0.07] px-4 pb-1.5 pt-3 [scrollbar-width:none]">
+              <div
+                className="liquid-nav liquid-nav--dark relative flex w-max rounded-full p-1"
+                onPointerLeave={() => setChip(null)}
+                onBlur={() => setChip(null)}
+              >
+                <LiquidPill target={chip} />
+                {QUICK.map((q, i) => (
+                  <button
+                    key={q}
+                    type="button"
+                    data-liquid
+                    onClick={() => run(q)}
+                    onPointerEnter={(e) => e.pointerType === "mouse" && setChip(i)}
+                    onFocus={(e) => e.currentTarget.matches(":focus-visible") && setChip(i)}
+                    className={cn("term-chip", i === chip && "is-on")}
+                  >
+                    {q}
+                  </button>
+                ))}
+              </div>
             </div>
 
             {/* Input — with fish-style ghost suggestion behind the caret.
                 The overlay renders the typed text invisibly (to position the
                 ghost) and the suggestion remainder in dim bone. Mono font =
                 identical metrics, so ghost aligns exactly after the caret. */}
-            <div className="flex shrink-0 items-center gap-2 px-4 pb-3.5 pt-2">
-              <span aria-hidden className="shrink-0 text-[13px]">
+            <div className="flex min-h-12 shrink-0 items-center gap-2.5 px-4 pb-2 md:px-5">
+              <span aria-hidden className="term-type shrink-0">
                 <span className="text-[var(--bone-3)]">{cwdPath(cwd)}</span>
                 <span className="text-[var(--signal)]"> ❯</span>
               </span>
@@ -432,12 +455,10 @@ export function CommandTerminal({
                 {ghost && (
                   <div
                     aria-hidden
-                    className="pointer-events-none absolute inset-0 flex items-center overflow-hidden text-[16px] md:text-[13px]"
+                    className="pointer-events-none term-type absolute inset-0 flex items-center overflow-hidden"
                   >
                     <span className="invisible whitespace-pre">{value}</span>
-                    <span className="whitespace-pre text-[var(--bone-4)]">
-                      {ghost}
-                    </span>
+                    <span className="whitespace-pre text-[var(--bone-3)]/80">{ghost}</span>
                   </div>
                 )}
                 <input
@@ -451,10 +472,15 @@ export function CommandTerminal({
                   spellCheck={false}
                   enterKeyHint="send"
                   aria-label="Command input"
-                  className="relative w-full bg-transparent text-[16px] text-[var(--bone)] caret-[var(--signal)] outline-none placeholder:text-[var(--bone-4)] md:text-[13px]"
+                  className="term-input term-type relative w-full bg-transparent text-[var(--bone)] caret-[var(--signal)] placeholder:text-[var(--bone-3)]"
                   placeholder="type a command…"
                 />
               </div>
+              {ghost && (
+                <span aria-hidden className="hidden md:block">
+                  <span className="term-key">tab</span>
+                </span>
+              )}
             </div>
           </motion.div>
         </motion.div>
@@ -515,14 +541,20 @@ function ResultLine({
       </p>
     );
 
-  // list
+  // list: labels share one column when they are short enough to
+  const label = Math.max(9, ...line.items.map((it) => it.label.trimEnd().length + (it.external ? 2 : 0)));
+  const columns = label <= 16 && line.items.some((it) => it.value);
   return (
     <ul className="my-1 flex flex-col gap-1">
       {line.items.map((it, i) => {
         const currentDelayMs = itemDelayMs(line.items, i, delayMs);
 
         return (
-          <li key={i} className="flex flex-wrap items-baseline gap-x-3">
+          <li
+            key={i}
+            className={cn("items-baseline gap-x-4", columns && label <= 11 ? "grid" : "flex flex-wrap", columns && "md:grid")}
+            style={columns ? { gridTemplateColumns: `${label}ch minmax(0, 1fr)` } : undefined}
+          >
             {it.href ? (
               <LinkBit
                 label={it.label}

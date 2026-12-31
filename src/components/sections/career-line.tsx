@@ -4,11 +4,11 @@ import {
   motion,
   useMotionTemplate,
   useMotionValueEvent,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
 } from "framer-motion";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { useLayoutEffect, useRef, useState } from "react";
 import { career, type CareerStop } from "@/lib/experience-data";
 import { EASE_OUT } from "@/lib/motion";

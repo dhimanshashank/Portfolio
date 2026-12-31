@@ -1,45 +1,54 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
+import { canTilt, tiltRest, tiltTo } from "@/lib/tilt";
 import { cn } from "@/lib/utils";
 
 /**
  * Tilts its child a few degrees toward the pointer and moves a soft light
- * across it, like a print turned under a lamp. Mouse/pen only; phones and
- * reduced motion get the still card. Writes CSS variables, no re-renders.
+ * across it. Mouse only; phones and reduced motion get the still card.
+ * `max` is the full swing, so 6 turns it 3° either way. `within` names an
+ * ancestor whose hover drives the tilt, for art under a card-wide link.
  */
-export function TiltCard({ children, className, max = 6 }: { children: React.ReactNode; className?: string; max?: number }) {
+export function TiltCard({
+  children,
+  className,
+  max = 6,
+  within,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  max?: number;
+  within?: string;
+}) {
   const ref = useRef<HTMLDivElement>(null);
-  const frame = useRef(0);
 
-  const onMove = (e: React.PointerEvent) => {
-    if (e.pointerType === "touch") return;
+  useEffect(() => {
     const el = ref.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const r = el.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width;
-    const y = (e.clientY - r.top) / r.height;
-    cancelAnimationFrame(frame.current);
-    frame.current = requestAnimationFrame(() => {
-      el.style.setProperty("--rx", `${(0.5 - y) * max}deg`);
-      el.style.setProperty("--ry", `${(x - 0.5) * max}deg`);
-      el.style.setProperty("--lx", `${x * 100}%`);
-      el.style.setProperty("--ly", `${y * 100}%`);
-      el.dataset.tilt = "on";
-    });
-  };
-  const onLeave = () => {
-    const el = ref.current;
-    if (!el) return;
-    cancelAnimationFrame(frame.current);
-    el.style.setProperty("--rx", "0deg");
-    el.style.setProperty("--ry", "0deg");
-    delete el.dataset.tilt;
-  };
+    const host = within ? el?.closest<HTMLElement>(within) : el;
+    if (!el || !host) return;
+    let frame = 0;
+    const move = (e: PointerEvent) => {
+      if (!canTilt(e.pointerType)) return;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => tiltTo(el, el.getBoundingClientRect(), e.clientX, e.clientY, max));
+    };
+    const leave = () => {
+      cancelAnimationFrame(frame);
+      tiltRest(el);
+    };
+    host.addEventListener("pointermove", move);
+    host.addEventListener("pointerleave", leave);
+    return () => {
+      cancelAnimationFrame(frame);
+      host.removeEventListener("pointermove", move);
+      host.removeEventListener("pointerleave", leave);
+    };
+  }, [max, within]);
 
   return (
-    <div className="[perspective:1000px]">
-      <div ref={ref} onPointerMove={onMove} onPointerLeave={onLeave} className={cn("tilt-card", className)}>
+    <div ref={ref} className="[perspective:1000px]">
+      <div className={cn("tilt-card", className)}>
         {children}
         <span aria-hidden className="tilt-light" />
       </div>

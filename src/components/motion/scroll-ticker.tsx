@@ -1,19 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import {
-  AnimatePresence,
-  motion,
-  useAnimationFrame,
-  useMotionTemplate,
-  useMotionValue,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-  useTransform,
-  useVelocity,
-} from "framer-motion";
-import { useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { REDUCED_MOTION, useReducedMotion } from "@/lib/use-reduced-motion";
 import { techFor } from "@/lib/tech";
 import { TechMark } from "@/components/sections/tech-icon";
 import { cn } from "@/lib/utils";
@@ -147,169 +137,255 @@ const ROW_B: StackChip[] = [
   },
 ];
 
-function wrapPct(v: number) {
-  const mod = ((v % 50) + 50) % 50;
-  return mod - 50;
-}
+/** Alternating the two lists keeps one project's tools from bunching up. */
+const TOOLS = ROW_A.flatMap((a, i) => [a, ROW_B[i]]);
 
-function LogoTrack({
-  items,
-  baseSpeed,
-  pausedRef,
-  selectedId,
-  onSelect,
-}: {
-  items: StackChip[];
-  baseSpeed: number;
-  pausedRef: React.RefObject<boolean>;
-  selectedId: string | null;
-  onSelect: (chip: StackChip) => void;
-}) {
-  const reduce = useReducedMotion();
-  const baseX = useMotionValue(-25);
-  const { scrollY } = useScroll();
-  const scrollVelocity = useVelocity(scrollY);
-  const smoothVelocity = useSpring(scrollVelocity, { damping: 42, stiffness: 300, mass: 0.45 });
-  const velocityFactor = useTransform(smoothVelocity, [-2400, 0, 2400], [-3.8, 0, 3.8], { clamp: true });
-  const dirRef = useRef(baseSpeed >= 0 ? 1 : -1);
-  const speedScale = useRef(1);
-
-  useAnimationFrame((_, delta) => {
-    if (reduce) return;
-    const dt = Math.min(delta, 40) / 1000;
-    // Smoothly decelerate to 0 on hover/selection instead of a hard snap
-    const targetScale = pausedRef.current ? 0 : 1;
-    speedScale.current += (targetScale - speedScale.current) * Math.min(1, dt * 8);
-    if (speedScale.current < 0.005) return;
-
-    const vf = velocityFactor.get();
-    if (vf > 0.08) dirRef.current = baseSpeed >= 0 ? 1 : -1;
-    else if (vf < -0.08) dirRef.current = baseSpeed >= 0 ? -1 : 1;
-
-    const baseMove = dirRef.current * Math.abs(baseSpeed) * dt;
-    const boostMove = (baseSpeed >= 0 ? 1 : -1) * vf * Math.abs(baseSpeed) * 1.45 * dt;
-    baseX.set(wrapPct(baseX.get() + (baseMove + boostMove) * speedScale.current));
-  });
-
-  const transform = useMotionTemplate`translate3d(${baseX}%, 0, 0)`;
-
-  return (
-    <motion.div
-      style={reduce ? undefined : { transform }}
-      className="flex w-max items-center gap-3.5 py-1 will-change-transform md:gap-4"
-    >
-      {[...items, ...items].map((item, i) => {
-        const mark = techFor(item.tech);
-        const active = selectedId === item.id;
-        return (
-          <button
-            key={`${item.id}-${i}`}
-            type="button"
-            onClick={() => onSelect(item)}
-            aria-pressed={active}
-            className={cn(
-              "group/chip press relative flex shrink-0 items-center gap-3.5 rounded-2xl border px-4 py-2.5 text-left transition-[transform,border-color,background-color,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] md:px-5 md:py-3",
-              active
-                ? "border-signal-cta bg-card shadow-[0_14px_32px_-18px_rgba(206,74,13,0.45)] -translate-y-0.5"
-                : "border-line bg-card/90 shadow-[0_1px_0_rgba(255,255,255,0.7)_inset] hover:-translate-y-1 hover:border-ink/40 hover:bg-card hover:shadow-[0_18px_36px_-22px_rgba(18,17,16,0.35)]",
-            )}
-          >
-            <span
-              className={cn(
-                "grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-line/80 bg-paper-soft transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/chip:scale-105 group-hover/chip:-rotate-3 md:h-11 md:w-11",
-                active && "border-signal-cta/40 bg-paper",
-              )}
-            >
-              {mark ? (
-                <TechMark tech={mark} className="h-6 w-6 text-ink-2" />
-              ) : (
-                <span className="font-mono text-[12px] font-medium text-ink-3">{item.label.slice(0, 2)}</span>
-              )}
-            </span>
-
-            <span className="flex flex-col pr-1">
-              <span className="flex items-center gap-1.5 text-[15px] font-semibold leading-tight tracking-[-0.01em] text-ink md:text-[16px]">
-                {item.label}
-                <span
-                  aria-hidden
-                  className={cn(
-                    "text-[12px] text-ink-4 transition-transform duration-200 group-hover/chip:translate-x-0.5 group-hover/chip:-translate-y-0.5",
-                    active ? "text-accent" : "opacity-0 group-hover/chip:opacity-100",
-                  )}
-                >
-                  ↗
-                </span>
-              </span>
-              <span
-                className={cn(
-                  "mt-0.5 font-mono text-[12px] leading-tight md:text-[12px]",
-                  item.accent ? "font-medium text-accent" : "text-ink-3",
-                )}
-              >
-                {item.metric}
-              </span>
-            </span>
-          </button>
-        );
-      })}
-    </motion.div>
-  );
-}
+const SPEED = -34; // px per second
 
 /**
  * <ScrollTicker>
  *
- * Interactive scroll-velocity stack showcase: full-color tech logo chips
- * paired with real production outcomes. Accelerates and reverses smoothly
- * with vertical scroll inertia, eases to a stop on hover, and opens an
- * inline proof readout + case study jump when any chip is clicked.
+ * The production stack on one moving strip, like a ruler sliding past: each
+ * tool with what it did here. It follows scroll speed, stops under a mouse or
+ * keyboard focus, can be dragged, swiped or paused, and rests off screen.
+ * Picking a tool opens its result and the case study behind it.
  */
 export function ScrollTicker({ className }: { className?: string }) {
-  const pausedRef = useRef(false);
+  const sectionRef = useRef<HTMLElement>(null);
+  const beltRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const [choice, setChoice] = useState<boolean | null>(null);
+  const paused = choice ?? reduce;
   const [selected, setSelected] = useState<StackChip | null>(null);
+  const [copies, setCopies] = useState(2);
+  const hold = useRef(false);
+  const wake = useRef(() => {});
 
-  const handleSelect = (chip: StackChip) => {
-    setSelected((cur) => {
-      const next = cur?.id === chip.id ? null : chip;
-      pausedRef.current = next !== null;
-      return next;
+  useEffect(() => {
+    hold.current = paused || selected !== null;
+    wake.current();
+  }, [paused, selected]);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    const belt = beltRef.current;
+    const track = trackRef.current;
+    if (!section || !belt || !track) return;
+    let period = 1; // the width of one full set of tools
+    let x = 0, v = 0, boost = 0, lastY = window.scrollY, last = 0, frame = 0;
+    let over = false, focus = false, visible = false;
+    let drag: { id: number; startX: number; px: number; t: number; moved: boolean } | null = null;
+
+    const put = () => {
+      // A focused tool near the start may sit a little to the right of zero.
+      if (!(focus && x > 0)) x = ((x % period) - period) % period;
+      track.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0)`;
+    };
+    const measure = () => {
+      const a = track.children[0]?.getBoundingClientRect().left ?? 0;
+      const b = track.children[TOOLS.length]?.getBoundingClientRect().left ?? 1;
+      period = Math.max(1, b - a);
+      // Enough sets to fill any screen, and one to roll in behind them.
+      setCopies(Math.ceil(window.innerWidth / period) + 1);
+      track.style.setProperty("--tick", `${period / (Math.round(period / 120) * 10)}px`);
+      put();
+    };
+    const step = (now: number) => {
+      const dt = Math.min(48, now - last || 16) / 1000;
+      last = now;
+      if (!drag) {
+        const held = over || focus || hold.current;
+        boost *= Math.exp(-dt * 5);
+        const want = held ? 0 : SPEED * (1 + Math.abs(boost));
+        v += (want - v) * Math.min(1, dt * (Math.abs(v) > 120 ? 2.6 : 6));
+        x += v * dt;
+        put();
+        if (held && Math.abs(v) < 0.4) {
+          v = 0;
+          frame = 0;
+          return;
+        }
+      }
+      frame = visible ? requestAnimationFrame(step) : 0;
+    };
+    const go = () => {
+      if (frame || !visible) return;
+      last = performance.now();
+      frame = requestAnimationFrame(step);
+    };
+    wake.current = go;
+
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      go();
     });
+    io.observe(section);
+
+    const onScroll = () => {
+      const d = window.scrollY - lastY;
+      lastY = window.scrollY;
+      boost = Math.max(-1.6, Math.min(1.6, boost + d / 90));
+    };
+    const enter = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      over = true;
+      go();
+    };
+    const leave = () => {
+      over = false;
+      go();
+    };
+    const down = (e: PointerEvent) => {
+      if (e.button) return;
+      drag = { id: e.pointerId, startX: e.clientX, px: e.clientX, t: performance.now(), moved: false };
+    };
+    const move = (e: PointerEvent) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      if (!drag.moved) {
+        if (Math.abs(e.clientX - drag.startX) < 6) return;
+        drag.moved = true;
+        belt.setPointerCapture(drag.id);
+        belt.dataset.cursor = "↔";
+      }
+      const now = performance.now();
+      const dx = e.clientX - drag.px;
+      v = 0.7 * ((dx / Math.max(1, now - drag.t)) * 1000) + 0.3 * v;
+      x += dx;
+      drag.px = e.clientX;
+      drag.t = now;
+      put();
+    };
+    const end = (e: PointerEvent) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      if (drag.moved) {
+        if (performance.now() - drag.t > 90 || window.matchMedia(REDUCED_MOTION).matches) v = 0;
+        v = Math.max(-2200, Math.min(2200, v));
+        delete belt.dataset.cursor;
+        // The click that ends a drag isn't a choice.
+        belt.dataset.dragged = "";
+        window.setTimeout(() => delete belt.dataset.dragged, 0);
+      }
+      drag = null;
+      go();
+    };
+    const wheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      x -= e.deltaX;
+      put();
+    };
+    const focusIn = (e: FocusEvent) => {
+      const el = e.target as HTMLElement;
+      if (!el.matches(":focus-visible")) return;
+      focus = true;
+      v = 0;
+      const edge = window.innerWidth * 0.1;
+      const left = x + el.offsetLeft;
+      if (left < edge || left + el.offsetWidth > window.innerWidth - edge) {
+        x = edge - el.offsetLeft;
+        put();
+      }
+    };
+    const focusOut = () => {
+      focus = false;
+      go();
+    };
+
+    measure();
+    document.fonts?.ready.then(measure);
+    window.addEventListener("resize", measure);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", end);
+    window.addEventListener("pointercancel", end);
+    belt.addEventListener("pointerenter", enter);
+    belt.addEventListener("pointerleave", leave);
+    belt.addEventListener("pointerdown", down);
+    belt.addEventListener("wheel", wheel, { passive: false });
+    belt.addEventListener("focusin", focusIn);
+    belt.addEventListener("focusout", focusOut);
+    return () => {
+      visible = false;
+      wake.current = () => {};
+      cancelAnimationFrame(frame);
+      io.disconnect();
+      window.removeEventListener("resize", measure);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", end);
+      window.removeEventListener("pointercancel", end);
+      belt.removeEventListener("pointerenter", enter);
+      belt.removeEventListener("pointerleave", leave);
+      belt.removeEventListener("pointerdown", down);
+      belt.removeEventListener("wheel", wheel);
+      belt.removeEventListener("focusin", focusIn);
+      belt.removeEventListener("focusout", focusOut);
+    };
+  }, []);
+
+  const pick = (chip: StackChip) => {
+    if (beltRef.current?.dataset.dragged !== undefined) return;
+    setSelected((cur) => (cur?.id === chip.id ? null : chip));
   };
 
   return (
     <section
+      ref={sectionRef}
       aria-label="Production stack and outcomes"
-      onPointerEnter={() => {
-        pausedRef.current = true;
-      }}
-      onPointerLeave={() => {
-        if (!selected) pausedRef.current = false;
-      }}
-      className={cn(
-        "relative overflow-hidden border-y border-line/85 bg-paper-soft/55 py-6 md:py-8",
-        className,
-      )}
+      className={cn("relative overflow-hidden border-y border-line/85 bg-paper-soft/55 pt-5 md:pt-6", className)}
     >
-      <div className="container-site mb-4 flex items-center justify-between gap-4 font-mono text-[12px] uppercase tracking-[0.12em] text-ink-4">
-        <span>Stack in production</span>
-        <span className="hidden sm:inline">Click any tool for context</span>
+      <div className="container-site flex flex-wrap items-center gap-x-5 font-mono text-[12px] text-ink-4">
+        <span className="uppercase tracking-[0.12em]">Stack in production</span>
+        <span className="order-3 basis-full sm:order-none sm:ml-auto sm:basis-auto">
+          <span className="[@media(hover:none)]:hidden">Pick a tool to see what it did</span>
+          <span className="hidden [@media(hover:none)]:inline">Tap a tool, or swipe</span>
+        </span>
+        <button
+          type="button"
+          onClick={() => setChoice(!paused)}
+          className="press ml-auto inline-flex min-h-11 items-center gap-2 rounded-full border border-line-strong px-3.5 text-ink-3 transition-colors hover:border-ink hover:text-ink sm:ml-0 md:min-h-9"
+        >
+          <svg viewBox="0 0 12 12" className="h-3 w-3" aria-hidden>
+            {paused ? (
+              <path d="M3.5 2l6 4-6 4z" fill="currentColor" />
+            ) : (
+              <path d="M3.5 2v8M8.5 2v8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+            )}
+          </svg>
+          {paused ? "Play" : "Pause"}
+        </button>
       </div>
 
-      <div className="space-y-3 [mask-image:linear-gradient(90deg,transparent,black_5%,black_95%,transparent)] md:space-y-3.5">
-        <LogoTrack
-          items={ROW_A}
-          baseSpeed={-1.0}
-          pausedRef={pausedRef}
-          selectedId={selected?.id ?? null}
-          onSelect={handleSelect}
-        />
-        <LogoTrack
-          items={ROW_B}
-          baseSpeed={0.85}
-          pausedRef={pausedRef}
-          selectedId={selected?.id ?? null}
-          onSelect={handleSelect}
-        />
+      <div ref={beltRef} className="belt mt-2.5">
+        <div ref={trackRef} className="belt-track">
+          {Array.from({ length: copies }, (_, c) =>
+            TOOLS.map((item) => {
+              const mark = techFor(item.tech);
+              return (
+                <button
+                  key={`${item.id}-${c}`}
+                  type="button"
+                  onClick={() => pick(item)}
+                  data-cursor="See why"
+                  aria-pressed={selected?.id === item.id}
+                  // Only the first set is real; the rest are there to look at.
+                  tabIndex={c ? -1 : undefined}
+                  aria-hidden={c ? true : undefined}
+                  className="belt-tool"
+                >
+                  {mark && <TechMark tech={mark} className="belt-mark h-7 w-7 text-ink-2" />}
+                  <span className="block">
+                    <span className="belt-name">{item.label}</span>
+                    <span className={cn("mt-1 block font-mono text-[12.5px] leading-tight", item.accent ? "font-medium text-accent" : "text-ink-3")}>
+                      {item.metric}
+                    </span>
+                  </span>
+                </button>
+              );
+            }),
+          )}
+        </div>
       </div>
 
       <AnimatePresence initial={false}>
@@ -322,7 +398,7 @@ export function ScrollTicker({ className }: { className?: string }) {
             transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
             className="overflow-hidden"
           >
-            <div className="container-site pt-4">
+            <div className="container-site py-5">
               <div className="flex flex-col gap-3 rounded-2xl border border-line-strong bg-card px-5 py-4 shadow-[0_16px_36px_-24px_rgba(18,17,16,0.3)] sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0">
                   <p className="flex flex-wrap items-center gap-2 text-[14px] font-semibold text-ink">
@@ -344,10 +420,7 @@ export function ScrollTicker({ className }: { className?: string }) {
                   </Link>
                   <button
                     type="button"
-                    onClick={() => {
-                      setSelected(null);
-                      pausedRef.current = false;
-                    }}
+                    onClick={() => setSelected(null)}
                     aria-label="Close detail"
                     className="press grid h-10 w-10 place-items-center rounded-full border border-line text-ink-3 transition-colors hover:border-ink hover:text-ink"
                   >

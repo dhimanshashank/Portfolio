@@ -77,8 +77,6 @@ export type RecognitionAsset = {
    *  needs real dimensions to reserve the right box. */
   width: number;
   height: number;
-  /** object-position for the cropped card frame. The lightbox never crops. */
-  focus: string;
   /** Caption shown under the image in the lightbox. */
   caption: string;
 };
@@ -124,8 +122,6 @@ export const recognition = {
       alt: "Shashank Dhiman receiving the Execution Expert award at Masters' Union",
       width: 1280,
       height: 853,
-      // Subjects sit centre-right; the left third is projector screen.
-      focus: "55% 38%",
       caption: "Receiving the award — Masters' Union, August 2026",
     },
     {
@@ -134,7 +130,6 @@ export const recognition = {
         "Certificate of Appreciation awarded to Shashank for excellence in the Execution Expert category, signed by Pratham Mittal, Founder of Masters' Union and TETR",
       width: 1280,
       height: 927,
-      focus: "50% 50%",
       caption:
         "Certificate of Appreciation — \u201cExecution Expert\u201d category, signed by Pratham Mittal, Founder",
     },

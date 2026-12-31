@@ -36,6 +36,8 @@ export type Project = {
   id: string;
   slug: string;
   title: string;
+  /** One word for tight places, like the phone switch. */
+  short: string;
   /** Longer heading for the case study page. Cards and menus keep `title`. */
   caseTitle?: string;
   /** What it does for people, in plain words. Shown first everywhere. */
@@ -180,6 +182,7 @@ export const projects: Project[] = [
     caseArt: artUrl("/art/case-proctoring.webp"),
     slug: "proctoring-system",
     title: "Online exam proctoring",
+    short: "Exams",
     oneLiner:
       "Live exams where a webcam watches each student. I rebuilt it so one server handles 200+ students instead of failing at 5.",
     summary:
@@ -204,6 +207,7 @@ export const projects: Project[] = [
     caseArt: artUrl("/art/case-ai.webp"),
     slug: "ai-features",
     title: "AI features",
+    short: "AI",
     caseTitle: "Three AI features, one gateway",
     oneLiner:
       "Three AI features students and staff use every day: exam summaries, a notes assistant that remembers context, and creating work by chatting.",
@@ -221,6 +225,7 @@ export const projects: Project[] = [
     caseArt: artUrl("/art/case-messaging.webp"),
     slug: "messaging-system",
     title: "Chat for a learning platform",
+    short: "Chat",
     oneLiner:
       "One chat system for private questions, study groups, class discussions and announcements. Replies come back 70% faster.",
     summary:
@@ -243,6 +248,7 @@ export const projects: Project[] = [
     caseArt: artUrl("/art/case-tracklane.webp"),
     slug: "tracklane",
     title: "TrackLane",
+    short: "TrackLane",
     oneLiner:
       "A work record for developers. When finished work comes back, you start a new round with its own stages, branch and log, and the earlier rounds stay readable.",
     summary:

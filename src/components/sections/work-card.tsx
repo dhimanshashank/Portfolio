@@ -6,15 +6,17 @@ import { InView } from "./in-view";
 import { Motif } from "./motifs";
 import { StatusTag } from "./bits";
 import { TechStack } from "./tech-stack";
+import { TiltCard } from "./tilt-card";
 import { cn } from "@/lib/utils";
 
 /**
  * One project, as a card. The whole card opens the case study (stretched
  * title link), except the proof numbers, which open their receipts.
  */
-export function WorkCard({ project, className }: { project: Project; index?: number; className?: string }) {
+export function WorkCard({ project, className }: { project: Project; className?: string }) {
   const p = project;
   const href = `/work/${p.slug}`;
+  const app = p.status === "Live, early version" ? p.live : undefined;
   return (
     <InView
       as="article"
@@ -23,14 +25,20 @@ export function WorkCard({ project, className }: { project: Project; index?: num
         className,
       )}
     >
-      <div className={cn("draw relative flex items-center", p.art ? "aspect-[2/1]" : "aspect-[5/2]", "justify-center border-b border-line bg-paper-soft text-ink-2")}>
-        {p.art ? (
-          <Image src={p.art} alt="" fill sizes="(max-width: 768px) 85vw, 600px" quality={90} className="motif-drift object-cover mix-blend-multiply" />
-        ) : (
-          <Motif id={p.id} className="motif-drift h-[78%] w-auto" />
-        )}
+      {/* Only the drawing turns toward the pointer; the text stays put. */}
+      <div className="p-2 pb-0 md:p-2.5 md:pb-0">
+        <TiltCard
+          within="article"
+          className={cn("work-art draw flex items-center justify-center overflow-hidden rounded-[15px] bg-paper-soft text-ink-2", p.art ? "aspect-[2/1]" : "aspect-[5/2]")}
+        >
+          {p.art ? (
+            <Image src={p.art} alt="" fill sizes="(max-width: 768px) 85vw, 600px" quality={90} className="motif-drift object-cover mix-blend-multiply" />
+          ) : (
+            <Motif id={p.id} className="motif-drift h-[78%] w-auto" />
+          )}
+        </TiltCard>
       </div>
-      <div className="flex flex-1 flex-col p-5 md:p-6">
+      <div className="work-body flex flex-1 flex-col p-4 md:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <StatusTag status={p.status} />
           <span className="text-[13px] text-ink-4">
@@ -45,7 +53,7 @@ export function WorkCard({ project, className }: { project: Project; index?: num
         <p className="mt-2 text-[15.5px] leading-relaxed text-ink-2">{p.oneLiner}</p>
 
         {p.proof.length > 0 ? (
-          <dl className="relative z-10 mt-5 flex flex-wrap gap-x-6 gap-y-3 border-t border-line pt-4">
+          <dl className="work-proof relative z-10 mt-4 grid grid-cols-2 gap-x-4 border-t border-line pt-4 md:mt-5 md:flex md:flex-wrap md:gap-x-6 md:gap-y-3">
             {p.proof.slice(0, 2).map((r) => (
               <div key={r.label} className="min-w-0">
                 <dt className="sr-only">{r.label}</dt>
@@ -62,15 +70,20 @@ export function WorkCard({ project, className }: { project: Project; index?: num
           </p>
         )}
 
-        <TechStack items={p.stack.slice(0, 6)} className="relative z-10 mt-auto hidden pt-6 md:block" />
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-x-5 gap-y-1">
+        <TechStack items={p.stack.slice(0, 6)} className="work-tools relative z-10 mt-auto hidden pt-6 md:block" />
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 md:gap-x-5">
           <span className="inline-flex items-center gap-2 text-[15px] font-medium text-ink">
-            {p.status === "In development" ? "See the build plan" : "Read the case study"}
+            {p.status === "In development" ? "See the build plan" : app ? (
+              <>
+                <span className="md:hidden">Case study</span>
+                <span className="hidden md:inline">Read the case study</span>
+              </>
+            ) : "Read the case study"}
             <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
           </span>
-          {p.status === "Live, early version" && p.live && (
+          {app && (
             <a
-              href={p.live}
+              href={app}
               target="_blank"
               rel="noopener noreferrer"
               data-cursor="Open the app"

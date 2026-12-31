@@ -195,6 +195,7 @@ export function NextCase({ href, title, line }: { href: string; title: string; l
     <div className="container-site mt-24 md:mt-32">
       <Link
         href={href}
+        data-cursor="Read next"
         className="group flex flex-col gap-2 rounded-[26px] border border-line bg-card p-7 transition-colors hover:border-ink md:flex-row md:items-end md:justify-between md:p-10"
       >
         <div>

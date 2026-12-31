@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useSpring, useTransform, useMotionTemplate } from "framer-motion";
+import { motion, useScroll, useSpring, useTransform, useMotionTemplate } from "framer-motion";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { useRef } from "react";
 
 /**
@@ -32,7 +33,7 @@ export function Parallax({
   const transform = useMotionTemplate`translate3d(0, ${y}px, 0) rotate(${r}deg)`;
 
   return (
-    <motion.div ref={ref} className={className} style={reduce ? undefined : { transform }}>
+    <motion.div ref={ref} className={className} style={{ transform: reduce ? "none" : transform }}>
       {children}
     </motion.div>
   );

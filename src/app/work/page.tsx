@@ -4,7 +4,7 @@ import { projects, moreWork } from "@/lib/work-data";
 import { person } from "@/lib/person";
 import { lenses } from "@/lib/lenses";
 import { SectionHead, Chip } from "@/components/sections/bits";
-import { WorkCard } from "@/components/sections/work-card";
+import { WorkRow } from "@/components/sections/work-row";
 import { ProofNumber } from "@/components/receipt/receipt";
 import { Closing } from "@/components/sections/closing";
 import { InView } from "@/components/sections/in-view";
@@ -55,11 +55,7 @@ export default function WorkPage() {
           </a>
         </div>
 
-        <div className="mt-10 grid gap-5 md:grid-cols-2">
-          {projects.map((p, i) => (
-            <WorkCard key={p.id} project={p} index={i} />
-          ))}
-        </div>
+        <WorkRow projects={projects} className="mt-8 md:mt-10" />
       </section>
 
       <section className="container-site mt-24 md:mt-28">

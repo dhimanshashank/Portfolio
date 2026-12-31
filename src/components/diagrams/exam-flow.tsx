@@ -1,18 +1,8 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 export type ExamState = "plan" | "five" | "fix";
-
-const RM = "(prefers-reduced-motion: reduce)";
-const sub = (cb: () => void) => {
-  const m = window.matchMedia(RM);
-  m.addEventListener("change", cb);
-  return () => m.removeEventListener("change", cb);
-};
-export function useReducedMotion() {
-  return useSyncExternalStore(sub, () => window.matchMedia(RM).matches, () => true);
-}
 
 const LAPTOPS = [44, 100, 156, 212, 268];
 const SERVER = { x: 300, y: 98, w: 104, h: 112 };
@@ -36,7 +26,7 @@ const OUT = `M${SERVER.x + SERVER.w} ${SERVER.y + SERVER.h / 2} C ${SERVER.x + S
  * Packets ride the links (SVG animateMotion); none with reduced motion.
  */
 export function ExamFlow({ state, className }: { state: ExamState; className?: string }) {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotion(true);
   const active = state === "plan" ? 1 : 5;
   const bad = state === "five";
   const fix = state === "fix";

@@ -5,7 +5,7 @@ import { lenses, lensByArea } from "@/lib/lenses";
 import { projectById } from "@/lib/work-data";
 import { person } from "@/lib/person";
 import { ProofTile } from "@/components/receipt/receipt";
-import { WorkCard } from "@/components/sections/work-card";
+import { WorkRow } from "@/components/sections/work-row";
 import { Button } from "@/components/sections/bits";
 import { Closing } from "@/components/sections/closing";
 import { InView } from "@/components/sections/in-view";
@@ -89,13 +89,11 @@ export default async function LensPage({ params }: PageProps<"/for/[area]">) {
       </section>
 
       <section className="container-site mt-20 md:mt-24">
-        <h2 className="display-md">The work, most relevant first</h2>
-        <div className="mt-6 grid gap-5 md:grid-cols-2">
-          {l.order.map((id, i) => {
-            const p = projectById(id);
-            return p ? <WorkCard key={id} project={p} index={i} /> : null;
-          })}
-        </div>
+        <WorkRow
+          projects={l.order.flatMap((id) => projectById(id) ?? [])}
+          headHeight={54}
+          head={<h2 className="display-md">The work, most relevant first</h2>}
+        />
       </section>
 
       <Closing />

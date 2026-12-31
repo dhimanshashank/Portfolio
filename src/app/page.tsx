@@ -8,7 +8,6 @@ import { WORLD_LINK } from "@/lib/world";
 import { artUrl } from "@/lib/assets";
 import { ProofTile } from "@/components/receipt/receipt";
 import { SectionHead, Button, ArrowLink, StatusTag } from "@/components/sections/bits";
-import { WorkCard } from "@/components/sections/work-card";
 import { FailureStepper } from "@/components/sections/failure-stepper";
 import { CareerLine } from "@/components/sections/career-line";
 import { AwardCard } from "@/components/sections/award-card";
@@ -17,13 +16,12 @@ import { Closing } from "@/components/sections/closing";
 import { TiltCard } from "@/components/sections/tilt-card";
 import { HeroPortrait } from "@/components/sections/hero-portrait";
 import { Magnetic } from "@/components/sections/magnetic";
-import { SwipeHint } from "@/components/sections/swipe-hint";
+import { WorkRow } from "@/components/sections/work-row";
 import { StrengthBento } from "@/components/sections/strength-bento";
 import { Parallax } from "@/components/motion/parallax";
 import { Reveal } from "@/components/motion/reveal";
 import { ScrollInk } from "@/components/motion/scroll-ink";
 import { ScrollTicker } from "@/components/motion/scroll-ticker";
-import { SwipeDepth } from "@/components/motion/swipe-depth";
 import { RollText, SwapArrow } from "@/components/motion/roll-text";
 import { CubeIcon } from "@/components/site/nav-data";
 import { Fragment } from "react";
@@ -155,22 +153,19 @@ export default function Home() {
             <MeArt pose="point" mirror sizes="165px" />
           </Parallax>
         </Reveal>
-        <SectionHead
-          kicker="Selected work"
-          title={<span id="work-h">Three systems in daily use, and one I&apos;m building.</span>}
-          lede="Open any card for the full story."
-          ledeOnPhone={false}
-          link={{ href: "/work", label: "All work" }}
+        <WorkRow
+          projects={projects}
+          headHeight={204}
+          head={
+            <SectionHead
+              kicker="Selected work"
+              title={<span id="work-h">Three systems in daily use, and one I&apos;m building.</span>}
+              lede="Open any card for the full story."
+              ledeOnPhone={false}
+              link={{ href: "/work", label: "All work" }}
+            />
+          }
         />
-        <div className="swipe-row mt-6 md:mt-10 md:grid md:grid-flow-row md:grid-cols-2 md:gap-5 md:overflow-visible md:p-0 md:m-0" id="work-row">
-          {projects.map((p, i) => (
-            <Reveal key={p.id} delay={(i % 2) * 0.12} from="scale" className="h-full" laptopOnly>
-              <WorkCard project={p} index={i} />
-            </Reveal>
-          ))}
-        </div>
-        <SwipeDepth target="work-row" />
-        <SwipeHint target="work-row" count={projects.length} />
 
         {/* Phones: the strengths fold in here as one short list instead of a
             section of their own. Laptops get the full section below. */}
@@ -270,7 +265,7 @@ export default function Home() {
             </div>
           </div>
           <div className="mt-6 md:mt-10">
-            <TracklaneBar compact />
+            <TracklaneBar />
           </div>
         </div>
       </section>

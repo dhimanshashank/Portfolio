@@ -21,7 +21,7 @@ export function Closing({
       <div className="grid gap-4 md:grid-cols-[1.35fr_1fr]">
         {/* Contact card */}
         <Spotlight
-          className="flex flex-col justify-between rounded-[24px] bg-ink p-6 text-paper sm:p-8 md:rounded-[28px] md:p-11"
+          className="flex flex-col justify-between rounded-[24px] bg-ink grain p-6 text-paper sm:p-8 md:rounded-[28px] md:p-11"
           color="rgb(245 241 232 / 0.08)"
           size={480}
         >

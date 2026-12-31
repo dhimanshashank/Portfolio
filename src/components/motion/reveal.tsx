@@ -1,7 +1,8 @@
 "use client";
 
-import { useInView, useReducedMotion } from "framer-motion";
+import { useInView } from "framer-motion";
 import { useLayoutEffect, useRef } from "react";
+import { REDUCED_MOTION } from "@/lib/use-reduced-motion";
 import { cn } from "@/lib/utils";
 
 type From = "up" | "left" | "right" | "scale";
@@ -35,11 +36,10 @@ export function Reveal({
   const scope = useRef<HTMLDivElement>(null);
   const armed = useRef(false);
   const inView = useInView(scope, { once: true, margin: "0px 0px 60px 0px" });
-  const reduce = useReducedMotion();
 
   useLayoutEffect(() => {
     const el = scope.current;
-    if (!el || reduce) return;
+    if (!el || window.matchMedia(REDUCED_MOTION).matches) return;
     if (laptopOnly && window.matchMedia("(max-width: 767px)").matches) return;
     const r = el.getBoundingClientRect();
     if (r.bottom < 0 || r.top < window.innerHeight * 0.98) return; // already visible or passed
